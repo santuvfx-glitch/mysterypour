@@ -1,0 +1,18 @@
+{
+  "id": "/mysterypour/",
+  "name": "Mystery Pour: Hidden Color Sort",
+  "short_name": "Mystery Pour",
+  "description": "A 3D color sort puzzle with hidden colors, daily challenges and unlimited levels.",
+  "start_url": "/mysterypour/",
+  "scope": "/mysterypour/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#04102b",
+  "theme_color": "#04102b",
+  "categories": ["games", "puzzle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
