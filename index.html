@@ -82,10 +82,10 @@ h1,h2,.title,.lvl,.node,.bigstars,.play{font-family:'Lilita One','Baloo 2',syste
 <style>
 .lvl{font-size:30px;font-weight:700;text-shadow:0 3px 0 #1a0640,0 0 18px #c48bff;text-align:center}
 .sub{text-align:center;font-size:13px;opacity:.8;margin-top:2px}
-.board{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:clamp(30px,6vw,40px) clamp(10px,3.2vw,20px);padding:24px 0;perspective:900px}
-.tube{position:relative;width:clamp(46px,13vw,62px);height:clamp(178px,45vw,228px);padding:0;border-radius:0 0 32px 32px;background:radial-gradient(ellipse 55% 9% at 50% 97%,rgba(170,225,255,.3),transparent 75%),linear-gradient(90deg,rgba(200,235,255,.16),rgba(255,255,255,.03) 18%,rgba(255,255,255,0) 50%,rgba(255,255,255,.04) 80%,rgba(200,235,255,.18));border:1.5px solid rgba(190,230,255,.8);border-top:0;transition:transform .28s cubic-bezier(.3,1.4,.5,1),box-shadow .2s;transform-origin:50% 8%;box-shadow:inset 3px 0 0 -1px rgba(255,255,255,.35),inset -3px 0 0 -1px rgba(170,225,255,.35),inset 0 -3px 5px rgba(150,215,255,.35);z-index:1}
+.board{flex:1;min-height:0;overflow:hidden;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:clamp(30px,6vw,40px) clamp(10px,3.2vw,20px);padding:24px 0;perspective:900px}
+.tube{position:relative;width:var(--tw,clamp(46px,13vw,62px));height:var(--th,clamp(178px,45vw,228px));padding:0;border-radius:0 0 32px 32px;background:radial-gradient(ellipse 55% 9% at 50% 97%,rgba(170,225,255,.3),transparent 75%),linear-gradient(90deg,rgba(200,235,255,.16),rgba(255,255,255,.03) 18%,rgba(255,255,255,0) 50%,rgba(255,255,255,.04) 80%,rgba(200,235,255,.18));border:1.5px solid rgba(190,230,255,.8);border-top:0;transition:transform .28s cubic-bezier(.3,1.4,.5,1),box-shadow .2s;transform-origin:50% 8%;box-shadow:inset 3px 0 0 -1px rgba(255,255,255,.35),inset -3px 0 0 -1px rgba(170,225,255,.35),inset 0 -3px 5px rgba(150,215,255,.35);z-index:1}
 .tube::before{content:"";position:absolute;left:-4.5px;right:-4.5px;top:-6px;height:12px;border-radius:50%;border:1.5px solid rgba(240,250,255,.95);border-bottom-width:3px;background:radial-gradient(ellipse at 50% 35%,rgba(4,16,44,.75) 40%,rgba(120,190,240,.35) 72%,rgba(230,245,255,.5) 92%);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 2px 3px rgba(0,0,0,.35);z-index:3;pointer-events:none}
-.tube::after{content:"";position:absolute;left:16%;top:12px;width:4px;height:80%;border-radius:4px;background:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.55) 50%,rgba(255,255,255,.05));z-index:3;pointer-events:none;box-shadow:calc(clamp(46px,13vw,62px)*.6) 4px 0 -1px rgba(210,240,255,.35)}
+.tube::after{content:"";position:absolute;left:16%;top:12px;width:4px;height:80%;border-radius:4px;background:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.55) 50%,rgba(255,255,255,.05));z-index:3;pointer-events:none;box-shadow:calc(var(--tw,52px)*.6) 4px 0 -1px rgba(210,240,255,.35)}
 .sh{position:absolute;left:-8%;right:-8%;bottom:-9px;height:12px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.45),transparent 70%);z-index:-1}
 .liq{position:absolute;inset:7px 3px 3px;border-radius:6px 6px 26px 26px;box-shadow:inset 0 0 8px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column-reverse}
 body[data-skin=neon] .tube{--rim:#39e6ff;box-shadow:0 0 14px #39e6ff,inset 0 0 12px #39e6ff66}
@@ -122,7 +122,7 @@ body[data-skin=balls] .seg.rb{background:none}
 .cover.lk{background:#1b0d3add;color:var(--gold)}
 .tut{text-align:center;font-size:15px;background:rgba(0,0,0,.3);border-radius:14px;padding:8px 12px;margin-top:8px;display:none}
 .tut.on{display:block}
-.bar{display:flex;justify-content:center;gap:12px;padding-bottom:8px}
+.bar{flex-shrink:0;display:flex;justify-content:center;gap:12px;padding-bottom:8px}
 .pw{position:relative;min-width:96px;height:54px;border-radius:27px;font-size:17px;font-weight:700;box-shadow:0 5px 0 rgba(0,0,0,.4),0 0 22px var(--gw,transparent),inset 0 -4px 0 rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 18px;border:2px solid rgba(255,255,255,.55);overflow:visible;text-shadow:0 2px 2px rgba(0,0,0,.3)}
 .pw::after{content:"";position:absolute;left:10%;right:10%;top:4px;height:42%;border-radius:20px;background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.05));pointer-events:none}
 .pw:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
@@ -187,7 +187,9 @@ body[data-skin=balls] .seg.rb{background:none}
 </style>
 <div class="modal" id="mWin"><div class="card">
   <h2>Sweet!</h2><div class="bigstars" id="wStars"></div><p id="wTxt"></p>
+  <div id="wStreak" style="display:none;margin:-4px auto 10px;width:max-content;background:#ff7a1a;border-radius:16px;padding:3px 12px;font-weight:700;font-size:14px"></div>
   <button class="go" id="next">Next level</button>
+  <button class="go" id="shareWa" style="background:linear-gradient(#3ee67f,#1fae55);color:#fff;margin-top:10px">💬 Share on WhatsApp</button>
   <button class="alt" id="dbl">Double coins (watch ad)</button>
   <button class="alt" id="toMap">Level map</button>
 </div></div>
@@ -218,6 +220,17 @@ body[data-skin=balls] .seg.rb{background:none}
   <button class="alt" id="unlockAd">Unlock (watch ad)</button>
 </div></div>
 <canvas id="fx"></canvas>
+<div class="modal" id="mDev"><div class="card">
+  <button class="x" data-close aria-label="Close">✕</button>
+  <h2>Owner menu</h2><p>Only for testing. Players never see this.</p>
+  <div style="display:flex;gap:8px;margin-bottom:10px"><input id="devLv" type="number" min="1" value="1" style="flex:1;min-width:0;height:48px;border-radius:14px;border:0;padding:0 14px;font:inherit;font-size:18px"><button class="go" id="devGo" style="width:auto;padding:0 18px;margin:0">Play level</button></div>
+  <button class="go" id="devMode" style="margin-top:2px">Owner mode: OFF</button>
+  <button class="alt" id="devWin">Solve this level now</button>
+  <button class="alt" id="devCoins">+1000 coins</button>
+  <button class="alt" id="devUnlock">Unlock all tubes &amp; themes</button>
+  <button class="alt" id="devDaily">Reset daily reward &amp; spin</button>
+  <button class="alt" id="devReset" style="background:#7a1030">Reset all progress</button>
+</div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -320,6 +333,7 @@ function draw(){
     const cov=ice[i]?`<div class="cover ice"><div><b>❄</b>${ice[i]} moves</div></div>`:lock[i]?`<div class="cover lk"><div><b>🔒</b>Tap</div></div>`:'';
     return`<button class="tube${i===sel?' sel':''}${full(i)?' done':''}" data-i="${i}" aria-label="Tube ${i+1}" style="--g:${t.length&&t[0]!==RB&&hidden[i]===0?COLORS[t[0]]:t.length?COLORS[t[t.length-1]]||'#ffd23d':'#7fb8ff'}"><span class="sh"></span><div class="liq">${segs}</div>${cov}</button>`}).join('');
   $('lvl').textContent=mode==='daily'?'Daily challenge':'Level '+cur;$('moves').textContent='Moves '+moves;coins();
+  fit();
   $('ub').textContent=undos;$('tb').textContent=adds;
   $('undo').disabled=!hist.length||!undos;$('add').disabled=!adds;
 }
@@ -347,6 +361,18 @@ function animPour(a,b){
     },380);
   },320);
 }
+function fit(){
+  const bd=$('board'),n=tubes.length;if(!n||!bd.clientHeight)return;
+  const W=bd.clientWidth-8,H=bd.clientHeight-40,gx=12,gy=36;let best=20;
+  for(let per=1;per<=n;per++){const rows=Math.ceil(n/per);
+    let tw=Math.min(62,(W-(per-1)*gx)/per);const th=Math.min(tw*3.7,228);
+    if(rows*th+(rows-1)*gy>H)tw=Math.min(tw,((H-(rows-1)*gy)/rows)/3.7);
+    if(tw>best)best=tw}
+  best=Math.max(26,Math.floor(best));
+  bd.style.setProperty('--tw',best+'px');bd.style.setProperty('--th',Math.round(Math.min(best*3.7,228))+'px');
+  bd.style.rowGap=gy+'px';bd.style.columnGap=gx+'px';
+}
+addEventListener('resize',()=>{if($('game').classList.contains('on'))fit()});
 $('board').addEventListener('click',e=>{
   if(busy)return;
   const b=e.target.closest('.tube');if(!b)return;const i=+b.dataset.i;
@@ -360,8 +386,8 @@ $('board').addEventListener('click',e=>{
 });
 $('undo').onclick=()=>{if(!hist.length||!undos)return;const h=hist.pop();tubes=h.t;hidden=h.h;ice=h.ice;lock=h.lock;moves=h.m;undos--;sel=-1;draw()};
 $('add').onclick=()=>{if(!adds)return;adds--;tubes.push([]);hidden.push(0);ice.push(0);lock.push(false);beep(660);draw()};
-$('restart').onclick=()=>build(cur,mode==='daily');
-$('home').onclick=()=>{renderMap();show('map')};
+$('restart').onclick=()=>{if(mode!=='daily'){S.ws=0;save()}build(cur,mode==='daily')};
+$('home').onclick=()=>{if(mode!=='daily'&&!solved()){S.ws=0;save()}renderMap();show('map')};
 $('hint').onclick=()=>{
   if(S.coins<50)return toast('You need 50 coins for a hint');
   let best=null;
@@ -389,12 +415,15 @@ function win(){
   confetti();
   if(mode==='daily'){
     const first=S.dc!==today(),st=starsFor(moves);reward=first?150:0;S.dc=today();if(first)addCoins(150);save();
-    shareTxt=`Mystery Pour Daily ${new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'})}\n${'⭐'.repeat(st)} solved in ${moves} moves!\nCan you beat me? https://santuvfx-glitch.github.io/mysterypour/`;
+    shareTxt=`Mystery Pour Daily ${new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'})}\n${'⭐'.repeat(st)} solved in ${moves} moves!\nCan you beat me?\nhttps://play.google.com/store/apps/details?id=com.happytap.colorsort`;
     $('wStars').innerHTML='<i>★</i>'.repeat(st)+'★'.repeat(3-st);$('wTxt').textContent=`Solved in ${moves} moves`+(first?' · +150 coins':'');
+    $('wStreak').style.display='none';
     $('dbl').disabled=false;$('dbl').textContent='Copy result to share';$('next').textContent='Back to map';open('mWin');fanfare();return;
   }
   $('next').textContent='Next level';
-  const st=starsFor(moves);reward=15+cur*2+st*5;
+  const st=starsFor(moves);
+  S.ws=(S.ws||0)+1;$('wStreak').style.display=S.ws>=2?'block':'none';$('wStreak').textContent='🔥 '+S.ws+'-level win streak!';
+  shareTxt=`🧪 I solved Level ${cur} in ${moves} moves ${'⭐'.repeat(st)}`+(S.ws>=2?`\n🔥 ${S.ws}-level win streak!`:'')+`\nCan you beat me? 😎\nhttps://play.google.com/store/apps/details?id=com.happytap.colorsort`;reward=15+cur*2+st*5;
   S.stars[cur]=Math.max(S.stars[cur]||0,st);if(cur===S.level)S.level++;addCoins(reward);
   $('wStars').innerHTML='<i>★</i>'.repeat(st)+'★'.repeat(3-st);
   $('wTxt').textContent=`Solved in ${moves} moves · +${reward} coins`;
@@ -402,6 +431,7 @@ function win(){
   open('mWin');fanfare();
 }
 let shareTxt='';
+$('shareWa').onclick=()=>{const u='https://wa.me/?text='+encodeURIComponent(shareTxt);const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
 $('next').onclick=()=>{close('mWin');if(mode==='daily'){renderMap();show('map')}else{interstitial();build(cur+1)}};
 $('toMap').onclick=()=>{close('mWin');renderMap();show('map')};
 $('dbl').onclick=()=>{if($('dbl').disabled)return;
@@ -410,7 +440,7 @@ $('dbl').onclick=()=>{if($('dbl').disabled)return;
 /* ---------- map ---------- */
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
 function renderMap(){
-  const lo=Math.max(1,S.level-25),hi=S.level+8,out=[];
+  const lo=Math.max(1,S.level-25),hi=S.level+(S.dev?60:8),out=[];
   for(let lv=hi;lv>=lo;lv--){
     const sp=spec(lv),st=S.stars[lv]||0,cls=lv<S.level?'done':lv===S.level?'cur':'lock';
     const tag=lv>=S.level-1?(sp.locked?'Lock':sp.rainbow?'Rainbow':sp.frozen?'Ice':''):'';
@@ -422,7 +452,7 @@ function renderMap(){
   $('dDaily').classList.toggle('on',S.dLast!==today());$('dSpin').classList.toggle('on',S.spin!==today());$('dDc').classList.toggle('on',S.dc!==today());
   requestAnimationFrame(()=>{const c=$('path').querySelector('.cur');if(c)c.scrollIntoView({block:'center'})});
 }
-$('path').addEventListener('click',e=>{const n=e.target.closest('.node');if(!n)return;const lv=+n.dataset.l;if(lv>S.level)return toast('Finish level '+S.level+' first');build(lv)});
+$('path').addEventListener('click',e=>{const n=e.target.closest('.node');if(!n)return;const lv=+n.dataset.l;if(lv>S.level&&!S.dev)return toast('Finish level '+S.level+' first');build(lv)});
 $('playBtn').onclick=()=>build(S.level);
 $('oDc').onclick=()=>build(1,true);
 $('snd').onclick=()=>{S.snd=S.snd?0:1;save();$('snd').style.opacity=S.snd?1:.4;toast(S.snd?'Sound on':'Sound off')};
@@ -475,6 +505,29 @@ $('items').addEventListener('click',e=>{
 $('oShop').onclick=()=>{renderShop();open('mShop')};
 
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* ---------- hidden owner menu: only on the owner's phone ---------- */
+const OWNER_HASH='787eb7a8ba8b843845e0eb93c8c50c322d9dd61f993bd2a95de63bcb61665847';
+let isOwner=false;try{isOwner=localStorage.getItem('mp_owner')===OWNER_HASH}catch(e){}
+if(location.hash.startsWith('#owner-')&&window.crypto&&crypto.subtle){
+  const code=decodeURIComponent(location.hash.slice(7));
+  crypto.subtle.digest('SHA-256',new TextEncoder().encode(code)).then(b=>{
+    const hx=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+    if(hx===OWNER_HASH){isOwner=true;try{localStorage.setItem('mp_owner',hx)}catch(e){}toast('Owner access ON for this phone')}
+    try{history.replaceState(null,'',location.pathname)}catch(e){}
+  });
+}
+if(!isOwner)S.dev=false;
+let devTaps=0,devT;
+document.querySelector('.title').addEventListener('click',()=>{if(!isOwner)return;devTaps++;clearTimeout(devT);devT=setTimeout(()=>devTaps=0,1500);if(devTaps>=7){devTaps=0;$('devLv').value=S.level;devLabel();open('mDev')}});
+$('lvl').addEventListener('click',()=>{if(!isOwner)return;devTaps++;clearTimeout(devT);devT=setTimeout(()=>devTaps=0,1500);if(devTaps>=7){devTaps=0;$('devLv').value=cur;devLabel();open('mDev')}});
+$('devGo').onclick=()=>{const v=Math.max(1,parseInt($('devLv').value)||1);if(v>S.level){S.level=v;save()}close('mDev');build(v)};
+$('devWin').onclick=()=>{if(!$('game').classList.contains('on'))return toast('Open a level first');close('mDev');moves=Math.max(moves,1);win()};
+function devLabel(){$('devMode').textContent='Owner mode: '+(S.dev?'ON – tap any level on the map':'OFF');$('devMode').style.filter=S.dev?'':'grayscale(1)'}
+$('devMode').onclick=()=>{S.dev=!S.dev;save();devLabel();renderMap();toast(S.dev?'Owner mode ON: open any level from the map':'Owner mode OFF')};
+$('devCoins').onclick=()=>{addCoins(1000);toast('+1000 coins')};
+$('devUnlock').onclick=()=>{S.own=[...new Set([...S.own,...SKINS.map(x=>x.id),...BGS.map(x=>x.id)])];save();toast('Everything unlocked')};
+$('devDaily').onclick=()=>{S.dLast='';S.spin='';S.dc='';save();renderMap();toast('Daily reward, spin & challenge reset')};
+$('devReset').onclick=()=>{if($('devReset').dataset.sure){try{localStorage.removeItem('candysort2')}catch(e){}location.reload()}else{$('devReset').dataset.sure=1;$('devReset').textContent='Tap again to confirm reset'}};
 applyLook();$('snd').style.opacity=S.snd?1:.4;renderMap();
 if(S.dLast!==today()){renderDaily();open('mDaily')}
 }
