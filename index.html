@@ -29,7 +29,8 @@ body{margin:0;color:var(--ink);font:600 16px/1.3 'Baloo 2',system-ui,sans-serif;
 body[data-bg=diwali]{background:radial-gradient(circle at 20% 15%,#ffd16655 0 2px,transparent 3px) 0 0/60px 60px,radial-gradient(circle at 70% 60%,#ff8a2a55 0 2px,transparent 3px) 0 0/80px 80px,radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 70%) fixed}
 button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.screen{position:relative;}#cheer{position:fixed;left:50%;bottom:120px;transform:translate(-50%,10px);background:#fffffff0;color:#4b12a8;padding:8px 16px;border-radius:20px;font-size:14px;font-weight:700;box-shadow:0 4px 18px #0006;opacity:0;transition:opacity .5s,transform .5s;pointer-events:none;z-index:4;max-width:86vw;text-align:center}#cheer.on{opacity:1;transform:translate(-50%,0)}.screen{z-index:1;display:none;flex-direction:column;height:100%;max-width:560px;margin:auto;padding:12px 14px}
+.screen{position:relative;}#cInfo .ci{display:flex;gap:8px;margin:4px 0 8px}#cInfo .ci div{flex:1;border-radius:14px;padding:8px 4px;text-align:center;font-size:12px;background:rgba(0,0,0,.3)}#cInfo .ci b{display:block;font-size:28px;line-height:1.1}#cInfo .lv{background:linear-gradient(#ffd23d,#f0a800)!important;color:#4a2b00}#cInfo .mv{background:linear-gradient(#ff9a2e,#ff5a1f)!important;color:#fff}#cInfo .rw{background:linear-gradient(#6dff9c,#1fbf5a)!important;color:#053d1a}#moves.chm{width:max-content;margin:2px auto 0;background:#ff7a1a;color:#fff;border-radius:10px;padding:1px 10px;font-weight:700}#moves.chm.over{background:#e0304e}
+#cheer{position:fixed;left:50%;bottom:160px;transform:translate(-50%,10px);background:#fffffff0;color:#4b12a8;padding:8px 16px;border-radius:20px;font-size:14px;font-weight:700;box-shadow:0 4px 18px #0006;opacity:0;transition:opacity .5s,transform .5s;pointer-events:none;z-index:4;max-width:86vw;text-align:center}#cheer.on{opacity:1;transform:translate(-50%,0)}.screen{z-index:1;display:none;flex-direction:column;height:100%;max-width:560px;margin:auto;padding:12px 14px}
 .screen.on{display:flex}
 h1,h2,.title,.lvl,.node,.bigstars,.play{font-family:'Lilita One','Baloo 2',system-ui,sans-serif;font-weight:400;letter-spacing:.5px}
 .pw,.go,.feat,.buy,.tab,.pill{font-weight:700}
@@ -79,7 +80,7 @@ h1,h2,.title,.lvl,.node,.bigstars,.play{font-family:'Lilita One','Baloo 2',syste
   </div>
   <div class="path" id="path"></div>
   <div id="cheer"></div><button class="play" id="playBtn">Play level 1</button>
-  <a href="privacy.html" style="text-align:center;font-size:13px;color:#ffffffaa;padding:4px 0 2px">Privacy policy</a>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><button id="oCode" style="height:36px;padding:0 14px;border-radius:18px;background:rgba(255,255,255,.14);font-size:14px">⚔️ Enter friend's code</button><a href="privacy.html" style="font-size:13px;color:#ffffffaa">Privacy policy</a></div>
 </section>
 
 <style>
@@ -233,6 +234,15 @@ body[data-skin=balls] .seg.rb{background:none}
   <div id="deal"></div><div class="tabs"><button class="tab on" data-t="skin">Tubes</button><button class="tab" data-t="bg">Themes</button><button class="tab" data-t="pu">Power-ups</button></div>
   <div class="items" id="items"></div>
 </div></div>
+<div class="modal" id="mCode"><div class="card">
+  <button class="x" data-close aria-label="Close">✕</button>
+  <h2>⚔️ Friend's code</h2><p>Paste the code your friend sent you on WhatsApp.</p>
+  <input id="cIn" placeholder="MP-25-14-F58T" autocomplete="off" autocapitalize="characters" style="width:100%;box-sizing:border-box;height:50px;border-radius:14px;border:2px solid #ffffff55;background:rgba(0,0,0,.3);color:#fff;font-size:20px;text-align:center;letter-spacing:1px;margin:6px 0 8px">
+  <div id="cInfo"></div>
+  <p id="cErr" style="color:#ffb3b3;font-size:13px;min-height:16px;margin:0 0 6px"></p>
+  <button class="alt" id="cPaste">📋 Paste code</button>
+  <button class="go" id="cGo">Go</button>
+</div></div>
 <div class="modal" id="mLock"><div class="card">
   <button class="x" data-close aria-label="Close">✕</button>
   <h2>Locked tube</h2><p>Finish any tube to open it for free — or unlock it now.</p>
@@ -378,7 +388,7 @@ function draw(){
     const segs=t.map((c,j)=>{const tp=j===t.length-1?' top':'';return j<hidden[i]?`<div class="seg hid${tp}">?</div>`:c===RB?`<div class="seg rb${tp}" style="--c:#ffd23d">★</div>`:`<div class="seg${tp}" style="--c:${COLORS[c]}"></div>`}).join('');
     const cov=ice[i]?`<div class="cover ice"><div><b>❄</b>${ice[i]} moves</div></div>`:lock[i]?`<div class="cover lk"><div><b>🔒</b>Tap</div></div>`:'';
     return`<button class="tube${i===sel?' sel':''}${full(i)?' done':''}" data-i="${i}" aria-label="Tube ${i+1}" style="--g:${t.length&&t[0]!==RB&&hidden[i]===0?COLORS[t[0]]:t.length?COLORS[t[t.length-1]]||'#ffd23d':'#7fb8ff'}"><span class="sh"></span><div class="liq">${segs}</div>${cov}</button>`}).join('');
-  $('lvl').textContent=mode==='daily'?'Daily challenge':mode==='ch'?'⚔️ Beat '+chI.m+' moves':'Level '+cur;$('moves').textContent='Moves '+moves;coins();
+  $('lvl').textContent=mode==='daily'?'Daily challenge':mode==='ch'?'⚔️ Level '+cur:'Level '+cur;$('moves').textContent=mode==='ch'?'Moves '+moves+' / '+chI.m:'Moves '+moves;$('moves').classList.toggle('chm',mode==='ch');$('moves').classList.toggle('over',mode==='ch'&&moves>chI.m);coins();
   fit();
   const pu=S.pu||{};$('ub').textContent=undos+(pu.u||0);$('tb').textContent=adds+(pu.a||0);
   $('undo').disabled=!hist.length||!(undos+(pu.u||0));$('add').disabled=!(adds+(pu.a||0));
@@ -488,9 +498,7 @@ function win(){
   if(mode==='ch'){const C=S.ch,id=chI.id,first=!C.p[id];if(first){C.p[id]=1;addCoins(40)}save();
     $('wStars').innerHTML='<i>★</i>'.repeat(3);$('wStreak').style.display='none';
     $('wTxt').textContent=`You: ${moves} moves · Friend: ${chI.m} moves`+(first?' · +40 coins':'')+(moves<chI.m?' 🏆 You beat them!':'');
-    shareTxt=`✅ I finished your Mystery Pour challenge!
-Level ${chI.l} in ${moves} moves (you: ${chI.m})${moves<chI.m?' — I beat you 😎':''}
-Tap to see my result: ${BASE}#cr=${id}-${moves}`;
+    shareTxt=`✅ I finished your Mystery Pour challenge!\nLevel ${chI.l} in ${moves} moves (you: ${chI.m})${moves<chI.m?' — I beat you 😎':''}\n\n🎁 Your reward code:\nR-${id}-${moves}\n\nOpen the game → tap "⚔️ Enter friend's code" → paste it for +60 coins!`;
     $('shareWa').textContent=C.b[id]?'💬 Result sent':'📨 Send result back (+60)';$('dbl').disabled=true;$('dbl').textContent='Challenge complete';$('next').textContent='Back to map';open('mWin');fanfare();return}
   $('shareWa').textContent='💬 Share on WhatsApp';
   if(mode==='daily'){
@@ -513,11 +521,30 @@ Tap to see my result: ${BASE}#cr=${id}-${moves}`;
 let shareTxt='',chI=null;const BASE=location.origin+location.pathname;
 S.ch=S.ch||{s:{},p:{},b:{},g:{},d:'',n:0};
 function startCh(c){chI=c;build(c.l);mode='ch';draw();show('game')}
-$('chBtn').onclick=()=>{const C=S.ch,id=Math.random().toString(36).slice(2,8);C.s[id]=1;if(C.d!==today()){C.d=today();C.n=0}
+const newId=()=>{const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<4;i++)r+=A[Math.random()*A.length|0];return r};
+const copy=t=>{try{navigator.clipboard.writeText(t)}catch(e){}};
+const wa=t=>{const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+$('chBtn').onclick=()=>{const C=S.ch,id=newId();C.s[id]=cur;if(C.d!==today()){C.d=today();C.n=0}
   let got=0;if(C.n<3){C.n++;got=40;addCoins(40)}save();
-  const t=`⚔️ I solved Mystery Pour Level ${cur} in ${moves} moves!\nCan you beat me? Play my challenge 👇\n${BASE}#ch=${cur}-${moves}-${id}\n\nNo game yet? Get it free:\nhttps://play.google.com/store/apps/details?id=com.happytap.colorsort`;
-  const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
-  toast(got?'Challenge sent! +40 coins':'Challenge sent! (coin bonus is 3 per day)')};
+  const code=`MP-${cur}-${moves}-${id}`;copy(code);
+  wa(`⚔️ I solved Mystery Pour Level ${cur} in ${moves} moves! Can you beat me? 😎\n\n🎮 My challenge code:\n${code}\n\nOpen the game → tap "⚔️ Enter friend's code" → paste it.\nNo game yet? Get it free:\nhttps://play.google.com/store/apps/details?id=com.happytap.colorsort`);
+  toast((got?'Challenge sent! +40 coins':'Challenge sent! (coin bonus is 3 per day)')+' · code copied')};
+function useCode(raw){const v=raw.trim().toUpperCase().replace(/\s+/g,'');let m;
+  if((m=v.match(/MP-(\d+)-(\d+)-([A-Z0-9]{4,6})/)))return goCh({l:+m[1],m:+m[2],id:m[3]});
+  if((m=v.match(/R-([A-Z0-9]{4,6})-(\d+)/)))return goRes(m[1],m[2]);
+  return 'That code looks wrong — copy it again from WhatsApp'}
+function goCh(c){if(c.l<1||c.l>67)return'That level does not exist';if(S.ch.s[c.id])return'This is your own challenge 😊';if(S.ch.p[c.id])toast('You already won this one — play again for fun!');
+  setTimeout(()=>{document.querySelectorAll('.modal.on').forEach(x=>x.classList.remove('on'));startCh(c);toast('⚔️ Friend challenge: beat '+c.m+' moves!')},300)}
+function goRes(id,mv){if(!S.ch.s[id])return'This reward code is for another player';if(S.ch.g[id])return'You already got coins for this code';
+  S.ch.g[id]=1;addCoins(60);save();$('mCode').classList.remove('on');setTimeout(()=>{SFX.unlock();toast('🎉 Your friend finished your challenge in '+mv+' moves! +60 coins')},300)}
+$('oCode').onclick=()=>{$('cIn').value='';preview();open('mCode')};
+$('cPaste').onclick=async()=>{try{$('cIn').value=(await navigator.clipboard.readText()).trim();preview()}catch(e){$('cErr').textContent='Long-press the box and tap Paste'}};
+function preview(){const v=$('cIn').value.trim().toUpperCase().replace(/\s+/g,'');let m,h='';
+  if((m=v.match(/MP-(\d+)-(\d+)-([A-Z0-9]{4,6})/)))h=`<div class="ci"><div class="lv">Level<b>${m[1]}</b></div><div class="mv">Friend's moves<b>${m[2]}</b></div><div class="rw">Win<b>+40</b></div></div><p style="margin:0 0 4px;font-size:13px">Finish in <b>${m[2]} moves or less</b> to beat your friend!</p>`;
+  else if((m=v.match(/R-([A-Z0-9]{4,6})-(\d+)/))){const L=S.ch.s[m[1]];h=`<div class="ci">${L>1||L===1?`<div class="lv">Level<b>${L}</b></div>`:''}<div class="mv">Friend finished in<b>${m[2]}</b></div><div class="rw">You get<b>+60</b></div></div>`}
+  $('cInfo').innerHTML=h;$('cGo').textContent=h?(v.startsWith('R')?'Claim +60 coins':'⚔️ Start challenge'):'Go';$('cErr').textContent=''}
+$('cIn').addEventListener('input',preview);
+$('cGo').onclick=()=>{const e=useCode($('cIn').value);$('cErr').textContent=e||''};
 function chLink(){const h=location.hash;let m;
   if((m=h.match(/^#ch=(\d+)-(\d+)-(\w+)$/))){history.replaceState(null,'',BASE);const c={l:+m[1],m:+m[2],id:m[3]};
     if(S.ch.s[c.id])return toast('This is your own challenge 😊');if(S.ch.p[c.id])toast('You already won this challenge — play again for fun!');
@@ -526,7 +553,7 @@ function chLink(){const h=location.hash;let m;
     if(!S.ch.s[id])return toast('This result is for another player');if(S.ch.g[id])return toast('You already got coins for this result');
     S.ch.g[id]=1;addCoins(60);save();setTimeout(()=>{SFX.unlock();toast('🎉 Your friend finished your challenge in '+m[2]+' moves! +60 coins')},400)}}
 addEventListener('hashchange',chLink);
-$('shareWa').onclick=()=>{if(mode==='ch'&&!S.ch.b[chI.id]){S.ch.b[chI.id]=1;addCoins(60);SFX.coin();toast('+60 coins for sending your result!');$('shareWa').textContent='💬 Result sent'}const u='https://wa.me/?text='+encodeURIComponent(shareTxt);const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+$('shareWa').onclick=()=>{if(mode==='ch')copy('R-'+chI.id+'-'+moves);if(mode==='ch'&&!S.ch.b[chI.id]){S.ch.b[chI.id]=1;addCoins(60);SFX.coin();toast('+60 coins for sending your result!');$('shareWa').textContent='💬 Result sent'}const u='https://wa.me/?text='+encodeURIComponent(shareTxt);const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
 $('next').onclick=()=>{close('mWin');if(mode==='daily'||mode==='ch'){renderMap();show('map')}else{interstitial();build(cur+1)}};
 $('toMap').onclick=()=>{close('mWin');renderMap();show('map')};
 $('dbl').onclick=()=>{if($('dbl').disabled)return;
