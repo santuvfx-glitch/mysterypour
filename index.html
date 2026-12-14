@@ -29,14 +29,14 @@ body{margin:0;color:var(--ink);font:600 16px/1.3 'Baloo 2',system-ui,sans-serif;
 body[data-bg=diwali]{background:radial-gradient(circle at 20% 15%,#ffd16655 0 2px,transparent 3px) 0 0/60px 60px,radial-gradient(circle at 70% 60%,#ff8a2a55 0 2px,transparent 3px) 0 0/80px 80px,radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 70%) fixed}
 button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.screen{display:none;flex-direction:column;height:100%;max-width:560px;margin:auto;padding:12px 14px}
+.screen{position:relative;}#cheer{position:fixed;left:50%;bottom:120px;transform:translate(-50%,10px);background:#fffffff0;color:#4b12a8;padding:8px 16px;border-radius:20px;font-size:14px;font-weight:700;box-shadow:0 4px 18px #0006;opacity:0;transition:opacity .5s,transform .5s;pointer-events:none;z-index:4;max-width:86vw;text-align:center}#cheer.on{opacity:1;transform:translate(-50%,0)}.screen{z-index:1;display:none;flex-direction:column;height:100%;max-width:560px;margin:auto;padding:12px 14px}
 .screen.on{display:flex}
 h1,h2,.title,.lvl,.node,.bigstars,.play{font-family:'Lilita One','Baloo 2',system-ui,sans-serif;font-weight:400;letter-spacing:.5px}
 .pw,.go,.feat,.buy,.tab,.pill{font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body data-bg="grape">
+<body data-bg="grape"><div id="sky"></div>
 
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -57,6 +57,9 @@ h1,h2,.title,.lvl,.node,.bigstars,.play{font-family:'Lilita One','Baloo 2',syste
 .node.lock{background:#3b2a66;color:#8a7bb5;box-shadow:0 6px 0 #1d1240}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .node .st{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:15px;white-space:nowrap;color:var(--gold);letter-spacing:1px;text-shadow:0 2px 0 #0007}
+.spk{position:absolute;width:18px;height:18px;margin:-9px;pointer-events:none;background:radial-gradient(circle,#fff 0 9%,rgba(255,246,200,.8) 16%,transparent 34%),linear-gradient(90deg,transparent,rgba(255,255,255,.9) 50%,transparent) center/100% 1.5px no-repeat,linear-gradient(transparent,rgba(255,255,255,.9) 50%,transparent) center/1.5px 100% no-repeat;filter:drop-shadow(0 0 3px #fff3b0);opacity:0;transform:scale(0);animation:spk var(--t,3.2s) ease-out infinite;animation-delay:var(--d)}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}#sky .spk{position:absolute}
+@keyframes spk{0%,60%,100%{opacity:0;transform:scale(0) rotate(0)}70%{opacity:1;transform:scale(calc(var(--s)*1.2)) rotate(20deg)}80%{opacity:.9;transform:scale(var(--s)) rotate(40deg)}94%{opacity:0;transform:scale(calc(var(--s)*.3)) rotate(70deg)}}
 .node .tag{position:absolute;top:-8px;right:-14px;font-size:11px;background:#fff;color:#4b12a8;border-radius:8px;padding:2px 6px;white-space:nowrap}
 .play{height:60px;border-radius:30px;font-size:22px;font-weight:700;background:linear-gradient(#6dff9c,#1fbf5a);color:#053d1a;box-shadow:0 6px 0 #0a6b2e;margin:6px 0 8px}
 .play:active{transform:translateY(3px);box-shadow:0 3px 0 #0a6b2e}
@@ -75,7 +78,7 @@ h1,h2,.title,.lvl,.node,.bigstars,.play{font-family:'Lilita One','Baloo 2',syste
     <button class="feat" id="oDc"><b>🏆</b>Challenge<span class="dot" id="dDc"></span></button>
   </div>
   <div class="path" id="path"></div>
-  <button class="play" id="playBtn">Play level 1</button>
+  <div id="cheer"></div><button class="play" id="playBtn">Play level 1</button>
   <a href="privacy.html" style="text-align:center;font-size:13px;color:#ffffffaa;padding:4px 0 2px">Privacy policy</a>
 </section>
 
@@ -89,7 +92,9 @@ h1,h2,.title,.lvl,.node,.bigstars,.play{font-family:'Lilita One','Baloo 2',syste
 .sh{position:absolute;left:-8%;right:-8%;bottom:-9px;height:12px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.45),transparent 70%);z-index:-1}
 .liq{position:absolute;inset:7px 3px 3px;border-radius:6px 6px 26px 26px;box-shadow:inset 0 0 8px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column-reverse}
 body[data-skin=neon] .tube{--rim:#39e6ff;box-shadow:0 0 14px #39e6ff,inset 0 0 12px #39e6ff66}
-body[data-skin=gold] .tube{--rim:#ffc83d;border-width:4px;box-shadow:0 0 12px #ffc83d88,inset -6px 0 0 #fff3}
+body[data-skin=gold] .tube{--rim:#ffc83d;border:2.5px solid #ffcf4a;border-top:0;box-shadow:0 0 14px #ffc83d99,inset 3px 0 0 -1px #fff6cc,inset -3px 0 0 -1px #ffb30088}
+[data-skin=gold] .tube::before{border-color:#fff1b0;background:radial-gradient(ellipse at 50% 35%,#3a2600 40%,#c98a00 72%,#ffe58a 92%);box-shadow:0 0 8px #ffc83d,0 2px 3px #0006}
+[data-skin=gold] .tube::after{background:linear-gradient(#fffbe0,#ffe08a 50%,transparent)}
 body[data-skin=candy] .tube{--rim:#ff6fb5;border-width:4px}
 body[data-skin=ice] .tube{--rim:#cfefff;box-shadow:0 0 16px #bfeaff88,inset 0 0 20px #bfeaff55}
 .tube.sel{transform:translateY(-24px);box-shadow:0 0 0 3px var(--gold),0 0 26px var(--gold);-webkit-box-reflect:none}
@@ -114,6 +119,7 @@ body[data-skin=balls] .seg::before{content:"";bottom:auto;right:auto;position:ab
 body[data-skin=balls] .seg.rb::before{background:radial-gradient(circle at 34% 28%,#fff 0 7%,transparent 16%),conic-gradient(#ff3d7f,#ffd23d,#5dff7a,#2fd3ff,#a64dff,#ff3d7f)}
 body[data-skin=balls] .seg.rb{background:none}
 .stream{position:fixed;width:7px;border-radius:4px;z-index:6;transform-origin:top;animation:fall .14s ease-out;pointer-events:none}
+#pw{position:fixed;inset:0;width:100vw;height:100vh;z-index:6;pointer-events:none;overflow:visible}#pw .f{animation:pf .16s ease-out forwards}@keyframes pf{from{stroke-dashoffset:var(--L)}to{stroke-dashoffset:0}}#pw .dr{animation:dr .45s ease-out forwards}@keyframes dr{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--x),var(--y));opacity:0}}#pw .rg{transform-box:fill-box;transform-origin:center;animation:rg .5s ease-out forwards}@keyframes rg{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}.seg.new{animation:rise .3s ease-out}@keyframes rise{from{transform:scaleY(0);transform-origin:bottom}}
 @keyframes fall{from{transform:scaleY(0)}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
 .cover{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:13px;z-index:2;border-radius:inherit}
@@ -167,6 +173,15 @@ body[data-skin=balls] .seg.rb{background:none}
 .day b{font-size:16px}
 .day.got{opacity:.45}.day.now{background:var(--gold);color:#4a2b00;box-shadow:0 0 16px var(--gold)}
 .day.big{grid-column:span 2}
+#mDaily .days{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}#mDaily .day{padding:6px 0;font-size:10px}#mDaily .day b{font-size:13px}#mDaily .day.got{opacity:1;background:linear-gradient(#ff9a2e,#ff5a1f)}
+.sk{text-align:center;margin:-4px 0 8px}.fl{font-size:58px;line-height:1;filter:drop-shadow(0 0 14px #ff7a1a)}.fl.off{filter:grayscale(1);opacity:.5}
+.cnt{font-size:32px;font-weight:800;background:linear-gradient(#fff3a0,#ff9a2e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.msb{height:10px;border-radius:6px;background:rgba(255,255,255,.12);margin:12px 2px 4px;overflow:hidden}.msb i{display:block;height:100%;background:linear-gradient(90deg,#ff5a1f,#ffd23d)}
+.ms{display:flex;justify-content:space-between;font-size:11px;margin-bottom:10px}.ms span{text-align:center}.ms b{display:block;font-size:20px}.ms .ok{opacity:.45}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.bx{background:rgba(0,0,0,.25);border-radius:14px;padding:8px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.bx b{font-size:22px}.bx small{opacity:.75;font-size:10px}.bx .buy{height:32px;font-size:12px}
+.deal{display:flex;gap:10px;align-items:center;background:linear-gradient(90deg,#ff3d8b,#ff8a1f);border-radius:16px;padding:8px 10px;margin-bottom:12px;box-shadow:0 0 18px #ff3d8b66}.deal .sw{width:70px;height:54px;flex:none}.deal div{flex:1;text-align:left;font-size:12px}.deal b{display:block;font-size:14px}.deal s{opacity:.7}.deal .buy{width:auto;padding:0 12px;flex:none}
+.item{position:relative;border:2px solid var(--rc,transparent)}.rar{font-size:10px;font-weight:800;color:var(--rc);letter-spacing:.5px}.item.lk .sw{filter:grayscale(.8) brightness(.6)}.lkt{position:absolute;top:28px;left:0;right:0;text-align:center;font-size:22px}
+.pu{font-size:34px;height:70px;display:grid;place-items:center}
 .wheelbox{position:relative;width:min(280px,72vw);aspect-ratio:1;margin:8px auto 12px}
 .wheel{position:absolute;inset:0;border-radius:50%;border:6px solid #fff;box-shadow:0 0 24px #0008;transition:transform 4s cubic-bezier(.15,.85,.2,1)}
 .wl{position:absolute;left:50%;top:50%;width:0;height:0;font-size:17px;font-weight:700;color:#fff;text-shadow:0 2px 0 #0008}
@@ -189,14 +204,19 @@ body[data-skin=balls] .seg.rb{background:none}
   <h2>Sweet!</h2><div class="bigstars" id="wStars"></div><p id="wTxt"></p>
   <div id="wStreak" style="display:none;margin:-4px auto 10px;width:max-content;background:#ff7a1a;border-radius:16px;padding:3px 12px;font-weight:700;font-size:14px"></div>
   <button class="go" id="next">Next level</button>
+  <button class="go" id="chBtn" style="background:linear-gradient(#ff9a2e,#ff5a1f);color:#fff;margin-top:10px">⚔️ Challenge a friend</button>
   <button class="go" id="shareWa" style="background:linear-gradient(#3ee67f,#1fae55);color:#fff;margin-top:10px">💬 Share on WhatsApp</button>
   <button class="alt" id="dbl">Double coins (watch ad)</button>
   <button class="alt" id="toMap">Level map</button>
 </div></div>
 <div class="modal" id="mDaily"><div class="card">
   <button class="x" data-close aria-label="Close">✕</button>
-  <h2>Daily reward</h2><p>Come back every day — the 7th day pays the most.</p>
+  <h2>Daily streak</h2>
+  <div class="sk"><div class="fl" id="skF">🔥</div><div class="cnt" id="skN">0 DAYS</div><p id="skP" style="margin:2px 0 8px"></p></div>
   <div class="days" id="days"></div>
+  <div class="msb"><i id="msF"></i></div><div class="ms" id="ms"></div>
+  <div class="r2"><div class="bx"><b>🛡️</b>Streak Shield<small>Saves 1 missed day</small><span id="shN"></span><button class="buy" id="buySh"><span class="coin"></span>300</button></div>
+  <div class="bx"><b>🧩</b>Daily Puzzle<small>Today's special level</small><span>+150 coins</span><button class="buy use" id="goDc">Play</button></div></div>
   <button class="go" id="claim">Claim</button>
 </div></div>
 <div class="modal" id="mSpin"><div class="card">
@@ -210,7 +230,7 @@ body[data-skin=balls] .seg.rb{background:none}
   <button class="x" data-close aria-label="Close">✕</button>
   <h2>Shop</h2>
   <div class="pill" style="justify-content:center;margin:0 auto 12px;width:max-content"><span class="coin"></span><span class="cv">0</span></div>
-  <div class="tabs"><button class="tab on" data-t="skin">Tubes</button><button class="tab" data-t="bg">Themes</button></div>
+  <div id="deal"></div><div class="tabs"><button class="tab on" data-t="skin">Tubes</button><button class="tab" data-t="bg">Themes</button><button class="tab" data-t="pu">Power-ups</button></div>
   <div class="items" id="items"></div>
 </div></div>
 <div class="modal" id="mLock"><div class="card">
@@ -261,8 +281,8 @@ function interstitial(){if(ADS&&++winCount%3===0)adBreak({type:'next',name:'leve
 const DAILY=[20,30,40,50,75,100,200];
 const WHEEL=[20,50,30,100,25,200,40,75];
 const WCOL=['#ff3d7f','#2fd3ff','#ffb000','#1fbf5a','#a64dff','#ff8a2a','#1f5bff','#ff5ad9'];
-const SKINS=[{id:'classic',n:'Classic glass',p:0,c:'#ffffffaa'},{id:'balls',n:'Candy balls 3D',p:200,c:'#ffffffaa'},{id:'neon',n:'Neon',p:300,c:'#39e6ff'},{id:'candy',n:'Candy stripe',p:500,c:'#ff6fb5'},{id:'ice',n:'Ice crystal',p:700,c:'#cfefff'},{id:'gold',n:'Royal gold',p:1200,c:'#ffc83d'}];
-const BGS=[{id:'grape',n:'Midnight blue',p:0,a:'#1a4a9e',b:'#04102b'},{id:'purple',n:'Grape night',p:150,a:'#5b1bb5',b:'#2a0b5e'},{id:'ocean',n:'Deep ocean',p:250,a:'#0a6fb3',b:'#03203f'},{id:'mint',n:'Mint garden',p:400,a:'#13a07f',b:'#03332c'},{id:'sunset',n:'Sunset',p:600,a:'#e0507a',b:'#3a0a2a'},{id:'diwali',n:'Diwali lights',p:900,a:'#b23c00',b:'#2a0700'}];
+const SKINS=[{id:'classic',n:'Classic glass',p:0,c:'#ffffffaa'},{id:'balls',n:'Candy balls 3D',p:200,c:'#ffffffaa'},{id:'neon',n:'Neon',p:300,c:'#39e6ff'},{id:'candy',n:'Candy stripe',p:500,c:'#ff6fb5'},{id:'ice',n:'Ice crystal',p:700,c:'#cfefff',l:20},{id:'gold',n:'Royal gold',p:2500,c:'#ffc83d',l:40}];
+const BGS=[{id:'grape',n:'Midnight blue',p:0,a:'#1a4a9e',b:'#04102b'},{id:'purple',n:'Grape night',p:150,a:'#5b1bb5',b:'#2a0b5e'},{id:'ocean',n:'Deep ocean',p:250,a:'#0a6fb3',b:'#03203f'},{id:'mint',n:'Mint garden',p:400,a:'#13a07f',b:'#03332c'},{id:'sunset',n:'Sunset',p:600,a:'#e0507a',b:'#3a0a2a',l:15},{id:'diwali',n:'Diwali lights',p:1500,a:'#b23c00',b:'#2a0700',l:30}];
 
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
@@ -275,8 +295,34 @@ try{const s=JSON.parse(localStorage.getItem('candysort2')||'null');if(s)S=Object
 const save=()=>{try{localStorage.setItem('candysort2',JSON.stringify(S))}catch(e){}};
 
 let ac;
-function beep(f,d=.08,t='sine'){if(!S.snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
-const fanfare=()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.15,'triangle'),i*110));
+function beep(f,d=.08,t='sine'){}
+/* ---------- sound effects (chosen by the owner) ---------- */
+let mst;
+function AC(){if(!S.snd)return null;try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();mst=ac.createGain();mst.gain.value=.8;mst.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
+function tone(f,t0,d,type='sine',v=.25,f2){const a=AC();if(!a)return;const o=a.createOscillator(),g=a.createGain(),n=a.currentTime;o.type=type;o.frequency.setValueAtTime(f,n+t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+t0+d);g.gain.setValueAtTime(.0001,n+t0);g.gain.exponentialRampToValueAtTime(v,n+t0+.01);g.gain.exponentialRampToValueAtTime(.0001,n+t0+d);o.connect(g).connect(mst);o.start(n+t0);o.stop(n+t0+d+.05)}
+function noise(t0,d,v=.2,fq=1000,q=1,type='bandpass',f2){const a=AC();if(!a)return;const n=a.currentTime,len=Math.floor(a.sampleRate*d),b=a.createBuffer(1,len,a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<len;i++)ch[i]=Math.random()*2-1;const sr=a.createBufferSource();sr.buffer=b;const fl=a.createBiquadFilter();fl.type=type;fl.frequency.setValueAtTime(fq,n+t0);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,n+t0+d);fl.Q.value=q;const g=a.createGain();g.gain.setValueAtTime(.0001,n+t0);g.gain.exponentialRampToValueAtTime(v,n+t0+.02);g.gain.exponentialRampToValueAtTime(.0001,n+t0+d);sr.connect(fl).connect(g).connect(mst);sr.start(n+t0)}
+const bubble=(t0,f=400,v=.22)=>tone(f,t0,.09,'sine',v,f*2.2);
+const SFX={
+ select:()=>bubble(0,500,.25),                                                     // Soft pop
+ pour:()=>{noise(0,.55,.12,700,2,'bandpass',1500);for(let i=0;i<6;i++)bubble(.05+i*.08,300+Math.random()*300,.14)}, // Bubbly liquid
+ wrong:()=>{tone(180,0,.08,'sawtooth',.1);tone(150,.1,.1,'sawtooth',.1)},            // Double buzz
+ tubeDone:()=>{noise(0,.06,.3,1500,1);tone(1046,.06,.4,'triangle',.18);tone(1568,.12,.4,'triangle',.14)}, // Cork pop + chime
+ win:()=>{[523,659,784,1046,1318].forEach((f,i)=>tone(f,i*.1,.25,'triangle',.18));tone(1046,.55,.6,'triangle',.18);tone(1318,.55,.6,'sine',.12)}, // Happy fanfare
+ star:t=>{tone(2093,t,.2,'sine',.12);tone(2637,t+.08,.25,'sine',.1)},                  // Twinkle
+ coin:()=>{tone(988,0,.08,'square',.08);tone(1318,.08,.25,'square',.08)},             // Coin
+ spin:()=>{let t=0,g=.05;for(let i=0;i<21;i++){noise(t,.03,.3,2500,4);t+=g;g*=1.12}return t}, // Slowing wheel (wooden ticks)
+ spinStop:()=>tone(1046,0,.5,'triangle',.18),
+ daily:()=>{tone(392,0,.2,'triangle',.18);tone(523,.15,.2,'triangle',.18);tone(784,.3,.6,'triangle',.2);noise(.3,.5,.05,6000,1,'highpass')}, // Treasure
+ button:()=>bubble(0,600,.18),                                                     // Bubble tap
+ undo:()=>tone(900,0,.2,'sine',.15,400),                                             // Rewind
+ hint:()=>{for(let i=0;i<5;i++)tone(1500+i*250,i*.04,.2,'sine',.07)},                // Magic glimmer
+ addTube:()=>{tone(1200,0,.15,'sine',.15);noise(0,.05,.15,4000,2)},                  // Glass place
+ ice:()=>{noise(0,.6,.08,1500,2,'bandpass',500);tone(1600,0,.4,'sine',.06,800)},      // Ice melt
+ unlock:()=>{noise(0,.05,.3,2000,3);[659,880,1318].forEach((f,i)=>tone(f,.08+i*.08,.3,'sine',.14))}, // Treasure unlock
+ reveal:()=>{tone(600,0,.25,'sine',.12,1200);noise(0,.2,.05,5000,1,'highpass')},     // Mystery reveal
+ buy:()=>{[1046,1318,1568,2093].forEach((f,i)=>tone(f,i*.06,.3,'sine',.11))}          // Unlock sparkle
+};
+const fanfare=()=>SFX.win();
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),1800)}
 function coins(){document.querySelectorAll('.cv').forEach(e=>e.textContent=S.coins)}
 function addCoins(n){S.coins+=n;save();coins()}
@@ -321,21 +367,21 @@ function pour(a,b){
   hist.push({t:tubes.map(x=>x.slice()),h:hidden.slice(),ice:ice.slice(),lock:lock.slice(),m:moves});
   let k=Math.min(run(a).k,CAP-tubes[b].length);
   while(k--)tubes[b].push(tubes[a].pop());
-  if(hidden[a]>=tubes[a].length)hidden[a]=Math.max(0,tubes[a].length-1);
+  const hb=hidden[a];if(hidden[a]>=tubes[a].length)hidden[a]=Math.max(0,tubes[a].length-1);
+  if(hidden[a]<hb)setTimeout(SFX.reveal,250);
   moves++;
-  ice=ice.map(v=>{if(v===1)toast('The frozen tube melted!');return Math.max(0,v-1)});
-  if(tubes.filter((_,i)=>full(i)).length>before){beep(880,.2,'triangle');if(lock.some(Boolean)){lock=lock.map(()=>false);toast('Tube complete — locked tube opened!')}}
-  else{beep(520,.1,'triangle');setTimeout(()=>beep(780,.08,'triangle'),70)}
+  ice=ice.map(v=>{if(v===1){toast('The frozen tube melted!');SFX.ice()}return Math.max(0,v-1)});
+  if(tubes.filter((_,i)=>full(i)).length>before){SFX.tubeDone();if(lock.some(Boolean)){lock=lock.map(()=>false);setTimeout(SFX.unlock,350);toast('Tube complete — locked tube opened!')}}
 }
 function draw(){
   $('board').innerHTML=tubes.map((t,i)=>{
     const segs=t.map((c,j)=>{const tp=j===t.length-1?' top':'';return j<hidden[i]?`<div class="seg hid${tp}">?</div>`:c===RB?`<div class="seg rb${tp}" style="--c:#ffd23d">★</div>`:`<div class="seg${tp}" style="--c:${COLORS[c]}"></div>`}).join('');
     const cov=ice[i]?`<div class="cover ice"><div><b>❄</b>${ice[i]} moves</div></div>`:lock[i]?`<div class="cover lk"><div><b>🔒</b>Tap</div></div>`:'';
     return`<button class="tube${i===sel?' sel':''}${full(i)?' done':''}" data-i="${i}" aria-label="Tube ${i+1}" style="--g:${t.length&&t[0]!==RB&&hidden[i]===0?COLORS[t[0]]:t.length?COLORS[t[t.length-1]]||'#ffd23d':'#7fb8ff'}"><span class="sh"></span><div class="liq">${segs}</div>${cov}</button>`}).join('');
-  $('lvl').textContent=mode==='daily'?'Daily challenge':'Level '+cur;$('moves').textContent='Moves '+moves;coins();
+  $('lvl').textContent=mode==='daily'?'Daily challenge':mode==='ch'?'⚔️ Beat '+chI.m+' moves':'Level '+cur;$('moves').textContent='Moves '+moves;coins();
   fit();
-  $('ub').textContent=undos;$('tb').textContent=adds;
-  $('undo').disabled=!hist.length||!undos;$('add').disabled=!adds;
+  const pu=S.pu||{};$('ub').textContent=undos+(pu.u||0);$('tb').textContent=adds+(pu.a||0);
+  $('undo').disabled=!hist.length||!(undos+(pu.u||0));$('add').disabled=!(adds+(pu.a||0));
 }
 let busy=false;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -349,16 +395,21 @@ function animPour(a,b){
   const T=`translate(${dx}px,${dy}px) rotate(${ang}deg)`;
   A.classList.add('pouring');A.style.transform=T;
   const top=tubes[a][tubes[a].length-1],col=top===RB?'#ffd23d':COLORS[top];
-  const k=Math.min(run(a).k,CAP-tubes[b].length),fillTop=rb.bottom-6-(tubes[b].length+k)/CAP*(rb.height-9);
+  const k=Math.min(run(a).k,CAP-tubes[b].length),lq=B.querySelector('.liq').getBoundingClientRect(),fillTop=lq.bottom-tubes[b].length/CAP*lq.height+2;
   setTimeout(()=>{
-    const st=document.createElement('div');st.className='stream';
-    st.style.cssText=`left:${rb.left+rb.width/2-3.5}px;top:${rb.top-14}px;height:${Math.max(20,fillTop-rb.top+14)}px;background:linear-gradient(90deg,${col},#fff8,${col})`;
-    document.body.appendChild(st);beep(300,.25,'sine');
+    const r=A.getBoundingClientRect(),w=Math.max(6,rb.width*.2),mx=side>0?r.right-w*.6:r.left+w*.6,my=r.top+r.height*(.12)+w,ex=rb.left+rb.width/2,ey=fillTop;
+    const d=`M${mx},${my} C${mx+side*w*2.2},${my+2} ${ex},${my+(ey-my)*.35} ${ex},${ey}`,L=Math.hypot(ex-mx,ey-my)*1.4|0;
+    let h=`<defs><filter id="pg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs><path d="${d}" stroke="${col}" stroke-width="${w*1.6}" opacity=".35" filter="url(#pg)" fill="none"/>`;
+    h+=`<g class="f" style="--L:${L}" stroke-dasharray="${L}" stroke-linecap="round" fill="none"><path d="${d}" stroke="${col}" stroke-width="${w}" opacity=".92"/><path d="${d}" stroke="#fff" stroke-opacity=".35" stroke-width="${w*.4}" transform="translate(${-side*w*.15},0)"/><path d="${d}" stroke="#fff" stroke-opacity=".9" stroke-width="1.3" transform="translate(${-side*w*.3},0)"/></g>`;
+    h+=`<ellipse class="rg" cx="${ex}" cy="${ey}" rx="${rb.width*.32}" ry="${rb.width*.09}" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.4"/>`;
+    for(let i=0;i<7;i++){const a=-Math.PI*(.15+.7*i/6),dd=rb.width*(.35+Math.random()*.4);h+=`<circle class="dr" cx="${ex}" cy="${ey}" r="${1.5+Math.random()*2}" fill="${col}" style="--x:${Math.cos(a)*dd}px;--y:${Math.sin(a)*dd}px;animation-delay:${.12+i*.03}s;opacity:0"/>`}
+    const st=document.createElementNS('http://www.w3.org/2000/svg','svg');st.id='pw';st.innerHTML=h;
+    document.body.appendChild(st);SFX.pour();
     setTimeout(()=>{
-      st.remove();finish();
+      st.remove();finish();const nb=tubeEl(b);if(nb){const sg=nb.querySelectorAll('.seg');for(let j=sg.length-k;j<sg.length;j++)sg[j]&&sg[j].classList.add('new')}
       const N=tubeEl(a);N.classList.add('pouring');N.style.transition='none';N.style.transform=T;void N.offsetWidth;
       N.style.transition='';N.style.transform='';setTimeout(()=>{N.classList.remove('pouring');busy=false},330);
-    },380);
+    },460);
   },320);
 }
 function fit(){
@@ -377,33 +428,54 @@ $('board').addEventListener('click',e=>{
   if(busy)return;
   const b=e.target.closest('.tube');if(!b)return;const i=+b.dataset.i;
   if(lock[i]&&sel<0)return open('mLock');
-  if(ice[i]&&sel<0){beep(160,.15,'square');return toast('Frozen — make '+ice[i]+' more moves')}
-  if(sel<0){if(tubes[i].length&&!full(i)){sel=i;beep(400)}}
+  if(ice[i]&&sel<0){SFX.wrong();return toast('Frozen — make '+ice[i]+' more moves')}
+  if(sel<0){if(tubes[i].length&&!full(i)){sel=i;SFX.select()}}
   else if(sel===i)sel=-1;
   else if(canPour(sel,i)){animPour(sel,i);return}
-  else{beep(160,.15,'square');sel=(tubes[i].length&&!blocked(i)&&!full(i))?i:-1}
+  else{SFX.wrong();sel=(tubes[i].length&&!blocked(i)&&!full(i))?i:-1}
   draw();
 });
-$('undo').onclick=()=>{if(!hist.length||!undos)return;const h=hist.pop();tubes=h.t;hidden=h.h;ice=h.ice;lock=h.lock;moves=h.m;undos--;sel=-1;draw()};
-$('add').onclick=()=>{if(!adds)return;adds--;tubes.push([]);hidden.push(0);ice.push(0);lock.push(false);beep(660);draw()};
-$('restart').onclick=()=>{if(mode!=='daily'){S.ws=0;save()}build(cur,mode==='daily')};
+$('undo').onclick=()=>{if(!hist.length)return;if(!undos){if(!(S.pu&&S.pu.u))return;S.pu.u--;undos++;save()}const h=hist.pop();tubes=h.t;hidden=h.h;ice=h.ice;lock=h.lock;moves=h.m;undos--;sel=-1;SFX.undo();draw()};
+$('add').onclick=()=>{if(!adds){if(!(S.pu&&S.pu.a))return;S.pu.a--;adds++;save()}adds--;tubes.push([]);hidden.push(0);ice.push(0);lock.push(false);SFX.addTube();draw()};
+$('restart').onclick=()=>{if(mode==='ch')return startCh(chI);if(mode!=='daily'){S.ws=0;save()}build(cur,mode==='daily')};
 $('home').onclick=()=>{if(mode!=='daily'&&!solved()){S.ws=0;save()}renderMap();show('map')};
+const hkey=s=>s.t.map((x,i)=>x.join(',')+'|'+s.h[i]+'|'+s.ice[i]+(s.lock[i]?'L':'')).join(';');let plan=null;
+function solveFrom(st,limit){
+  const rn=(s,t)=>{const a=s.t[t];let c=null,k=0;for(let i=a.length-1;i>=s.h[t];i--){const x=a[i];if(x===RB||c===null||x===c){if(x!==RB&&c===null)c=x;k++}else break}return{c,k}};
+  const fl=(s,i)=>{const t=s.t[i];if(t.length!==CAP||s.h[i])return false;return new Set(t.filter(x=>x!==RB)).size<=1};
+  const ok=(s,a,b)=>{if(a===b||s.ice[a]||s.lock[a]||s.ice[b]||s.lock[b]||!s.t[a].length||s.t[b].length>=CAP||s.h[a]>=s.t[a].length)return false;const B=s.t[b];if(!B.length)return true;const tb=B[B.length-1],c=rn(s,a).c;return tb===RB||c===null||tb===c};
+  const done=s=>s.t.every((t,i)=>!t.length||fl(s,i));
+  const mv=(s,a,b)=>{const before=s.t.filter((_,i)=>fl(s,i)).length;const t=s.t.map(x=>x.slice()),h=s.h.slice();let k=Math.min(rn(s,a).k,CAP-t[b].length);while(k--)t[b].push(t[a].pop());if(h[a]>=t[a].length)h[a]=Math.max(0,t[a].length-1);let r={t,h,ice:s.ice.map(v=>Math.max(0,v-1)),lock:s.lock.slice()};if(r.t.filter((_,i)=>fl(r,i)).length>before)r.lock=r.lock.map(()=>false);return r};
+  const ck=s=>s.t.map((x,i)=>x.join(',')+'|'+s.h[i]+'|'+s.ice[i]+(s.lock[i]?'L':'')).sort().join(';');
+  const H=s=>{let v=0;for(let i=0;i<s.t.length;i++){const t=s.t[i];if(!t.length)continue;let c=t[0];for(let j=1;j<t.length;j++){if(t[j]!==c&&t[j]!==RB){v++;c=t[j]}}v+=s.h[i]*.5}return v};
+  const heap=[],push=x=>{heap.push(x);let i=heap.length-1;while(i){const p=(i-1)>>1;if(heap[p].f<=x.f)break;heap[i]=heap[p];i=p}heap[i]=x},
+    pop=()=>{const top=heap[0],x=heap.pop();if(heap.length){let i=0;for(;;){let c=2*i+1;if(c>=heap.length)break;if(c+1<heap.length&&heap[c+1].f<heap[c].f)c++;if(heap[c].f>=x.f)break;heap[i]=heap[c];i=c}heap[i]=x}return top};
+  const seen=new Map();push({s:st,g:0,f:H(st)*1.5,par:null,m:null});seen.set(ck(st),0);let n=0;
+  while(heap.length&&n++<limit){const N=pop();const s=N.s;
+    if(done(s)){const p=[];for(let x=N;x.par;x=x.par)p.unshift({a:x.m.a,b:x.m.b,k:hkey(x.par.s)});return p}
+    let emptyUsed=false;
+    for(let a=0;a<s.t.length;a++){if(fl(s,a))continue;const r=rn(s,a),whole=r.k===s.t[a].length;
+      for(let b=0;b<s.t.length;b++){if(!ok(s,a,b))continue;const e=!s.t[b].length;if(e&&(whole||emptyUsed===b+1))continue;
+        const ns=mv(s,a,b),K=ck(ns),g=N.g+1;if(seen.has(K)&&seen.get(K)<=g)continue;seen.set(K,g);push({s:ns,g,f:g+H(ns)*1.5,par:N,m:{a,b}})}
+    }}
+  return null;
+}
 $('hint').onclick=()=>{
   if(S.coins<50)return toast('You need 50 coins for a hint');
-  let best=null;
-  for(let a=0;a<tubes.length;a++)for(let b=0;b<tubes.length;b++){
-    if(!canPour(a,b)||full(a))continue;
-    const whole=run(a).k===tubes[a].length-hidden[a]&&!hidden[a];
-    if(whole&&!tubes[b].length)continue;
-    const s=(tubes[b].length?10:0)+(hidden[a]?3:0)+run(a).k;
-    if(!best||s>best.s)best={a,b,s};
-  }
-  if(!best)return toast('No good moves — try Undo or + Tube');
-  addCoins(-50);draw();
-  [best.a,best.b].forEach(i=>document.querySelector(`.tube[data-i="${i}"]`).classList.add('hint'));
+  const st={t:tubes.map(x=>x.slice()),h:hidden.slice(),ice:ice.slice(),lock:lock.slice()};
+  const ck=hkey(st);let p=plan&&plan.find((m,i)=>m.k===ck)?plan.slice(plan.findIndex(m=>m.k===ck)):null;
+  if(!p){p=solveFrom(st,60000);plan=p}
+  if(!p&&lock.some(Boolean)&&solveFrom({...st,lock:st.lock.map(()=>false)},40000)){const li=lock.findIndex(Boolean);toast('Open the 🔒 locked tube to continue!');const e=tubeEl(li);if(e)e.classList.add('hint');return}
+  if(!p){const st2={t:[...st.t,[]],h:[...st.h,0],ice:[...st.ice,0],lock:[...st.lock,false]};
+    if((adds+((S.pu||{}).a||0))&&solveFrom(st2,30000)){toast('You are stuck 😅 Tap + Tube to get out!');{const e=$('add');e.classList.add('hint');setTimeout(()=>e.classList.remove('hint'),3000)}return}
+    if(hist.length){toast('This path is stuck 😅 Tap Undo a few times, or Restart');{const e=$('undo');e.classList.add('hint');setTimeout(()=>e.classList.remove('hint'),3000)}return}
+    return toast('Try Restart for a fresh start')}
+  if(!p.length)return;
+  addCoins(-50);sel=p[0].a;draw();SFX.hint();toast('Pour into the glowing tube 👇');
+  tubeEl(p[0].b).classList.add('hint');
 };
-$('unlockCoins').onclick=()=>{if(S.coins<80)return toast('Not enough coins');addCoins(-80);lock=lock.map(()=>false);close('mLock');draw()};
-$('unlockAd').onclick=()=>rewarded('unlock-tube',()=>{lock=lock.map(()=>false);close('mLock');draw();toast('Tube unlocked!')});
+$('unlockCoins').onclick=()=>{if(S.coins<80)return toast('Not enough coins');addCoins(-80);lock=lock.map(()=>false);close('mLock');draw();SFX.unlock()};
+$('unlockAd').onclick=()=>rewarded('unlock-tube',()=>{lock=lock.map(()=>false);close('mLock');draw();SFX.unlock();toast('Tube unlocked!')});
 
 function confetti(){
   if(reduce)return;const c=$('fx'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,P=[];
@@ -412,7 +484,15 @@ function confetti(){
 }
 function starsFor(m){return m<=Math.ceil(nColors*2.6)?3:m<=Math.ceil(nColors*3.6)?2:1}
 function win(){
-  confetti();
+  confetti();$('chBtn').style.display=mode==='lv'?'':'none';
+  if(mode==='ch'){const C=S.ch,id=chI.id,first=!C.p[id];if(first){C.p[id]=1;addCoins(40)}save();
+    $('wStars').innerHTML='<i>★</i>'.repeat(3);$('wStreak').style.display='none';
+    $('wTxt').textContent=`You: ${moves} moves · Friend: ${chI.m} moves`+(first?' · +40 coins':'')+(moves<chI.m?' 🏆 You beat them!':'');
+    shareTxt=`✅ I finished your Mystery Pour challenge!
+Level ${chI.l} in ${moves} moves (you: ${chI.m})${moves<chI.m?' — I beat you 😎':''}
+Tap to see my result: ${BASE}#cr=${id}-${moves}`;
+    $('shareWa').textContent=C.b[id]?'💬 Result sent':'📨 Send result back (+60)';$('dbl').disabled=true;$('dbl').textContent='Challenge complete';$('next').textContent='Back to map';open('mWin');fanfare();return}
+  $('shareWa').textContent='💬 Share on WhatsApp';
   if(mode==='daily'){
     const first=S.dc!==today(),st=starsFor(moves);reward=first?150:0;S.dc=today();if(first)addCoins(150);save();
     shareTxt=`Mystery Pour Daily ${new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'})}\n${'⭐'.repeat(st)} solved in ${moves} moves!\nCan you beat me?\nhttps://play.google.com/store/apps/details?id=com.happytap.colorsort`;
@@ -428,14 +508,29 @@ function win(){
   $('wStars').innerHTML='<i>★</i>'.repeat(st)+'★'.repeat(3-st);
   $('wTxt').textContent=`Solved in ${moves} moves · +${reward} coins`;
   $('dbl').disabled=false;$('dbl').textContent='Double coins (watch ad)';
-  open('mWin');fanfare();
+  open('mWin');fanfare();for(let k=0;k<st;k++)SFX.star(.75+k*.18);
 }
-let shareTxt='';
-$('shareWa').onclick=()=>{const u='https://wa.me/?text='+encodeURIComponent(shareTxt);const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
-$('next').onclick=()=>{close('mWin');if(mode==='daily'){renderMap();show('map')}else{interstitial();build(cur+1)}};
+let shareTxt='',chI=null;const BASE=location.origin+location.pathname;
+S.ch=S.ch||{s:{},p:{},b:{},g:{},d:'',n:0};
+function startCh(c){chI=c;build(c.l);mode='ch';draw();show('game')}
+$('chBtn').onclick=()=>{const C=S.ch,id=Math.random().toString(36).slice(2,8);C.s[id]=1;if(C.d!==today()){C.d=today();C.n=0}
+  let got=0;if(C.n<3){C.n++;got=40;addCoins(40)}save();
+  const t=`⚔️ I solved Mystery Pour Level ${cur} in ${moves} moves!\nCan you beat me? Play my challenge 👇\n${BASE}#ch=${cur}-${moves}-${id}\n\nNo game yet? Get it free:\nhttps://play.google.com/store/apps/details?id=com.happytap.colorsort`;
+  const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  toast(got?'Challenge sent! +40 coins':'Challenge sent! (coin bonus is 3 per day)')};
+function chLink(){const h=location.hash;let m;
+  if((m=h.match(/^#ch=(\d+)-(\d+)-(\w+)$/))){history.replaceState(null,'',BASE);const c={l:+m[1],m:+m[2],id:m[3]};
+    if(S.ch.s[c.id])return toast('This is your own challenge 😊');if(S.ch.p[c.id])toast('You already won this challenge — play again for fun!');
+    setTimeout(()=>{document.querySelectorAll('.modal.on').forEach(x=>x.classList.remove('on'));startCh(c);toast('⚔️ Friend challenge: beat '+c.m+' moves!')},300)}
+  else if((m=h.match(/^#cr=(\w+)-(\d+)$/))){history.replaceState(null,'',BASE);const id=m[1];
+    if(!S.ch.s[id])return toast('This result is for another player');if(S.ch.g[id])return toast('You already got coins for this result');
+    S.ch.g[id]=1;addCoins(60);save();setTimeout(()=>{SFX.unlock();toast('🎉 Your friend finished your challenge in '+m[2]+' moves! +60 coins')},400)}}
+addEventListener('hashchange',chLink);
+$('shareWa').onclick=()=>{if(mode==='ch'&&!S.ch.b[chI.id]){S.ch.b[chI.id]=1;addCoins(60);SFX.coin();toast('+60 coins for sending your result!');$('shareWa').textContent='💬 Result sent'}const u='https://wa.me/?text='+encodeURIComponent(shareTxt);const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+$('next').onclick=()=>{close('mWin');if(mode==='daily'||mode==='ch'){renderMap();show('map')}else{interstitial();build(cur+1)}};
 $('toMap').onclick=()=>{close('mWin');renderMap();show('map')};
 $('dbl').onclick=()=>{if($('dbl').disabled)return;
-  if(mode==='daily'){try{navigator.clipboard.writeText(shareTxt).then(()=>toast('Copied! Paste it in WhatsApp'),()=>toast(shareTxt))}catch(e){toast(shareTxt)}return}rewarded('double-coins',()=>{$('dbl').disabled=true;addCoins(reward);$('dbl').textContent='+'+reward+' coins added'})};
+  if(mode==='daily'){try{navigator.clipboard.writeText(shareTxt).then(()=>toast('Copied! Paste it in WhatsApp'),()=>toast(shareTxt))}catch(e){toast(shareTxt)}return}rewarded('double-coins',()=>{SFX.coin();$('dbl').disabled=true;addCoins(reward);$('dbl').textContent='+'+reward+' coins added'})};
 
 /* ---------- map ---------- */
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
@@ -445,7 +540,8 @@ function renderMap(){
     const sp=spec(lv),st=S.stars[lv]||0,cls=lv<S.level?'done':lv===S.level?'cur':'lock';
     const tag=lv>=S.level-1?(sp.locked?'Lock':sp.rainbow?'Rainbow':sp.frozen?'Ice':''):'';
     const off=50+Math.sin(lv*1.1)*30;
-    out.push(`<div style="padding-left:calc(${off}% - 36px)"><button class="node ${cls}" data-l="${lv}" aria-label="Level ${lv}">${lv}${tag?`<span class="tag">${tag}</span>`:''}${lv<S.level?`<span class="st">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span>`:''}</button></div>`);
+    const spk='';
+    out.push(`<div style="position:relative;padding-left:calc(${off}% - 36px)">${spk}<button class="node ${cls}" data-l="${lv}" aria-label="Level ${lv}">${lv}${tag?`<span class="tag">${tag}</span>`:''}${lv<S.level?`<span class="st">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span>`:''}</button></div>`);
   }
   $('path').innerHTML=out.join('');
   $('playBtn').textContent='Play level '+S.level;coins();
@@ -458,14 +554,29 @@ $('oDc').onclick=()=>build(1,true);
 $('snd').onclick=()=>{S.snd=S.snd?0:1;save();$('snd').style.opacity=S.snd?1:.4;toast(S.snd?'Sound on':'Sound off')};
 
 /* ---------- daily ---------- */
-function dayIndex(){return S.dLast===yesterday()?S.streak%7:0}
+const MS=[{d:7,c:300,i:'🎁'},{d:14,c:600,i:'🧰'},{d:30,c:1000,i:'👑',sk:'gold'}];
+const dago=n=>{const d=new Date();d.setDate(d.getDate()-n);return dstr(d)};
+function live(){return S.dLast===today()||S.dLast===yesterday()?S.streak:S.dLast===dago(2)&&S.shield>0?S.streak:0}
+function dayIndex(){return live()%7}
 function renderDaily(){
-  const claimed=S.dLast===today(),idx=claimed?(S.streak-1)%7:dayIndex();
-  $('days').innerHTML=DAILY.map((v,i)=>`<div class="day${i===6?' big':''}${i<idx||(claimed&&i===idx)?' got':''}${!claimed&&i===idx?' now':''}">Day ${i+1}<b>${v}</b><span class="coin"></span></div>`).join('');
+  const claimed=S.dLast===today(),n=live(),idx=claimed?(n-1)%7:n%7,saved=!claimed&&S.dLast===dago(2)&&S.shield>0&&n>0;
+  $('skN').textContent=n+(n===1?' DAY':' DAYS');$('skF').classList.toggle('off',!n);
+  $('skP').textContent=saved?'🛡️ Your shield will save your streak!':n?'Play every day to keep the fire burning!':'Start a streak today!';
+  $('days').innerHTML=DAILY.map((v,i)=>`<div class="day${i<idx||(claimed&&i===idx)?' got':''}${!claimed&&i===idx?' now':''}">Day ${i+1}<b>${i<idx||(claimed&&i===idx)?'✓':i===6?'💎':'🪙'}</b>${v}</div>`).join('');
+  const nx=MS.find(m=>m.d>n)||MS[2],pv=[0,...MS.map(m=>m.d)].filter(d=>d<=n).pop()||0;
+  $('msF').style.width=Math.min(100,n/30*100)+'%';
+  $('ms').innerHTML=MS.map(m=>`<span class="${n>=m.d?'ok':''}"><b>${m.i}</b>${m.d} days<br>${m.sk?'Gold tubes':'+'+m.c}</span>`).join('');
+  $('shN').textContent='You have '+(S.shield||0);
   $('claim').disabled=claimed;$('claim').textContent=claimed?'Come back tomorrow':'Claim '+DAILY[idx]+' coins';
 }
+$('buySh').onclick=()=>{if((S.shield||0)>=2)return toast('You can hold 2 shields');if(S.coins<300)return toast('Need '+(300-S.coins)+' more coins');addCoins(-300);S.shield=(S.shield||0)+1;save();SFX.buy();renderDaily()};
+$('goDc').onclick=()=>{$('mDaily').classList.remove('on');build(1,true)};
 $('oDaily').onclick=()=>{renderDaily();open('mDaily')};
-$('claim').onclick=()=>{if(S.dLast===today())return;const i=dayIndex();S.streak=(S.dLast===yesterday()?S.streak:0)+1;S.dLast=today();addCoins(DAILY[i]);fanfare();renderDaily();renderMap()};
+$('claim').onclick=()=>{if(S.dLast===today())return;const i=dayIndex();
+  if(S.dLast===yesterday())S.streak++;else if(S.dLast===dago(2)&&S.shield>0&&S.streak){S.shield--;S.streak++;toast('🛡️ Shield saved your streak!')}else S.streak=1;
+  S.dLast=today();addCoins(DAILY[i]);SFX.daily();
+  const m=MS.find(m=>m.d===S.streak);if(m){addCoins(m.c);if(m.sk&&!S.own.includes(m.sk))S.own.push(m.sk);setTimeout(()=>{SFX.unlock();toast(m.i+' '+m.d+'-day streak! +'+m.c+' coins'+(m.sk?' + Gold tubes':''))},600)}
+  save();renderDaily();renderMap()};
 
 /* ---------- spin ---------- */
 let angle=0,spinning=false;
@@ -477,9 +588,9 @@ function spin(paid){
   spinning=true;const k=Math.floor(Math.random()*WHEEL.length);
   angle+=360*5+(360-((angle%360)+k*seg+seg/2)%360);
   $('wheel').style.transform=`rotate(${angle}deg)`;
-  let t=0;const tick=setInterval(()=>{beep(300+Math.random()*300,.03,'square');if(++t>30)clearInterval(tick)},110);
+  SFX.spin();
   if(!paid)S.spin=today();save();
-  setTimeout(()=>{spinning=false;addCoins(WHEEL[k]);fanfare();toast('You won '+WHEEL[k]+' coins!');renderSpin();renderMap()},4100);
+  setTimeout(()=>{spinning=false;addCoins(WHEEL[k]);SFX.spinStop();setTimeout(SFX.coin,250);toast('You won '+WHEEL[k]+' coins!');renderSpin();renderMap()},4100);
 }
 function renderSpin(){const used=S.spin===today();$('spinBtn').disabled=used;$('spinBtn').textContent=used?'Free spin used today':'Spin'}
 $('oSpin').onclick=()=>{renderSpin();open('mSpin')};
@@ -488,22 +599,38 @@ $('spinAd').onclick=()=>rewarded('extra-spin',()=>spin(true));
 
 /* ---------- shop ---------- */
 let tab='skin';
+const PU=[{id:'u',n:'3 extra Undos',p:120,ic:'↶'},{id:'a',n:'Extra tube',p:200,ic:'➕'},{id:'s',n:'Streak Shield',p:300,ic:'🛡️'}];
+const RAR=p=>p<=250?['COMMON','#9fb4d8']:p<=500?['RARE','#39b8ff']:p<=900?['EPIC','#b36bff']:['LEGENDARY','#ffc83d'];
+function swatch(it,sk){return sk?`<div class="sw" style="background:#2a0b5e">${['#ff3d7f','#2fd3ff','#ffd23d'].map(c=>`<span class="mt" style="border-color:${it.c};background:linear-gradient(transparent 40%,${c} 40%)"></span>`).join('')}</div>`:`<div class="sw" style="background:radial-gradient(circle at 50% 0,${it.a},${it.b})"></div>`}
+function dealItem(){const all=[...SKINS,...BGS].filter(x=>x.p&&!S.own.includes(x.id)&&!(x.l>S.level));if(!all.length)return null;let h=0;for(const c of today())h=(h*31+c.charCodeAt(0))%9973;const it=all[h%all.length];return{it,p:Math.round(it.p*.6/10)*10}}
 function renderShop(){
+  const dl=dealItem(),hrs=24-new Date().getHours();
+  $('deal').innerHTML=dl?`<div class="deal">${swatch(dl.it,!!dl.it.c)}<div><b>⚡ DAILY DEAL −40%</b>${dl.it.n} · <s>${dl.it.p}</s><br>Ends in ${hrs}h</div><button class="buy" data-deal="${dl.it.id}"><span class="coin"></span>${dl.p}</button></div>`:'';
+  if(tab==='pu'){$('items').innerHTML=PU.map(x=>`<div class="item" style="--rc:#39b8ff55"><div class="pu">${x.ic}</div><div>${x.n}</div><small>You have ${(S.pu&&S.pu[x.id])||(x.id==='s'?S.shield||0:0)}</small><button class="buy" data-pu="${x.id}"><span class="coin"></span>${x.p}</button></div>`).join('');return}
   const list=tab==='skin'?SKINS:BGS;
   $('items').innerHTML=list.map(it=>{
-    const own=S.own.includes(it.id),eq=S[tab]===it.id;
+    const own=S.own.includes(it.id),eq=S[tab]===it.id,[rn,rc]=RAR(it.p),lk=!own&&it.l>S.level;
+    if(lk)return`<div class="item lk" style="--rc:${rc}">${swatch(it,tab==='skin')}<span class="lkt">🔒</span><span class="rar">${rn}</span><div>${it.n}</div><button class="buy use" disabled>Reach level ${it.l}</button></div>`;
     const sw=tab==='skin'?`<div class="sw" style="background:#2a0b5e">${['#ff3d7f','#2fd3ff','#ffd23d'].map(c=>`<span class="mt" style="border-color:${it.c};background:linear-gradient(transparent 40%,${c} 40%)"></span>`).join('')}</div>`:`<div class="sw" style="background:radial-gradient(circle at 50% 0,${it.a},${it.b})"></div>`;
     const btn=eq?'<button class="buy eq" disabled>Using</button>':own?`<button class="buy use" data-id="${it.id}">Use</button>`:`<button class="buy" data-id="${it.id}"><span class="coin"></span>${it.p}</button>`;
-    return`<div class="item">${sw}<div>${it.n}</div>${btn}</div>`}).join('');
+    return`<div class="item" style="--rc:${it.p?rc:'transparent'}">${sw}${it.p?`<span class="rar">${rn}</span>`:''}<div>${it.n}</div>${btn}</div>`}).join('');
 }
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{tab=t.dataset.t;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));renderShop()});
+$('mShop').addEventListener('click',e=>{
+  const d=e.target.closest('[data-deal]'),u=e.target.closest('[data-pu]');
+  if(d){const dl=dealItem();if(!dl)return;if(S.coins<dl.p)return toast('Need '+(dl.p-S.coins)+' more coins');addCoins(-dl.p);S.own.push(dl.it.id);SFX.buy();toast('Deal! '+dl.it.n+' unlocked');save();renderShop();return}
+  if(u){const x=PU.find(p=>p.id===u.dataset.pu);if(S.coins<x.p)return toast('Need '+(x.p-S.coins)+' more coins');if(x.id==='s'){if((S.shield||0)>=2)return toast('You can hold 2 shields');S.shield=(S.shield||0)+1}else{S.pu=S.pu||{};S.pu[x.id]=(S.pu[x.id]||0)+(x.id==='u'?3:1)}addCoins(-x.p);SFX.buy();save();renderShop();if(typeof draw==='function'&&tubes.length)draw();return}
+});
 $('items').addEventListener('click',e=>{
   const b=e.target.closest('.buy[data-id]');if(!b)return;const id=b.dataset.id,it=[...SKINS,...BGS].find(x=>x.id===id);
-  if(!S.own.includes(id)){if(S.coins<it.p)return toast('Need '+(it.p-S.coins)+' more coins');addCoins(-it.p);S.own.push(id);fanfare()}
+  if(!S.own.includes(id)){if(S.coins<it.p)return toast('Need '+(it.p-S.coins)+' more coins');addCoins(-it.p);S.own.push(id);SFX.buy()}
   S[tab]=id;save();applyLook();renderShop();
 });
 $('oShop').onclick=()=>{renderShop();open('mShop')};
 
+{let h='';for(let k=0;k<14;k++){const r=n=>{const x=Math.sin(k*91.7+n*47.3)*43758.5;return x-Math.floor(x)};let x,y;if(k<6){x=4+r(1)*92;y=1+r(2)*11}else{x=r(1)<.5?1+r(3)*6:93+r(3)*6;y=14+r(2)*80}h+=`<i class="spk" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--d:${(r(4)*4).toFixed(2)}s;--s:${(.35+r(5)**1.5*1.1).toFixed(2)};--t:${(2.8+r(6)*2.4).toFixed(1)}s"></i>`}$('sky').innerHTML=h}
+{const L=['You are doing great! 🌟','Every pour makes you sharper 🧠','Mystery colors fear you 😎','One more level? You got this 💪','Your streak is on fire 🔥','Smart moves, champ! 🏆','Relax, sort, smile 😊','Hidden colors are just surprises 🎁'];let i=Math.random()*L.length|0;setInterval(()=>{if(!$('map').classList.contains('on')||document.querySelector('.modal.on'))return;const c=$('cheer');c.textContent=L[i++%L.length];c.classList.add('on');setTimeout(()=>c.classList.remove('on'),4000)},10000)}
+setTimeout(chLink,600);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* ---------- hidden owner menu: only on the owner's phone ---------- */
 const OWNER_HASH='787eb7a8ba8b843845e0eb93c8c50c322d9dd61f993bd2a95de63bcb61665847';
@@ -524,10 +651,12 @@ $('devGo').onclick=()=>{const v=Math.max(1,parseInt($('devLv').value)||1);if(v>S
 $('devWin').onclick=()=>{if(!$('game').classList.contains('on'))return toast('Open a level first');close('mDev');moves=Math.max(moves,1);win()};
 function devLabel(){$('devMode').textContent='Owner mode: '+(S.dev?'ON – tap any level on the map':'OFF');$('devMode').style.filter=S.dev?'':'grayscale(1)'}
 $('devMode').onclick=()=>{S.dev=!S.dev;save();devLabel();renderMap();toast(S.dev?'Owner mode ON: open any level from the map':'Owner mode OFF')};
-$('devCoins').onclick=()=>{addCoins(1000);toast('+1000 coins')};
+$('devCoins').onclick=()=>{addCoins(1000);SFX.coin();toast('+1000 coins')};
 $('devUnlock').onclick=()=>{S.own=[...new Set([...S.own,...SKINS.map(x=>x.id),...BGS.map(x=>x.id)])];save();toast('Everything unlocked')};
 $('devDaily').onclick=()=>{S.dLast='';S.spin='';S.dc='';save();renderMap();toast('Daily reward, spin & challenge reset')};
 $('devReset').onclick=()=>{if($('devReset').dataset.sure){try{localStorage.removeItem('candysort2')}catch(e){}location.reload()}else{$('devReset').dataset.sure=1;$('devReset').textContent='Tap again to confirm reset'}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('#board'))return;
+  if(b.matches('#undo,#hint,#add,#claim,#spinBtn,#spinAd,.buy,#dbl,#unlockCoins,#unlockAd,#devCoins,.node,#snd'))return;SFX.button()},true);
 applyLook();$('snd').style.opacity=S.snd?1:.4;renderMap();
 if(S.dLast!==today()){renderDaily();open('mDaily')}
 }
