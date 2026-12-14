@@ -236,8 +236,8 @@ body[data-skin=balls] .seg.rb{background:none}
 </div></div>
 <div class="modal" id="mCode"><div class="card">
   <button class="x" data-close aria-label="Close">✕</button>
-  <h2>⚔️ Friend's code</h2><p>Paste the code your friend sent you on WhatsApp.</p>
-  <input id="cIn" placeholder="MP-25-14-F58T" autocomplete="off" autocapitalize="characters" style="width:100%;box-sizing:border-box;height:50px;border-radius:14px;border:2px solid #ffffff55;background:rgba(0,0,0,.3);color:#fff;font-size:20px;text-align:center;letter-spacing:1px;margin:6px 0 8px">
+  <h2>⚔️ Friend's code</h2><p>Copy your friend's whole WhatsApp message and paste it here — the game finds the code.</p>
+  <textarea id="cIn" placeholder="MP-25-14-F58T" autocomplete="off" autocapitalize="characters" style="width:100%;box-sizing:border-box;height:64px;resize:none;padding:8px;font-family:inherit;font-size:16px;border-radius:14px;border:2px solid #ffffff55;background:rgba(0,0,0,.3);color:#fff;font-size:20px;text-align:center;letter-spacing:1px;margin:6px 0 8px" rows="2"></textarea>
   <div id="cInfo"></div>
   <p id="cErr" style="color:#ffb3b3;font-size:13px;min-height:16px;margin:0 0 6px"></p>
   <button class="alt" id="cPaste">📋 Paste code</button>
@@ -498,7 +498,7 @@ function win(){
   if(mode==='ch'){const C=S.ch,id=chI.id,first=!C.p[id];if(first){C.p[id]=1;addCoins(40)}save();
     $('wStars').innerHTML='<i>★</i>'.repeat(3);$('wStreak').style.display='none';
     $('wTxt').textContent=`You: ${moves} moves · Friend: ${chI.m} moves`+(first?' · +40 coins':'')+(moves<chI.m?' 🏆 You beat them!':'');
-    shareTxt=`✅ I finished your Mystery Pour challenge!\nLevel ${chI.l} in ${moves} moves (you: ${chI.m})${moves<chI.m?' — I beat you 😎':''}\n\n🎁 Your reward code:\nR-${id}-${moves}\n\nOpen the game → tap "⚔️ Enter friend's code" → paste it for +60 coins!`;
+    shareTxt=`✅ I finished your Mystery Pour challenge!\nLevel ${chI.l} in ${moves} moves (you: ${chI.m})${moves<chI.m?' — I beat you 😎':''}\n\n🎁 Your reward code:\nR-${id}-${moves}\n\nLong-press this message → Copy → open the game → tap "⚔️ Enter friend's code" → Paste for +60 coins!`;
     $('shareWa').textContent=C.b[id]?'💬 Result sent':'📨 Send result back (+60)';$('dbl').disabled=true;$('dbl').textContent='Challenge complete';$('next').textContent='Back to map';open('mWin');fanfare();return}
   $('shareWa').textContent='💬 Share on WhatsApp';
   if(mode==='daily'){
@@ -527,11 +527,11 @@ const wa=t=>{const a=document.createElement('a');a.href='https://wa.me/?text='+e
 $('chBtn').onclick=()=>{const C=S.ch,id=newId();C.s[id]=cur;if(C.d!==today()){C.d=today();C.n=0}
   let got=0;if(C.n<3){C.n++;got=40;addCoins(40)}save();
   const code=`MP-${cur}-${moves}-${id}`;copy(code);
-  wa(`⚔️ I solved Mystery Pour Level ${cur} in ${moves} moves! Can you beat me? 😎\n\n🎮 My challenge code:\n${code}\n\nOpen the game → tap "⚔️ Enter friend's code" → paste it.\nNo game yet? Get it free:\nhttps://play.google.com/store/apps/details?id=com.happytap.colorsort`);
+  wa(`⚔️ I solved Mystery Pour Level ${cur} in ${moves} moves! Can you beat me? 😎\n\n🎮 My challenge code:\n${code}\n\nHow to play: long-press this message → Copy → open the game → tap "⚔️ Enter friend's code" → Paste.\n\nNo game yet? Get it free:\nhttps://play.google.com/store/apps/details?id=com.happytap.colorsort`);
   toast((got?'Challenge sent! +40 coins':'Challenge sent! (coin bonus is 3 per day)')+' · code copied')};
-function useCode(raw){const v=raw.trim().toUpperCase().replace(/\s+/g,'');let m;
-  if((m=v.match(/MP-(\d+)-(\d+)-([A-Z0-9]{4,6})/)))return goCh({l:+m[1],m:+m[2],id:m[3]});
-  if((m=v.match(/R-([A-Z0-9]{4,6})-(\d+)/)))return goRes(m[1],m[2]);
+function useCode(raw){const v=raw.toUpperCase();let m;
+  if((m=v.match(/\bMP-(\d+)-(\d+)-([A-Z0-9]{4,6})\b/)))return goCh({l:+m[1],m:+m[2],id:m[3]});
+  if((m=v.match(/\bR-([A-Z0-9]{4,6})-(\d+)\b/)))return goRes(m[1],m[2]);
   return 'That code looks wrong — copy it again from WhatsApp'}
 function goCh(c){if(c.l<1||c.l>67)return'That level does not exist';if(S.ch.s[c.id])return'This is your own challenge 😊';if(S.ch.p[c.id])toast('You already won this one — play again for fun!');
   setTimeout(()=>{document.querySelectorAll('.modal.on').forEach(x=>x.classList.remove('on'));startCh(c);toast('⚔️ Friend challenge: beat '+c.m+' moves!')},300)}
@@ -539,10 +539,10 @@ function goRes(id,mv){if(!S.ch.s[id])return'This reward code is for another play
   S.ch.g[id]=1;addCoins(60);save();$('mCode').classList.remove('on');setTimeout(()=>{SFX.unlock();toast('🎉 Your friend finished your challenge in '+mv+' moves! +60 coins')},300)}
 $('oCode').onclick=()=>{$('cIn').value='';preview();open('mCode')};
 $('cPaste').onclick=async()=>{try{$('cIn').value=(await navigator.clipboard.readText()).trim();preview()}catch(e){$('cErr').textContent='Long-press the box and tap Paste'}};
-function preview(){const v=$('cIn').value.trim().toUpperCase().replace(/\s+/g,'');let m,h='';
-  if((m=v.match(/MP-(\d+)-(\d+)-([A-Z0-9]{4,6})/)))h=`<div class="ci"><div class="lv">Level<b>${m[1]}</b></div><div class="mv">Friend's moves<b>${m[2]}</b></div><div class="rw">Win<b>+40</b></div></div><p style="margin:0 0 4px;font-size:13px">Finish in <b>${m[2]} moves or less</b> to beat your friend!</p>`;
-  else if((m=v.match(/R-([A-Z0-9]{4,6})-(\d+)/))){const L=S.ch.s[m[1]];h=`<div class="ci">${L>1||L===1?`<div class="lv">Level<b>${L}</b></div>`:''}<div class="mv">Friend finished in<b>${m[2]}</b></div><div class="rw">You get<b>+60</b></div></div>`}
-  $('cInfo').innerHTML=h;$('cGo').textContent=h?(v.startsWith('R')?'Claim +60 coins':'⚔️ Start challenge'):'Go';$('cErr').textContent=''}
+function preview(){const v=$('cIn').value.toUpperCase();let m,h='';
+  if((m=v.match(/\bMP-(\d+)-(\d+)-([A-Z0-9]{4,6})\b/)))h=`<div class="ci"><div class="lv">Level<b>${m[1]}</b></div><div class="mv">Friend's moves<b>${m[2]}</b></div><div class="rw">Win<b>+40</b></div></div><p style="margin:0 0 4px;font-size:13px">Finish in <b>${m[2]} moves or less</b> to beat your friend!</p>`;
+  else if((m=v.match(/\bR-([A-Z0-9]{4,6})-(\d+)\b/))){const L=S.ch.s[m[1]];h=`<div class="ci">${L>1||L===1?`<div class="lv">Level<b>${L}</b></div>`:''}<div class="mv">Friend finished in<b>${m[2]}</b></div><div class="rw">You get<b>+60</b></div></div>`}
+  $('cInfo').innerHTML=h;$('cGo').textContent=h?(/\bR-[A-Z0-9]{4,6}-\d+\b/.test(v)?'Claim +60 coins':'⚔️ Start challenge'):'Go';$('cErr').textContent=''}
 $('cIn').addEventListener('input',preview);
 $('cGo').onclick=()=>{const e=useCode($('cIn').value);$('cErr').textContent=e||''};
 function chLink(){const h=location.hash;let m;
