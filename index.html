@@ -89,7 +89,7 @@ h1,h2,.title,.lvl,.node,.bigstars,.play{font-family:'Lilita One','Baloo 2',syste
 .board{flex:1;min-height:0;overflow:hidden;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:clamp(30px,6vw,40px) clamp(10px,3.2vw,20px);padding:24px 0;perspective:900px}
 .tube{position:relative;width:var(--tw,clamp(46px,13vw,62px));height:var(--th,clamp(178px,45vw,228px));padding:0;border-radius:0 0 32px 32px;background:radial-gradient(ellipse 55% 9% at 50% 97%,rgba(170,225,255,.3),transparent 75%),linear-gradient(90deg,rgba(200,235,255,.16),rgba(255,255,255,.03) 18%,rgba(255,255,255,0) 50%,rgba(255,255,255,.04) 80%,rgba(200,235,255,.18));border:1.5px solid rgba(190,230,255,.8);border-top:0;transition:transform .28s cubic-bezier(.3,1.4,.5,1),box-shadow .2s;transform-origin:50% 8%;box-shadow:inset 3px 0 0 -1px rgba(255,255,255,.35),inset -3px 0 0 -1px rgba(170,225,255,.35),inset 0 -3px 5px rgba(150,215,255,.35);z-index:1}
 .tube::before{content:"";position:absolute;left:-4.5px;right:-4.5px;top:-6px;height:12px;border-radius:50%;border:1.5px solid rgba(240,250,255,.95);border-bottom-width:3px;background:radial-gradient(ellipse at 50% 35%,rgba(4,16,44,.75) 40%,rgba(120,190,240,.35) 72%,rgba(230,245,255,.5) 92%);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 2px 3px rgba(0,0,0,.35);z-index:3;pointer-events:none}
-.tube::after{content:"";position:absolute;left:16%;top:12px;width:4px;height:80%;border-radius:4px;background:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.55) 50%,rgba(255,255,255,.05));z-index:3;pointer-events:none;box-shadow:calc(var(--tw,52px)*.6) 4px 0 -1px rgba(210,240,255,.35)}
+.tube::after{content:"";position:absolute;left:11%;top:12px;width:max(2px,calc(var(--tw,52px)*.065));height:80%;border-radius:4px;background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.4) 50%,rgba(255,255,255,.03));z-index:3;pointer-events:none;box-shadow:calc(var(--tw,52px)*.68) 4px 0 -1px rgba(210,240,255,.28)}
 .sh{position:absolute;left:-8%;right:-8%;bottom:-9px;height:12px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.45),transparent 70%);z-index:-1}
 .liq{position:absolute;inset:7px 3px 3px;border-radius:6px 6px 26px 26px;box-shadow:inset 0 0 8px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column-reverse}
 body[data-skin=neon] .tube{--rim:#39e6ff;box-shadow:0 0 14px #39e6ff,inset 0 0 12px #39e6ff66}
@@ -104,13 +104,13 @@ body[data-skin=ice] .tube{--rim:#cfefff;box-shadow:0 0 16px #bfeaff88,inset 0 0 
 .tube.done::before{background:radial-gradient(ellipse,#d8ffe5,#6dff9c)}
 .tube.pouring{z-index:5;transition:transform .32s cubic-bezier(.4,0,.3,1);-webkit-box-reflect:none}
 @keyframes pulse{50%{box-shadow:0 0 0 4px #7df9ff,0 0 30px #7df9ff}}
-.seg{flex:0 0 25%;position:relative;display:grid;place-items:center;font-size:22px;font-weight:700;color:rgba(255,255,255,.9);--c:#888;
+.seg{flex:0 0 25%;min-height:0;line-height:1;position:relative;display:grid;place-items:center;font-size:min(22px,calc(var(--tw,60px)*.5));font-weight:700;color:rgba(255,255,255,.9);--c:#888;
  background:linear-gradient(90deg,color-mix(in srgb,var(--c),#000 50%),color-mix(in srgb,var(--c),#000 15%) 12%,var(--c) 26%,color-mix(in srgb,var(--c),#fff 45%) 38%,color-mix(in srgb,var(--c),#fff 15%) 48%,var(--c) 62%,color-mix(in srgb,var(--c),#000 25%) 84%,color-mix(in srgb,var(--c),#000 55%))}
 .seg:not(:first-child)::before{content:"";position:absolute;left:0;right:0;bottom:-6px;height:12px;border-radius:50%;background:inherit;z-index:1;pointer-events:none}
 .seg>*,.seg{z-index:0}
 .seg.top::after{content:"";position:absolute;left:0;right:0;top:-8px;height:16px;border:1px solid rgba(255,255,255,.45);z-index:2;border-radius:50%;background:radial-gradient(ellipse at 45% 40%,color-mix(in srgb,var(--c),#fff 60%),color-mix(in srgb,var(--c),#fff 22%) 60%,var(--c));animation:wave 2.4s ease-in-out infinite}
 @keyframes wave{50%{transform:scaleY(.6) translateY(1px)}}
-.seg.hid{--c:#2b2f3d;font-size:24px;text-shadow:0 2px 3px #000;color:#fff}
+.seg.hid{--c:#2b2f3d;font-size:min(24px,calc(var(--tw,60px)*.46));text-shadow:0 2px 3px #000;color:#fff}
 .seg.rb{background:linear-gradient(135deg,#ff3d7f,#ffd23d,#5dff7a,#2fd3ff,#a64dff);font-size:16px}
 body[data-skin=balls] .liq{gap:0;padding:0 2px}
 body[data-skin=balls] .seg{background:none}
@@ -217,7 +217,7 @@ body[data-skin=balls] .seg.rb{background:none}
   <div class="days" id="days"></div>
   <div class="msb"><i id="msF"></i></div><div class="ms" id="ms"></div>
   <div class="r2"><div class="bx"><b>🛡️</b>Streak Shield<small>Saves 1 missed day</small><span id="shN"></span><button class="buy" id="buySh"><span class="coin"></span>300</button></div>
-  <div class="bx"><b>🧩</b>Daily Puzzle<small>Today's special level</small><span>+150 coins</span><button class="buy use" id="goDc">Play</button></div></div>
+  <div class="bx"><b>🧠</b>Memory Flash<small>Remember the colours!</small><span>Up to +150</span><button class="buy use" id="goDc">Play</button></div></div>
   <button class="go" id="claim">Claim</button>
 </div></div>
 <div class="modal" id="mSpin"><div class="card">
@@ -242,6 +242,13 @@ body[data-skin=balls] .seg.rb{background:none}
   <p id="cErr" style="color:#ffb3b3;font-size:13px;min-height:16px;margin:0 0 6px"></p>
   <button class="alt" id="cPaste">📋 Paste code</button>
   <button class="go" id="cGo">Go</button>
+</div></div>
+<div class="modal" id="mMem"><div class="card">
+  <button class="x" data-close aria-label="Close">✕</button>
+  <h2>🧠 Memory Flash</h2><p id="memQ" style="min-height:44px;font-size:16px;margin:4px 0 8px">Remember the colours!</p>
+  <div id="memT" style="display:flex;justify-content:center;flex-wrap:wrap;gap:16px 10px;padding:16px 0 8px;--tw:44px;--th:150px"></div>
+  <div id="memR" style="display:flex;justify-content:center;gap:6px;margin:8px 0 12px"></div>
+  <button class="go" id="memGo">Start</button>
 </div></div>
 <div class="modal" id="mLock"><div class="card">
   <button class="x" data-close aria-label="Close">✕</button>
@@ -425,12 +432,12 @@ function animPour(a,b){
 }
 function fit(){
   const bd=$('board'),n=tubes.length;if(!n||!bd.clientHeight)return;
-  const W=bd.clientWidth-8,H=bd.clientHeight-40-48,gx=12,gy=36;bd.style.paddingTop='72px';let best=20;
+  const W=bd.clientWidth-8,H=bd.clientHeight-48,gx=12,gy=36;let best=20;
   for(let per=1;per<=n;per++){const rows=Math.ceil(n/per);
     let tw=Math.min(62,(W-(per-1)*gx)/per);const th=Math.min(tw*3.7,228);
-    if(rows*th+(rows-1)*gy>H)tw=Math.min(tw,((H-(rows-1)*gy)/rows)/3.7);
+    if(rows*th+(rows-1)*gy+tw*.9>H)tw=Math.min(tw,(H-(rows-1)*gy)/(rows*3.7+.9));
     if(tw>best)best=tw}
-  best=Math.max(26,Math.floor(best));
+  best=Math.max(26,Math.floor(best));bd.style.paddingTop=Math.round(24+best*.9)+'px';
   bd.style.setProperty('--tw',best+'px');bd.style.setProperty('--th',Math.round(Math.min(best*3.7,228))+'px');
   bd.style.rowGap=gy+'px';bd.style.columnGap=gx+'px';
 }
@@ -594,11 +601,25 @@ function renderDaily(){
   const nx=MS.find(m=>m.d>n)||MS[2],pv=[0,...MS.map(m=>m.d)].filter(d=>d<=n).pop()||0;
   $('msF').style.width=Math.min(100,n/30*100)+'%';
   $('ms').innerHTML=MS.map(m=>`<span class="${n>=m.d?'ok':''}"><b>${m.i}</b>${m.d} days<br>${m.sk?'Gold tubes':'+'+m.c}</span>`).join('');
-  $('shN').textContent='You have '+(S.shield||0);
+  $('shN').textContent='You have '+(S.shield||0);$('goDc').textContent=S.mem===today()?'Played ✓':'Play';$('goDc').disabled=S.mem===today();
   $('claim').disabled=claimed;$('claim').textContent=claimed?'Come back tomorrow':'Claim '+DAILY[idx]+' coins';
 }
 $('buySh').onclick=()=>{if((S.shield||0)>=2)return toast('You can hold 2 shields');if(S.coins<300)return toast('Need '+(300-S.coins)+' more coins');addCoins(-300);S.shield=(S.shield||0)+1;save();SFX.buy();renderDaily()};
-$('goDc').onclick=()=>{$('mDaily').classList.remove('on');build(1,true)};
+const CN=['Pink','Sky blue','Yellow','Green','Purple','Orange','Blue','Magenta','Teal','White','Brown','Lime'];
+let MEM=null;
+function memPaint(show,glow){$('memT').innerHTML=MEM.cols.map((c,i)=>`<button class="tube${glow&&glow[i]?' '+glow[i]:''}" data-m="${i}" style="--g:${COLORS[c]}"><span class="sh"></span><div class="liq">${[0,1,2,3].map(()=>show?`<div class="seg" style="--c:${COLORS[c]}"></div>`:`<div class="seg hid">?</div>`).join('')}</div></button>`).join('');
+  $('memR').innerHTML=[0,1,2,3,4].map(r=>`<span style="width:14px;height:14px;border-radius:50%;background:${r<MEM.res.length?(MEM.res[r]?'#5dff7a':'#ff4b5c'):'#ffffff33'}"></span>`).join('')}
+function memRound(){const r=MEM.res.length,n=Math.min(6,3+r),pool=[...COLORS.keys()].sort(()=>Math.random()-.5);MEM.cols=pool.slice(0,n);MEM.ask=Math.random()*n|0;MEM.lock=true;
+  $('memQ').innerHTML=`Round ${r+1} of 5 · Remember! <b id="memC">3</b>`;memPaint(true);$('memGo').style.display='none';let t=3;
+  const iv=setInterval(()=>{t--;const c=$('memC');if(c)c.textContent=t;if(t<=0){clearInterval(iv);memPaint(false);MEM.lock=false;SFX.reveal();
+    $('memQ').innerHTML=`Where was <b style="color:${COLORS[MEM.cols[MEM.ask]]};text-shadow:0 0 8px #000">${CN[MEM.cols[MEM.ask]]}</b>?`}},Math.max(500,1000-r*120))}
+$('memT').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||!MEM||MEM.lock)return;MEM.lock=true;const i=+b.dataset.m,ok=i===MEM.ask;MEM.res.push(ok);
+  const g={};g[MEM.ask]='done';if(!ok){g[i]='hint';SFX.wrong()}else SFX.coin();memPaint(true,g);
+  $('memQ').textContent=ok?'✅ Correct! +20':'❌ Not that one!';
+  setTimeout(()=>{if(MEM.res.length<5)return memRound();const n=MEM.res.filter(Boolean).length,got=n*20+(n===5?50:0);addCoins(got);S.mem=today();save();
+    $('memQ').innerHTML=`You got <b>${n} / 5</b> right${n===5?' — perfect! +50 bonus':''}<br><b>+${got} coins</b>`;if(got)SFX.win();$('memGo').style.display='';$('memGo').textContent='Done';$('memGo').onclick=()=>{$('mMem').classList.remove('on');renderDaily()}},1100)});
+$('goDc').onclick=()=>{if(S.mem===today())return toast('Memory Flash played today — come back tomorrow!');$('mDaily').classList.remove('on');MEM={res:[],cols:[0,1,2]};memPaint(false);$('memR').innerHTML='';
+  $('memQ').textContent='Colours flash for 3 seconds. Then find the one I ask for. 5 rounds!';$('memGo').style.display='';$('memGo').textContent='Start';$('memGo').onclick=memRound;open('mMem')};
 $('oDaily').onclick=()=>{renderDaily();open('mDaily')};
 $('claim').onclick=()=>{if(S.dLast===today())return;const i=dayIndex();
   if(S.dLast===yesterday())S.streak++;else if(S.dLast===dago(2)&&S.shield>0&&S.streak){S.shield--;S.streak++;toast('🛡️ Shield saved your streak!')}else S.streak=1;
