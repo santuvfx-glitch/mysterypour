@@ -50,6 +50,11 @@ h1,h2,.title,.lvl,.node,.bigstars,.play{font-family:'Lilita One','Baloo 2',syste
 .feat b{font-size:24px;line-height:1}
 .dot{position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:50%;background:#ff3d7f;border:2px solid #fff;display:none}
 .dot.on{display:block}
+.cal{width:28px;height:28px;border-radius:7px;background:#fff;display:flex!important;flex-direction:column;overflow:hidden;box-shadow:0 2px 4px #0006;font-size:0!important}
+.cal i{font-style:normal;background:linear-gradient(#ff5a5a,#d81e3a);color:#fff;font-size:8px;line-height:10px;font-weight:800;letter-spacing:.5px}
+.cal u{text-decoration:none;color:#222;font-size:15px;line-height:18px;font-weight:800;font-family:Arial,sans-serif}
+.feat.nudge{animation:nudge 1.6s ease-in-out 2;box-shadow:0 0 0 2px #ffd23d,0 0 18px #ffd23d99}
+@keyframes nudge{0%,100%{transform:none}10%{transform:scale(1.1) rotate(-6deg)}20%{transform:scale(1.1) rotate(6deg)}30%{transform:scale(1.08) rotate(-4deg)}40%{transform:none}}
 .path{flex:1;overflow-y:auto;padding:20px 0 30px;display:flex;flex-direction:column;align-items:stretch;scrollbar-width:none}
 .path::-webkit-scrollbar{display:none}
 .node{position:relative;width:72px;height:72px;margin:6px 0 22px;border-radius:50%;font-size:24px;font-weight:700;display:grid;place-items:center;background:linear-gradient(#c78bff,#7a2ee0);box-shadow:0 6px 0 #3d0f86,0 0 0 4px rgba(255,255,255,.25)}
@@ -73,10 +78,10 @@ h1,h2,.title,.lvl,.node,.bigstars,.play{font-family:'Lilita One','Baloo 2',syste
   <h1 class="title">Mystery Pour</h1>
   <div class="sub" style="opacity:.7">by Happy Tap Studio</div>
   <div class="feats">
-    <button class="feat" id="oDaily"><b>🎁</b>Daily<span class="dot" id="dDaily"></span></button>
+    <button class="feat" id="oDaily"><b>🔥</b>Streak<span class="dot" id="dDaily"></span></button>
     <button class="feat" id="oSpin"><b>🎡</b>Spin<span class="dot" id="dSpin"></span></button>
     <button class="feat" id="oShop"><b>🛍</b>Shop</button>
-    <button class="feat" id="oDc"><b>🏆</b>Challenge<span class="dot" id="dDc"></span></button>
+    <button class="feat" id="oDc"><b class="cal"><i id="calM">JAN</i><u id="calD">1</u></b>Daily<span class="dot" id="dDc"></span></button>
   </div>
   <div class="path" id="path"></div>
   <div id="cheer"></div><button class="play" id="playBtn">Play level 1</button>
@@ -204,11 +209,12 @@ body[data-skin=balls] .seg.rb{background:none}
 <div class="modal" id="mWin"><div class="card">
   <h2>Sweet!</h2><div class="bigstars" id="wStars"></div><p id="wTxt"></p>
   <div id="wStreak" style="display:none;margin:-4px auto 10px;width:max-content;background:#ff7a1a;border-radius:16px;padding:3px 12px;font-weight:700;font-size:14px"></div>
+  <p id="wNext" style="display:none;margin:-6px 0 10px;font-size:14px;opacity:.85"></p>
   <button class="go" id="next">Next level</button>
   <button class="go" id="chBtn" style="background:linear-gradient(#ff9a2e,#ff5a1f);color:#fff;margin-top:10px">⚔️ Challenge a friend</button>
-  <button class="go" id="shareWa" style="background:linear-gradient(#3ee67f,#1fae55);color:#fff;margin-top:10px">💬 Share on WhatsApp</button>
-  <button class="alt" id="dbl">Double coins (watch ad)</button>
-  <button class="alt" id="toMap">Level map</button>
+  <button class="go" id="shareWa" style="background:linear-gradient(#3ee67f,#1fae55);color:#fff;margin-top:10px">💬 Share my result</button>
+  <button class="go" id="rematch" style="background:linear-gradient(#ff9a2e,#ff5a1f);color:#fff;margin-top:10px">⚔️ Rematch</button>
+  <div id="wRow" style="display:flex;gap:10px;margin-top:10px"><button class="alt" id="dbl" style="flex:1;margin:0">▶ 2× coins</button><button class="alt" id="toMap" style="flex:1;margin:0">🗺 Map</button></div>
 </div></div>
 <div class="modal" id="mDaily"><div class="card">
   <button class="x" data-close aria-label="Close">✕</button>
@@ -249,6 +255,7 @@ body[data-skin=balls] .seg.rb{background:none}
   <div id="memT" style="display:flex;justify-content:center;flex-wrap:wrap;gap:16px 10px;padding:16px 0 8px;--tw:44px;--th:150px"></div>
   <div id="memR" style="display:flex;justify-content:center;gap:6px;margin:8px 0 12px"></div>
   <button class="go" id="memGo">Start</button>
+  <button class="alt" id="memAd" style="display:none">▶ Play again (watch ad)</button>
 </div></div>
 <div class="modal" id="mLock"><div class="card">
   <button class="x" data-close aria-label="Close">✕</button>
@@ -321,7 +328,7 @@ function noise(t0,d,v=.2,fq=1000,q=1,type='bandpass',f2){const a=AC();if(!a)retu
 const bubble=(t0,f=400,v=.22)=>tone(f,t0,.09,'sine',v,f*2.2);
 const SFX={
  select:()=>bubble(0,500,.25),                                                     // Soft pop
- pour:()=>{noise(0,.55,.12,700,2,'bandpass',1500);for(let i=0;i<6;i++)bubble(.05+i*.08,300+Math.random()*300,.14)}, // Bubbly liquid
+ pour:()=>{noise(0,.46,.12,700,2,'bandpass',1500);for(let i=0;i<5;i++)bubble(.04+i*.075,300+Math.random()*300,.14)}, // Bubbly liquid
  wrong:()=>{tone(180,0,.08,'sawtooth',.1);tone(150,.1,.1,'sawtooth',.1)},            // Double buzz
  tubeDone:()=>{noise(0,.06,.3,1500,1);tone(1046,.06,.4,'triangle',.18);tone(1568,.12,.4,'triangle',.14)}, // Cork pop + chime
  win:()=>{[523,659,784,1046,1318].forEach((f,i)=>tone(f,i*.1,.25,'triangle',.18));tone(1046,.55,.6,'triangle',.18);tone(1318,.55,.6,'sine',.12)}, // Happy fanfare
@@ -366,7 +373,7 @@ function build(lv,daily){
   if(sp.locked){let i;do{i=Math.floor(r()*sp.n)}while(ice[i]);lock[i]=true}
   hist=[];sel=-1;moves=0;undos=5;adds=1;
   const tips={1:'Tap a tube, then tap another to pour. Fill each tube with one color.',3:'New: hidden colors! The "?" shows its color when it reaches the top.',6:'New: frozen tube! It melts after a few moves.',8:'New: rainbow candy! It matches any color.',10:'New: locked tube! Finish any tube to open it.'};
-  const tip=daily?'Daily Challenge — same puzzle for everyone today. Fewest moves wins!':tips[lv];
+  const tip=daily?'Daily Puzzle — same puzzle for everyone today. Fewest moves wins!':tips[lv];
   $('tut').textContent=tip||'';$('tut').classList.toggle('on',!!tip);
   show('game');draw();
 }
@@ -395,7 +402,7 @@ function draw(){
     const segs=t.map((c,j)=>{const tp=j===t.length-1?' top':'';return j<hidden[i]?`<div class="seg hid${tp}">?</div>`:c===RB?`<div class="seg rb${tp}" style="--c:#ffd23d">★</div>`:`<div class="seg${tp}" style="--c:${COLORS[c]}"></div>`}).join('');
     const cov=ice[i]?`<div class="cover ice"><div><b>❄</b>${ice[i]} moves</div></div>`:lock[i]?`<div class="cover lk"><div><b>🔒</b>Tap</div></div>`:'';
     return`<button class="tube${i===sel?' sel':''}${full(i)?' done':''}" data-i="${i}" aria-label="Tube ${i+1}" style="--g:${t.length&&t[0]!==RB&&hidden[i]===0?COLORS[t[0]]:t.length?COLORS[t[t.length-1]]||'#ffd23d':'#7fb8ff'}"><span class="sh"></span><div class="liq">${segs}</div>${cov}</button>`}).join('');
-  $('lvl').textContent=mode==='daily'?'Daily challenge':mode==='ch'?'⚔️ Level '+cur:'Level '+cur;$('moves').textContent=mode==='ch'?'Moves '+moves+' / '+chI.m:'Moves '+moves;$('moves').classList.toggle('chm',mode==='ch');$('moves').classList.toggle('over',mode==='ch'&&moves>chI.m);coins();
+  $('lvl').textContent=mode==='daily'?'Daily puzzle':mode==='ch'?'⚔️ Level '+cur:'Level '+cur;$('moves').textContent=mode==='ch'?'Moves '+moves+' / '+chI.m:'Moves '+moves;$('moves').classList.toggle('chm',mode==='ch');$('moves').classList.toggle('over',mode==='ch'&&moves>chI.m);coins();
   fit();
   const pu=S.pu||{};$('ub').textContent=undos+(pu.u||0);$('tb').textContent=adds+(pu.a||0);
   $('undo').disabled=!hist.length||!(undos+(pu.u||0));$('add').disabled=!(adds+(pu.a||0));
@@ -414,6 +421,7 @@ function animPour(a,b){
   A.classList.add('pouring');A.style.transform=T;
   const top=tubes[a][tubes[a].length-1],col=top===RB?'#ffd23d':COLORS[top];
   const k=Math.min(run(a).k,CAP-tubes[b].length),lq=B.querySelector('.liq').getBoundingClientRect(),fillTop=lq.bottom-tubes[b].length/CAP*lq.height+2;
+  {const c=AC(),lat=c?((c.outputLatency||0)+(c.baseLatency||0)||.12):0;setTimeout(SFX.pour,Math.max(0,300-lat*1000))}
   setTimeout(()=>{
     const w=Math.max(6,rb.width*.2),mx=Dx,my=Dy,ex=rb.left+rb.width/2,ey=fillTop;
     const d=`M${mx},${my} C${mx+side*w*.5},${my+w*2.2} ${ex},${my+(ey-my)*.4} ${ex},${ey}`,L=Math.hypot(ex-mx,ey-my)*1.4|0;
@@ -422,7 +430,7 @@ function animPour(a,b){
     h+=`<ellipse class="rg" cx="${ex}" cy="${ey}" rx="${rb.width*.32}" ry="${rb.width*.09}" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.4"/>`;
     for(let i=0;i<7;i++){const a=-Math.PI*(.15+.7*i/6),dd=rb.width*(.35+Math.random()*.4);h+=`<circle class="dr" cx="${ex}" cy="${ey}" r="${1.5+Math.random()*2}" fill="${col}" style="--x:${Math.cos(a)*dd}px;--y:${Math.sin(a)*dd}px;animation-delay:${.12+i*.03}s;opacity:0"/>`}
     const st=document.createElementNS('http://www.w3.org/2000/svg','svg');st.id='pw';st.innerHTML=h;
-    document.body.appendChild(st);SFX.pour();
+    document.body.appendChild(st);
     setTimeout(()=>{
       st.remove();finish();const nb=tubeEl(b);if(nb){const sg=nb.querySelectorAll('.seg');for(let j=sg.length-k;j<sg.length;j++)sg[j]&&sg[j].classList.add('new')}
       const N=tubeEl(a);N.classList.add('pouring');N.style.transition='none';N.style.transform=T;void N.offsetWidth;
@@ -502,28 +510,28 @@ function confetti(){
 }
 function starsFor(m){return m<=Math.ceil(nColors*2.6)?3:m<=Math.ceil(nColors*3.6)?2:1}
 function win(){
-  confetti();$('chBtn').style.display=mode==='lv'?'':'none';
+  confetti();const vis=(id,on)=>$(id).style.display=on?'':'none';
+  vis('chBtn',mode==='lv');$('wRow').style.display=mode==='lv'?'flex':'none';vis('shareWa',mode!=='lv');vis('rematch',mode==='ch');vis('wNext',mode==='daily');
   if(mode==='ch'){const C=S.ch,id=chI.id,first=!C.p[id];if(first){C.p[id]=1;addCoins(40)}save();
     $('wStars').innerHTML='<i>★</i>'.repeat(3);$('wStreak').style.display='none';
     $('wTxt').textContent=`You: ${moves} moves · Friend: ${chI.m} moves`+(first?' · +40 coins':'')+(moves<chI.m?' 🏆 You beat them!':'');
     shareTxt=`✅ I finished your Mystery Pour challenge!\nLevel ${chI.l} in ${moves} moves (you: ${chI.m})${moves<chI.m?' — I beat you 😎':''}\n\n🎁 Your reward code:\nR-${id}-${moves}\n\nLong-press this message → Copy → open the game → tap "⚔️ Enter friend's code" → Paste for +60 coins!`;
-    $('shareWa').textContent=C.b[id]?'💬 Result sent':'📨 Send result back (+60)';$('dbl').disabled=true;$('dbl').textContent='Challenge complete';$('next').textContent='Back to map';open('mWin');fanfare();return}
-  $('shareWa').textContent='💬 Share on WhatsApp';
+    $('shareWa').textContent=C.b[id]?'💬 Result sent ✓':'📨 Send result back (+60)';$('next').textContent='🗺 Back to map';open('mWin');fanfare();return}
   if(mode==='daily'){
     const first=S.dc!==today(),st=starsFor(moves);reward=first?150:0;S.dc=today();if(first)addCoins(150);save();
     shareTxt=`Mystery Pour Daily ${new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'})}\n${'⭐'.repeat(st)} solved in ${moves} moves!\nCan you beat me?\nhttps://play.google.com/store/apps/details?id=com.happytap.colorsort`;
     $('wStars').innerHTML='<i>★</i>'.repeat(st)+'★'.repeat(3-st);$('wTxt').textContent=`Solved in ${moves} moves`+(first?' · +150 coins':'');
     $('wStreak').style.display='none';
-    $('dbl').disabled=false;$('dbl').textContent='Copy result to share';$('next').textContent='Back to map';open('mWin');fanfare();return;
+    $('shareWa').textContent='💬 Share my result';$('next').textContent='🗺 Back to map';const hl=24-new Date().getHours(),ml=59-new Date().getMinutes();$('wNext').textContent=`⏳ New puzzle in ${hl-1}h ${ml}m`;open('mWin');fanfare();return;
   }
   $('next').textContent='Next level';
   const st=starsFor(moves);
-  S.ws=(S.ws||0)+1;$('wStreak').style.display=S.ws>=2?'block':'none';$('wStreak').textContent='🔥 '+S.ws+'-level win streak!';
-  shareTxt=`🧪 I solved Level ${cur} in ${moves} moves ${'⭐'.repeat(st)}`+(S.ws>=2?`\n🔥 ${S.ws}-level win streak!`:'')+`\nCan you beat me? 😎\nhttps://play.google.com/store/apps/details?id=com.happytap.colorsort`;reward=15+cur*2+st*5;
+  S.ws=(S.ws||0)+1;$('wStreak').style.display=S.ws>=2?'block':'none';$('wStreak').textContent='⚡ '+S.ws+' wins in a row!';
+  shareTxt=`🧪 I solved Level ${cur} in ${moves} moves ${'⭐'.repeat(st)}`+(S.ws>=2?`\n⚡ ${S.ws} wins in a row!`:'')+`\nCan you beat me? 😎\nhttps://play.google.com/store/apps/details?id=com.happytap.colorsort`;reward=15+cur*2+st*5;
   S.stars[cur]=Math.max(S.stars[cur]||0,st);if(cur===S.level)S.level++;addCoins(reward);
   $('wStars').innerHTML='<i>★</i>'.repeat(st)+'★'.repeat(3-st);
   $('wTxt').textContent=`Solved in ${moves} moves · +${reward} coins`;
-  $('dbl').disabled=false;$('dbl').textContent='Double coins (watch ad)';
+  $('dbl').disabled=false;$('dbl').textContent='▶ 2× coins';
   open('mWin');fanfare();for(let k=0;k<st;k++)SFX.star(.75+k*.18);
 }
 let shareTxt='',chI=null,hintSel=false;const BASE=location.origin+location.pathname;
@@ -532,6 +540,7 @@ function startCh(c){chI=c;build(c.l);mode='ch';draw();show('game')}
 const newId=()=>{const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<4;i++)r+=A[Math.random()*A.length|0];return r};
 const copy=t=>{try{navigator.clipboard.writeText(t)}catch(e){}};
 const wa=t=>{const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+$('rematch').onclick=()=>$('chBtn').onclick();
 $('chBtn').onclick=()=>{const C=S.ch,id=newId();C.s[id]=cur;if(C.d!==today()){C.d=today();C.n=0}
   let got=0;if(C.n<3){C.n++;got=40;addCoins(40)}save();
   const code=`MP-${cur}-${moves}-${id}`;copy(code);
@@ -561,11 +570,11 @@ function chLink(){const h=location.hash;let m;
     if(!S.ch.s[id])return toast('This result is for another player');if(S.ch.g[id])return toast('You already got coins for this result');
     S.ch.g[id]=1;addCoins(60);save();setTimeout(()=>{SFX.unlock();toast('🎉 Your friend finished your challenge in '+m[2]+' moves! +60 coins')},400)}}
 addEventListener('hashchange',chLink);
-$('shareWa').onclick=()=>{if(mode==='ch')copy('R-'+chI.id+'-'+moves);if(mode==='ch'&&!S.ch.b[chI.id]){S.ch.b[chI.id]=1;addCoins(60);SFX.coin();toast('+60 coins for sending your result!');$('shareWa').textContent='💬 Result sent'}const u='https://wa.me/?text='+encodeURIComponent(shareTxt);const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+$('shareWa').onclick=()=>{if(mode==='daily')copy(shareTxt);if(mode==='ch')copy('R-'+chI.id+'-'+moves);if(mode==='ch'&&!S.ch.b[chI.id]){S.ch.b[chI.id]=1;addCoins(60);SFX.coin();toast('+60 coins for sending your result!');$('shareWa').textContent='💬 Result sent'}const u='https://wa.me/?text='+encodeURIComponent(shareTxt);const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
 $('next').onclick=()=>{close('mWin');if(mode==='daily'||mode==='ch'){renderMap();show('map')}else{interstitial();build(cur+1)}};
 $('toMap').onclick=()=>{close('mWin');renderMap();show('map')};
 $('dbl').onclick=()=>{if($('dbl').disabled)return;
-  if(mode==='daily'){try{navigator.clipboard.writeText(shareTxt).then(()=>toast('Copied! Paste it in WhatsApp'),()=>toast(shareTxt))}catch(e){toast(shareTxt)}return}rewarded('double-coins',()=>{SFX.coin();$('dbl').disabled=true;addCoins(reward);$('dbl').textContent='+'+reward+' coins added'})};
+  rewarded('double-coins',()=>{SFX.coin();$('dbl').disabled=true;addCoins(reward);$('dbl').textContent='+'+reward+' coins added'})};
 
 /* ---------- map ---------- */
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
@@ -580,12 +589,12 @@ function renderMap(){
   }
   $('path').innerHTML=out.join('');
   $('playBtn').textContent='Play level '+S.level;coins();
-  $('dDaily').classList.toggle('on',S.dLast!==today());$('dSpin').classList.toggle('on',S.spin!==today());$('dDc').classList.toggle('on',S.dc!==today());
+  calSet();$('dDaily').classList.toggle('on',S.dLast!==today());$('dSpin').classList.toggle('on',S.spin!==today());$('dDc').classList.toggle('on',S.dc!==today());
   requestAnimationFrame(()=>{const c=$('path').querySelector('.cur');if(c)c.scrollIntoView({block:'center'})});
 }
 $('path').addEventListener('click',e=>{const n=e.target.closest('.node');if(!n)return;const lv=+n.dataset.l;if(lv>S.level&&!S.dev)return toast('Finish level '+S.level+' first');build(lv)});
 $('playBtn').onclick=()=>build(S.level);
-$('oDc').onclick=()=>build(1,true);
+$('oDc').onclick=()=>{seen('dc');build(1,true)};
 $('snd').onclick=()=>{S.snd=S.snd?0:1;save();$('snd').style.opacity=S.snd?1:.4;toast(S.snd?'Sound on':'Sound off')};
 
 /* ---------- daily ---------- */
@@ -601,12 +610,19 @@ function renderDaily(){
   const nx=MS.find(m=>m.d>n)||MS[2],pv=[0,...MS.map(m=>m.d)].filter(d=>d<=n).pop()||0;
   $('msF').style.width=Math.min(100,n/30*100)+'%';
   $('ms').innerHTML=MS.map(m=>`<span class="${n>=m.d?'ok':''}"><b>${m.i}</b>${m.d} days<br>${m.sk?'Gold tubes':'+'+m.c}</span>`).join('');
-  $('shN').textContent='You have '+(S.shield||0);$('goDc').textContent=S.mem===today()?'Played ✓':'Play';$('goDc').disabled=S.mem===today();
+  $('shN').textContent='You have '+(S.shield||0);const pl=S.mem===today(),L=memLeft();$('goDc').textContent=!pl?'Play':L>0?'▶ Again ('+L+')':'Played ✓';$('goDc').disabled=pl&&L<=0;
   $('claim').disabled=claimed;$('claim').textContent=claimed?'Come back tomorrow':'Claim '+DAILY[idx]+' coins';
 }
 $('buySh').onclick=()=>{if((S.shield||0)>=2)return toast('You can hold 2 shields');if(S.coins<300)return toast('Need '+(300-S.coins)+' more coins');addCoins(-300);S.shield=(S.shield||0)+1;save();SFX.buy();renderDaily()};
 const CN=['Pink','Sky blue','Yellow','Green','Purple','Orange','Blue','Magenta','Teal','White','Brown','Lime'];
 let MEM=null;
+const memLeft=()=>{const x=S.memX||{};return x.d===today()?2-x.n:2};
+function memOpen(extra){MEM={res:[],cols:[0,1,2],extra};memPaint(false);$('memR').innerHTML='';$('memAd').style.display='none';
+  $('memQ').textContent=extra?'Bonus round! New colours — same rules. 5 rounds!':'Colours flash for 3 seconds. Then find the one I ask for. 5 rounds!';
+  $('memGo').style.display='';$('memGo').textContent='Start';$('memGo').onclick=memRound;open('mMem')}
+function memExtra(){if(memLeft()<=0)return toast('No more bonus rounds today — come back tomorrow!');
+  rewarded('memory-extra',()=>{const x=S.memX&&S.memX.d===today()?S.memX:{d:today(),n:0};x.n++;S.memX=x;save();memOpen(true)})}
+$('memAd').onclick=()=>{$('mMem').classList.remove('on');memExtra()};
 function memPaint(show,glow){$('memT').innerHTML=MEM.cols.map((c,i)=>`<button class="tube${glow&&glow[i]?' '+glow[i]:''}" data-m="${i}" style="--g:${COLORS[c]}"><span class="sh"></span><div class="liq">${[0,1,2,3].map(()=>show?`<div class="seg" style="--c:${COLORS[c]}"></div>`:`<div class="seg hid">?</div>`).join('')}</div></button>`).join('');
   $('memR').innerHTML=[0,1,2,3,4].map(r=>`<span style="width:14px;height:14px;border-radius:50%;background:${r<MEM.res.length?(MEM.res[r]?'#5dff7a':'#ff4b5c'):'#ffffff33'}"></span>`).join('')}
 function memRound(){const r=MEM.res.length,n=Math.min(6,3+r),pool=[...COLORS.keys()].sort(()=>Math.random()-.5);MEM.cols=pool.slice(0,n);MEM.ask=Math.random()*n|0;MEM.lock=true;
@@ -616,11 +632,12 @@ function memRound(){const r=MEM.res.length,n=Math.min(6,3+r),pool=[...COLORS.key
 $('memT').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||!MEM||MEM.lock)return;MEM.lock=true;const i=+b.dataset.m,ok=i===MEM.ask;MEM.res.push(ok);
   const g={};g[MEM.ask]='done';if(!ok){g[i]='hint';SFX.wrong()}else SFX.coin();memPaint(true,g);
   $('memQ').textContent=ok?'✅ Correct! +20':'❌ Not that one!';
-  setTimeout(()=>{if(MEM.res.length<5)return memRound();const n=MEM.res.filter(Boolean).length,got=n*20+(n===5?50:0);addCoins(got);S.mem=today();save();
-    $('memQ').innerHTML=`You got <b>${n} / 5</b> right${n===5?' — perfect! +50 bonus':''}<br><b>+${got} coins</b>`;if(got)SFX.win();$('memGo').style.display='';$('memGo').textContent='Done';$('memGo').onclick=()=>{$('mMem').classList.remove('on');renderDaily()}},1100)});
-$('goDc').onclick=()=>{if(S.mem===today())return toast('Memory Flash played today — come back tomorrow!');$('mDaily').classList.remove('on');MEM={res:[],cols:[0,1,2]};memPaint(false);$('memR').innerHTML='';
-  $('memQ').textContent='Colours flash for 3 seconds. Then find the one I ask for. 5 rounds!';$('memGo').style.display='';$('memGo').textContent='Start';$('memGo').onclick=memRound;open('mMem')};
-$('oDaily').onclick=()=>{renderDaily();open('mDaily')};
+  setTimeout(()=>{if(MEM.res.length<5)return memRound();const n=MEM.res.filter(Boolean).length,got=MEM.extra?n*10+(n===5?25:0):n*20+(n===5?50:0);addCoins(got);S.mem=today();save();const L=memLeft();$('memAd').style.display=L>0?'':'none';$('memAd').textContent=`▶ Play again (watch ad) · ${L} left`;
+    $('memQ').innerHTML=`You got <b>${n} / 5</b> right${n===5?' — perfect! +'+(MEM.extra?25:50)+' bonus':''}<br><b>+${got} coins</b>`;if(got)SFX.win();$('memGo').style.display='';$('memGo').textContent='Done';$('memGo').onclick=()=>{$('mMem').classList.remove('on');renderDaily()}},1100)});
+$('goDc').onclick=()=>{$('mDaily').classList.remove('on');if(S.mem===today())return memExtra();memOpen(false)};
+function calSet(){const d=new Date();$('calM').textContent=d.toLocaleString('en',{month:'short'}).toUpperCase();$('calD').textContent=d.getDate()}
+const seen=k=>{S.seen=S.seen||{};S.seen[k]=today();save();document.querySelectorAll('.feat.nudge').forEach(x=>x.classList.remove('nudge'))};
+$('oDaily').onclick=()=>{seen('daily');renderDaily();open('mDaily')};
 $('claim').onclick=()=>{if(S.dLast===today())return;const i=dayIndex();
   if(S.dLast===yesterday())S.streak++;else if(S.dLast===dago(2)&&S.shield>0&&S.streak){S.shield--;S.streak++;toast('🛡️ Shield saved your streak!')}else S.streak=1;
   S.dLast=today();addCoins(DAILY[i]);SFX.daily();
@@ -642,13 +659,13 @@ function spin(paid){
   setTimeout(()=>{spinning=false;addCoins(WHEEL[k]);SFX.spinStop();setTimeout(SFX.coin,250);toast('You won '+WHEEL[k]+' coins!');renderSpin();renderMap()},4100);
 }
 function renderSpin(){const used=S.spin===today();$('spinBtn').disabled=used;$('spinBtn').textContent=used?'Free spin used today':'Spin'}
-$('oSpin').onclick=()=>{renderSpin();open('mSpin')};
+$('oSpin').onclick=()=>{seen('spin');renderSpin();open('mSpin')};
 $('spinBtn').onclick=()=>spin(false);
 $('spinAd').onclick=()=>rewarded('extra-spin',()=>spin(true));
 
 /* ---------- shop ---------- */
 let tab='skin';
-const PU=[{id:'u',n:'3 extra Undos',p:120,ic:'↶'},{id:'a',n:'Extra tube',p:200,ic:'➕'},{id:'s',n:'Streak Shield',p:300,ic:'🛡️'}];
+const PU=[{id:'u',n:'3 extra Undos',p:120,ic:'↶'},{id:'a',n:'Extra tube',p:200,ic:'➕'}];
 const RAR=p=>p<=250?['COMMON','#9fb4d8']:p<=500?['RARE','#39b8ff']:p<=900?['EPIC','#b36bff']:['LEGENDARY','#ffc83d'];
 function swatch(it,sk){return sk?`<div class="sw" style="background:#2a0b5e">${['#ff3d7f','#2fd3ff','#ffd23d'].map(c=>`<span class="mt" style="border-color:${it.c};background:linear-gradient(transparent 40%,${c} 40%)"></span>`).join('')}</div>`:`<div class="sw" style="background:radial-gradient(circle at 50% 0,${it.a},${it.b})"></div>`}
 function dealItem(){const all=[...SKINS,...BGS].filter(x=>x.p&&!S.own.includes(x.id)&&!(x.l>S.level));if(!all.length)return null;let h=0;for(const c of today())h=(h*31+c.charCodeAt(0))%9973;const it=all[h%all.length];return{it,p:Math.round(it.p*.6/10)*10}}
@@ -675,11 +692,16 @@ $('items').addEventListener('click',e=>{
   if(!S.own.includes(id)){if(S.coins<it.p)return toast('Need '+(it.p-S.coins)+' more coins');addCoins(-it.p);S.own.push(id);SFX.buy()}
   S[tab]=id;save();applyLook();renderShop();
 });
-$('oShop').onclick=()=>{renderShop();open('mShop')};
+$('oShop').onclick=()=>{seen('shop');renderShop();open('mShop')};
 
 {let h='';for(let k=0;k<14;k++){const r=n=>{const x=Math.sin(k*91.7+n*47.3)*43758.5;return x-Math.floor(x)};let x,y;if(k<6){x=4+r(1)*92;y=1+r(2)*11}else{x=r(1)<.5?1+r(3)*6:93+r(3)*6;y=14+r(2)*80}h+=`<i class="spk" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--d:${(r(4)*4).toFixed(2)}s;--s:${(.35+r(5)**1.5*1.1).toFixed(2)};--t:${(2.8+r(6)*2.4).toFixed(1)}s"></i>`}$('sky').innerHTML=h}
 {const L=['You are doing great! 🌟','Every pour makes you sharper 🧠','Mystery colors fear you 😎','One more level? You got this 💪','Your streak is on fire 🔥','Smart moves, champ! 🏆','Relax, sort, smile 😊','Hidden colors are just surprises 🎁'];let i=Math.random()*L.length|0;setInterval(()=>{if(!$('map').classList.contains('on')||document.querySelector('.modal.on'))return;const c=$('cheer');c.textContent=L[i++%L.length];c.classList.add('on');setTimeout(()=>c.classList.remove('on'),4000)},10000)}
 setTimeout(chLink,600);
+{const F=[['oDaily','daily',()=>S.dLast!==today()],['oSpin','spin',()=>S.spin!==today()],['oDc','dc',()=>S.dc!==today()],['oShop','shop',()=>0]];let k=0;
+ const old=key=>{const v=(S.seen||{})[key];if(!v)return true;return (new Date(today())-new Date(v))/864e5>=3};
+ setInterval(()=>{calSet();if(!$('map').classList.contains('on')||document.querySelector('.modal.on'))return;
+  const list=F.filter(([id,key,ready])=>ready()||old(key));if(!list.length)return;const [id]=list[k++%list.length],el=$(id);
+  el.classList.remove('nudge');void el.offsetWidth;el.classList.add('nudge');setTimeout(()=>el.classList.remove('nudge'),3300)},9000)}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* ---------- hidden owner menu: only on the owner's phone ---------- */
 const OWNER_HASH='787eb7a8ba8b843845e0eb93c8c50c322d9dd61f993bd2a95de63bcb61665847';
