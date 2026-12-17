@@ -246,6 +246,7 @@ body[data-skin=balls] .seg.rb{background:none}
   <textarea id="cIn" placeholder="MP-25-14-F58T" autocomplete="off" autocapitalize="characters" style="width:100%;box-sizing:border-box;height:64px;resize:none;padding:8px;font-family:inherit;font-size:16px;border-radius:14px;border:2px solid #ffffff55;background:rgba(0,0,0,.3);color:#fff;font-size:20px;text-align:center;letter-spacing:1px;margin:6px 0 8px" rows="2"></textarea>
   <div id="cInfo"></div>
   <p id="cErr" style="color:#ffb3b3;font-size:13px;min-height:16px;margin:0 0 6px"></p>
+  <p style="margin:0 0 8px;font-size:13px">Your player ID: <b id="myId" style="letter-spacing:2px;font-size:16px;color:#ffe066">-----</b> <button class="alt" id="cpId" style="display:inline;width:auto;padding:4px 10px;margin:0;font-size:13px">Copy</button></p>
   <button class="alt" id="cPaste">📋 Paste code</button>
   <button class="go" id="cGo">Go</button>
 </div></div>
@@ -273,6 +274,12 @@ body[data-skin=balls] .seg.rb{background:none}
   <button class="alt" id="devCoins">+1000 coins</button>
   <button class="alt" id="devUnlock">Unlock all tubes &amp; themes</button>
   <button class="alt" id="devDaily">Reset daily reward &amp; spin</button>
+  <div style="background:rgba(0,0,0,.25);border-radius:14px;padding:8px;margin:6px 0"><b>🎁 Gift for a friend</b>
+  <input id="gId" placeholder="Friend's player ID" autocapitalize="characters" style="width:100%;box-sizing:border-box;height:42px;border-radius:12px;border:0;padding:0 12px;font:inherit;font-size:16px;margin:6px 0">
+  <div style="display:flex;gap:6px"><input id="gLv" type="number" min="0" placeholder="Level (0 = none)" style="flex:1;min-width:0;height:42px;border-radius:12px;border:0;padding:0 10px;font:inherit;font-size:15px"><input id="gCo" type="number" min="0" placeholder="Coins" style="flex:1;min-width:0;height:42px;border-radius:12px;border:0;padding:0 10px;font:inherit;font-size:15px"></div>
+  <label style="display:flex;align-items:center;gap:8px;margin:8px 2px 0;font-size:14px;text-align:left"><input type="checkbox" id="gTry" style="width:22px;height:22px">Only this one level (try it, others stay locked)</label>
+  <button class="go" id="gMake" style="margin-top:6px">🎁 Make gift &amp; send on WhatsApp</button></div>
+  <button class="alt" id="devOff">🔒 Owner access OFF on this phone</button>
   <button class="alt" id="devReset" style="background:#7a1030">Reset all progress</button>
 </div></div>
 <div class="toast" id="toast"></div>
@@ -546,17 +553,34 @@ $('chBtn').onclick=()=>{const C=S.ch,id=newId();C.s[id]=cur;if(C.d!==today()){C.
   const code=`MP-${cur}-${moves}-${id}`;copy(code);
   wa(`⚔️ I solved Mystery Pour Level ${cur} in ${moves} moves! Can you beat me? 😎\n\n🎮 My challenge code:\n${code}\n\nHow to play: long-press this message → Copy → open the game → tap "⚔️ Enter friend's code" → Paste.\n\nNo game yet? Get it free:\nhttps://play.google.com/store/apps/details?id=com.happytap.colorsort`);
   toast((got?'Challenge sent! +40 coins':'Challenge sent! (coin bonus is 3 per day)')+' · code copied')};
+
+/* ---------- owner gift codes: one player, one time ---------- */
+if(!S.pid){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';S.pid='';for(let i=0;i<5;i++)S.pid+=A[Math.random()*A.length|0];save()}
+S.gf=S.gf||{};
+function gSig(id,lv,co){let h=2166136261;for(const c of 'mp~'+id+'|'+lv+'|'+co+'~hts'){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36).toUpperCase().slice(-5).padStart(5,'Q')}
+$('myId').textContent=S.pid;
+$('cpId').onclick=()=>{copy(S.pid);toast('Player ID copied – send it to the owner')};
+$('gMake').onclick=()=>{const id=$('gId').value.trim().toUpperCase(),lv=Math.max(0,Math.min(999,parseInt($('gLv').value)||0)),tr=$('gTry').checked&&lv>0,L=(tr?'T':'')+lv,co=Math.max(0,Math.min(100000,parseInt($('gCo').value)||0));
+  if(!/^[A-Z0-9]{5}$/.test(id))return toast('Type the friend\'s 5-letter player ID');if(!lv&&!co)return toast('Add a level or coins');
+  const code=`GIFT-${id}-${L}-${co}-${gSig(id,L,co)}`;
+  const t=`🎁 A gift for you in Mystery Pour!${lv?(tr?'\nPlay level '+lv+' – special try!':'\nUnlock up to level '+lv):''}${co?'\n+'+co+' coins':''}\n\nOpen the game → ⚔️ Enter friend's code → paste this message.\n${code}`;
+  copy(t);wa(t);toast('Gift code made & copied')};
+function goGift(id,L,co,sg){co=+co;const tr=L[0]==='T',lv=+L.replace('T','');if(sg!==gSig(id,tr?L:lv,co))return'This gift code is not valid';if(id!==S.pid)return'This gift is for another player';
+  if(S.gf[sg])return'You already used this gift';S.gf[sg]=1;if(tr){S.tr=S.tr||[];if(!S.tr.includes(lv))S.tr.push(lv);S.trN=S.trN||{};S.trN[lv]=S.level+1}else if(lv>S.level)S.level=lv;S.coins+=co;save();coins();renderMap();
+  $('mCode').classList.remove('on');setTimeout(()=>{SFX.unlock();renderMap();toast('🎁 Gift received!'+(lv?(tr?' Finish level '+S.level+', then play gift level '+lv+' 🎁':' Levels up to '+lv+' unlocked.'):'')+(co?' +'+co+' coins':''))},300)}
 function useCode(raw){const v=raw.toUpperCase();let m;
+  if((m=v.match(/\bGIFT-([A-Z0-9]{5})-(T?\d+)-(\d+)-([A-Z0-9]{5})\b/)))return goGift(m[1],m[2],m[3],m[4]);
   if((m=v.match(/\bMP-(\d+)-(\d+)-([A-Z0-9]{4,6})\b/)))return goCh({l:+m[1],m:+m[2],id:m[3]});
   if((m=v.match(/\bR-([A-Z0-9]{4,6})-(\d+)\b/)))return goRes(m[1],m[2]);
   return 'That code looks wrong — copy it again from WhatsApp'}
-function goCh(c){if(c.l<1||c.l>67)return'That level does not exist';if(S.ch.s[c.id])return'This is your own challenge 😊';if(S.ch.p[c.id])toast('You already won this one — play again for fun!');
+function goCh(c){if(c.l<1||c.l>999)return'That level does not exist';if(S.ch.s[c.id])return'This is your own challenge 😊';if(S.ch.p[c.id])toast('You already won this one — play again for fun!');
   setTimeout(()=>{document.querySelectorAll('.modal.on').forEach(x=>x.classList.remove('on'));startCh(c);toast('⚔️ Friend challenge: beat '+c.m+' moves!')},300)}
 function goRes(id,mv){if(!S.ch.s[id])return'This reward code is for another player';if(S.ch.g[id])return'You already got coins for this code';
   S.ch.g[id]=1;addCoins(60);save();$('mCode').classList.remove('on');setTimeout(()=>{SFX.unlock();toast('🎉 Your friend finished your challenge in '+mv+' moves! +60 coins')},300)}
 $('oCode').onclick=()=>{$('cIn').value='';preview();open('mCode')};
 $('cPaste').onclick=async()=>{try{$('cIn').value=(await navigator.clipboard.readText()).trim();preview()}catch(e){$('cErr').textContent='Long-press the box and tap Paste'}};
 function preview(){const v=$('cIn').value.toUpperCase();let m,h='';
+  if((m=v.match(/\bGIFT-([A-Z0-9]{5})-(T?\d+)-(\d+)-([A-Z0-9]{5})\b/))){$('cInfo').innerHTML=`<div class="ci">${m[2]!=='0'?`<div class="lv">${m[2][0]==='T'?'Try level':'Unlock to'}<b>${m[2].replace('T','')}</b></div>`:''}${+m[3]?`<div class="rw">Coins<b>+${m[3]}</b></div>`:''}</div>`;$('cGo').textContent='🎁 Get my gift';$('cErr').textContent='';return}
   if((m=v.match(/\bMP-(\d+)-(\d+)-([A-Z0-9]{4,6})\b/)))h=`<div class="ci"><div class="lv">Level<b>${m[1]}</b></div><div class="mv">Friend's moves<b>${m[2]}</b></div><div class="rw">Win<b>+40</b></div></div><p style="margin:0 0 4px;font-size:13px">Finish in <b>${m[2]} moves or less</b> to beat your friend!</p>`;
   else if((m=v.match(/\bR-([A-Z0-9]{4,6})-(\d+)\b/))){const L=S.ch.s[m[1]];h=`<div class="ci">${L>1||L===1?`<div class="lv">Level<b>${L}</b></div>`:''}<div class="mv">Friend finished in<b>${m[2]}</b></div><div class="rw">You get<b>+60</b></div></div>`}
   $('cInfo').innerHTML=h;$('cGo').textContent=h?(/\bR-[A-Z0-9]{4,6}-\d+\b/.test(v)?'Claim +60 coins':'⚔️ Start challenge'):'Go';$('cErr').textContent=''}
@@ -587,12 +611,14 @@ function renderMap(){
     const spk='';
     out.push(`<div style="position:relative;padding-left:calc(${off}% - 36px)">${spk}<button class="node ${cls}" data-l="${lv}" aria-label="Level ${lv}">${lv}${tag?`<span class="tag">${tag}</span>`:''}${lv<S.level?`<span class="st">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span>`:''}</button></div>`);
   }
+  (S.tr||[]).filter(l=>l>hi).forEach(l=>out.unshift(`<div style="position:relative;padding-left:calc(50% - 36px)"><button class="node done" data-l="${l}" aria-label="Level ${l}">${l}<span class="tag">${S.level>=((S.trN||{})[l]||0)?'🎁 Try':'🔒 🎁'}</span></button></div>`));
   $('path').innerHTML=out.join('');
   $('playBtn').textContent='Play level '+S.level;coins();
   calSet();$('dDaily').classList.toggle('on',S.dLast!==today());$('dSpin').classList.toggle('on',S.spin!==today());$('dDc').classList.toggle('on',S.dc!==today());
   requestAnimationFrame(()=>{const c=$('path').querySelector('.cur');if(c)c.scrollIntoView({block:'center'})});
 }
-$('path').addEventListener('click',e=>{const n=e.target.closest('.node');if(!n)return;const lv=+n.dataset.l;if(lv>S.level&&!S.dev)return toast('Finish level '+S.level+' first');build(lv)});
+$('path').addEventListener('click',e=>{const n=e.target.closest('.node');if(!n)return;const lv=+n.dataset.l;if(lv>S.level&&!S.dev&&(S.tr||[]).includes(lv)&&S.level<((S.trN||{})[lv]||0))return toast('🎁 Complete level '+S.level+' first, then come back for gift level '+lv);
+  if(lv>S.level&&!S.dev&&!(S.tr||[]).includes(lv))return toast('Finish level '+S.level+' first');build(lv)});
 $('playBtn').onclick=()=>build(S.level);
 $('oDc').onclick=()=>{seen('dc');build(1,true)};
 $('snd').onclick=()=>{S.snd=S.snd?0:1;save();$('snd').style.opacity=S.snd?1:.4;toast(S.snd?'Sound on':'Sound off')};
@@ -725,6 +751,7 @@ $('devMode').onclick=()=>{S.dev=!S.dev;save();devLabel();renderMap();toast(S.dev
 $('devCoins').onclick=()=>{addCoins(1000);SFX.coin();toast('+1000 coins')};
 $('devUnlock').onclick=()=>{S.own=[...new Set([...S.own,...SKINS.map(x=>x.id),...BGS.map(x=>x.id)])];save();toast('Everything unlocked')};
 $('devDaily').onclick=()=>{S.dLast='';S.spin='';S.dc='';save();renderMap();toast('Daily reward, spin & challenge reset')};
+$('devOff').onclick=()=>{try{localStorage.removeItem('mp_owner')}catch(e){}isOwner=false;S.dev=false;save();close('mDev');renderMap();toast('Owner access removed from this phone')};
 $('devReset').onclick=()=>{if($('devReset').dataset.sure){try{localStorage.removeItem('candysort2')}catch(e){}location.reload()}else{$('devReset').dataset.sure=1;$('devReset').textContent='Tap again to confirm reset'}};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('#board'))return;
   if(b.matches('#undo,#hint,#add,#claim,#spinBtn,#spinAd,.buy,#dbl,#unlockCoins,#unlockAd,#devCoins,.node,#snd'))return;SFX.button()},true);
