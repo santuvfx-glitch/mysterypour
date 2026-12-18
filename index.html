@@ -85,7 +85,7 @@ h1,h2,.title,.lvl,.node,.bigstars,.play{font-family:'Lilita One','Baloo 2',syste
   </div>
   <div class="path" id="path"></div>
   <div id="cheer"></div><button class="play" id="playBtn">Play level 1</button>
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><button id="oCode" style="height:36px;padding:0 14px;border-radius:18px;background:rgba(255,255,255,.14);font-size:14px">⚔️ Enter friend's code</button><a href="privacy.html" style="font-size:13px;color:#ffffffaa">Privacy policy</a></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><button id="oCode" style="height:36px;padding:0 10px;border-radius:18px;background:rgba(255,255,255,.14);font-size:13px;white-space:nowrap">⚔️ Enter friend's code</button><button id="oRk" style="height:36px;padding:0 10px;border-radius:18px;background:rgba(255,215,61,.22);font-size:13px;white-space:nowrap">🏆 Ranking</button><a href="privacy.html" style="font-size:12px;color:#ffffffaa;white-space:nowrap">Privacy</a></div>
 </section>
 
 <style>
@@ -240,6 +240,22 @@ body[data-skin=balls] .seg.rb{background:none}
   <div id="deal"></div><div class="tabs"><button class="tab on" data-t="skin">Tubes</button><button class="tab" data-t="bg">Themes</button><button class="tab" data-t="pu">Power-ups</button></div>
   <div class="items" id="items"></div>
 </div></div>
+<style>
+#mRk .row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:rgba(0,0,0,.22);margin:5px 0;font-size:15px}
+#mRk .n{width:30px;font-weight:800;text-align:center}#mRk .nm{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mRk .sc{font-weight:800;color:#ffe066}
+#mRk .g1{background:linear-gradient(90deg,#ffd23d55,#0000)}#mRk .g2{background:linear-gradient(90deg,#d9e1ff44,#0000)}#mRk .g3{background:linear-gradient(90deg,#ff9a4a44,#0000)}
+#mRk .me{background:#2fd3ff33;border:2px solid #2fd3ff}
+.rtab{display:flex;gap:6px;margin:4px 0 8px}.rtab button{flex:1;padding:8px;border-radius:12px;background:rgba(0,0,0,.25);font-size:14px;color:#fff;font-weight:700}.rtab button.on{background:#ffd23d;color:#3a1a00}
+</style>
+<div class="modal" id="mRk"><div class="card"><button class="x" data-close aria-label="Close">✕</button><h2>🏆 Ranking</h2>
+  <div class="rtab"><button id="rkT" class="on">Today</button><button id="rkW">This week</button></div>
+  <p id="rkSub" style="margin:0 0 6px;font-size:13px"></p><div id="rkL"></div>
+  <p style="margin:8px 0 0;font-size:13px">🎁 Top 3 of each day win 500 · 300 · 200 coins</p></div></div>
+<div class="modal" id="mNk"><div class="card"><button class="x" data-close aria-label="Close">✕</button><h2>🏆 Join the Ranking</h2><p>Pick a nickname other players will see.</p>
+  <input id="nkIn" maxlength="16" placeholder="Your nickname" style="width:100%;box-sizing:border-box;height:54px;border-radius:14px;border:0;padding:0 14px;font:inherit;font-size:20px;text-align:center;margin:6px 0">
+  <p style="font-size:12px;margin:0 0 4px;opacity:.85">Don't use your real full name. Only your nickname and level count are shared.</p>
+  <p id="nkErr" style="color:#ffb3b3;font-size:13px;min-height:16px;margin:0 0 6px"></p>
+  <button class="go" id="nkGo">Join 🏆</button></div></div>
 <div class="modal" id="mCode"><div class="card">
   <button class="x" data-close aria-label="Close">✕</button>
   <h2>⚔️ Friend's code</h2><p>Copy your friend's whole WhatsApp message and paste it here — the game finds the code.</p>
@@ -535,7 +551,7 @@ function win(){
   const st=starsFor(moves);
   S.ws=(S.ws||0)+1;$('wStreak').style.display=S.ws>=2?'block':'none';$('wStreak').textContent='⚡ '+S.ws+' wins in a row!';
   shareTxt=`🧪 I solved Level ${cur} in ${moves} moves ${'⭐'.repeat(st)}`+(S.ws>=2?`\n⚡ ${S.ws} wins in a row!`:'')+`\nCan you beat me? 😎\nhttps://play.google.com/store/apps/details?id=com.happytap.colorsort`;reward=15+cur*2+st*5;
-  S.stars[cur]=Math.max(S.stars[cur]||0,st);if(cur===S.level)S.level++;addCoins(reward);
+  S.stars[cur]=Math.max(S.stars[cur]||0,st);if(cur===S.level){S.level++;rkCount()}addCoins(reward);
   $('wStars').innerHTML='<i>★</i>'.repeat(st)+'★'.repeat(3-st);
   $('wTxt').textContent=`Solved in ${moves} moves · +${reward} coins`;
   $('dbl').disabled=false;$('dbl').textContent='▶ 2× coins';
@@ -565,9 +581,50 @@ $('gMake').onclick=()=>{const id=$('gId').value.trim().toUpperCase(),lv=Math.max
   const code=`GIFT-${id}-${L}-${co}-${gSig(id,L,co)}`;
   const t=`🎁 A gift for you in Mystery Pour!${lv?(tr?'\nPlay level '+lv+' – special try!':'\nUnlock up to level '+lv):''}${co?'\n+'+co+' coins':''}\n\nOpen the game → ⚔️ Enter friend's code → paste this message.\n${code}`;
   copy(t);wa(t);toast('Gift code made & copied')};
+
+/* ---------- daily ranking (Firebase, no SDK) ---------- */
+const FBK='AIzaSyBhusGNEb7sTlnVEn08LBksoHaK8-JNh70',FBD='https://firestore.googleapis.com/v1/projects/mystery-pour/databases/(default)/documents/';
+S.rk=S.rk||{};
+function wkey(d=new Date()){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return t.getUTCFullYear()+'-W'+pad(Math.ceil(((t-y)/864e5+1)/7))}
+async function fbTok(){let a={};try{a=JSON.parse(localStorage.mp_fb||'{}')}catch(e){}
+  if(a.id&&a.exp>Date.now()+6e4)return a;
+  let r;if(a.rt){r=await fetch('https://securetoken.googleapis.com/v1/token?key='+FBK,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(a.rt)}).then(x=>x.json());
+    if(r.id_token)a={uid:r.user_id,id:r.id_token,rt:r.refresh_token,exp:Date.now()+r.expires_in*1e3}}
+  if(!a.id||a.exp<=Date.now()){r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+FBK,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'}).then(x=>x.json());
+    if(!r.idToken)throw 0;a={uid:r.localId,id:r.idToken,rt:r.refreshToken,exp:Date.now()+r.expiresIn*1e3}}
+  localStorage.mp_fb=JSON.stringify(a);return a}
+async function fbPut(path,n){const a=await fbTok();const r=await fetch(FBD+path+'/p/'+a.uid,{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.id},body:JSON.stringify({fields:{name:{stringValue:S.rk.name},n:{integerValue:String(n)},pid:{stringValue:S.pid}}})});if(!r.ok)throw 0}
+async function fbTop(path,lim){const r=await fetch(FBD+path+':runQuery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'p'}],orderBy:[{field:{fieldPath:'n'},direction:'DESCENDING'}],limit:lim}})}).then(x=>x.json());
+  return r.filter(x=>x.document).map(x=>({uid:x.document.name.split('/').pop(),name:x.document.fields.name.stringValue,n:+x.document.fields.n.integerValue}))}
+async function fbAbove(path,n){const r=await fetch(FBD+path+':runAggregationQuery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'p'}],where:{fieldFilter:{field:{fieldPath:'n'},op:'GREATER_THAN',value:{integerValue:String(n)}}}},aggregations:[{alias:'c',count:{}}]}})}).then(x=>x.json());return +r[0].result.aggregateFields.c.integerValue}
+function rkCount(){const k=S.rk;if(!k.name)return;const d=today(),w=wkey();if(k.d!==d){k.d=d;k.n=0}if(k.w!==w){k.w=w;k.wn=0}k.n++;k.wn++;save();rkSync()}
+function rkSync(){const k=S.rk;if(!k.name||k.d!==today())return Promise.resolve();return Promise.all([fbPut('days/'+k.d,k.n),fbPut('weeks/'+k.w,k.wn)]).then(()=>{k.ok=k.d+k.n;save()}).catch(()=>{})}
+async function rkPrize(){const k=S.rk,y=dstr(new Date(Date.now()-864e5));if(!k.name||k.pz===y)return;
+  try{const a=await fbTok(),t=await fbTop('days/'+y,3);k.pz=y;save();const i=t.findIndex(x=>x.uid===a.uid);
+    if(i>=0){const c=[500,300,200][i];addCoins(c);toast('🏆 You were #'+(i+1)+' yesterday! +'+c+' coins');SFX.unlock()}}catch(e){}}
+const BAD=/fuck|shit|bitch|bastard|dick|pussy|cunt|slut|whore|porn|sex|nigg|rape|chutiya|chutia|madarchod|bhenchod|behenchod|bhosdi|gandu|randi|lund|loda|lavda|lawda|harami|kamina|saala|sale|bewarsi|soole|sule|tunne|kutta|kutti/;
+function nameOk(v){const t=v.toLowerCase().replace(/[^a-z]/g,'');return v.length>=2&&v.length<=16&&!BAD.test(t)}
+let rkTab='d';
+function rkLeft(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const s=Math.round((m-n)/6e4);return Math.floor(s/60)+'h '+s%60+'m'}
+async function rkShow(){const L=$('rkL'),k=S.rk,wk=rkTab==='w',path=wk?'weeks/'+wkey():'days/'+today();
+  $('rkT').classList.toggle('on',!wk);$('rkW').classList.toggle('on',wk);
+  $('rkSub').textContent=wk?'Most levels completed this week':'Most levels completed today · resets in '+rkLeft();
+  L.innerHTML='<p>Loading…</p>';
+  try{await rkSync();const a=await fbTok(),top=await fbTop(path,20);const my=k.d===today()?(wk?k.wn:k.n):0;const myW=k.w===wkey()?k.wn:0,mine=wk?myW:my;
+    const esc=t=>t.replace(/[<>&"]/g,'');let me=false;
+    let h=top.map((x,i)=>{const m=x.uid===a.uid;if(m)me=true;return`<div class="row ${i<3?'g'+(i+1):''} ${m?'me':''}"><span class="n">${['🥇','🥈','🥉'][i]||i+1}</span><span class="nm">${esc(x.name)}${m?' (you)':''}</span><span class="sc">${x.n} levels</span></div>`}).join('');
+    if(!top.length)h='<p>No one yet today – finish a level to be #1! 🚀</p>';
+    if(!me){const ab=await fbAbove(path,mine);h+=`<div class="row me"><span class="n">${mine?ab+1:'–'}</span><span class="nm">You (${esc(k.name)})</span><span class="sc">${mine} levels</span></div>`}
+    L.innerHTML=h}catch(e){L.innerHTML='<p>📶 No internet – connect and try again.</p>'}}
+$('oRk').onclick=()=>{if(!S.rk.name){$('nkIn').value='';$('nkErr').textContent='';open('mNk');return}rkTab='d';open('mRk');rkShow();rkPrize()};
+$('nkGo').onclick=async()=>{const v=$('nkIn').value.trim().replace(/\s+/g,' ');if(!nameOk(v))return $('nkErr').textContent='Use 2–16 letters, and keep it friendly 🙂';
+  $('nkGo').disabled=true;try{await fbTok();S.rk={name:v,d:today(),n:0,w:wkey(),wn:0,pz:dstr(new Date(Date.now()-864e5))};save();close('mNk');toast('🏆 Welcome, '+v+'! Finish levels to climb.');rkTab='d';open('mRk');rkShow()}
+  catch(e){$('nkErr').textContent='📶 No internet – connect and try again.'}$('nkGo').disabled=false};
+$('rkT').onclick=()=>{rkTab='d';rkShow()};$('rkW').onclick=()=>{rkTab='w';rkShow()};
+if(S.rk.name)setTimeout(()=>{rkSync();rkPrize()},4000);
 function goGift(id,L,co,sg){co=+co;const tr=L[0]==='T',lv=+L.replace('T','');if(sg!==gSig(id,tr?L:lv,co))return'This gift code is not valid';if(id!==S.pid)return'This gift is for another player';
-  if(S.gf[sg])return'You already used this gift';S.gf[sg]=1;if(tr){S.tr=S.tr||[];if(!S.tr.includes(lv))S.tr.push(lv);S.trN=S.trN||{};S.trN[lv]=S.level+1}else if(lv>S.level)S.level=lv;S.coins+=co;save();coins();renderMap();
-  $('mCode').classList.remove('on');setTimeout(()=>{SFX.unlock();renderMap();toast('🎁 Gift received!'+(lv?(tr?' Finish level '+S.level+', then play gift level '+lv+' 🎁':' Levels up to '+lv+' unlocked.'):'')+(co?' +'+co+' coins':''))},300)}
+  if(S.gf[sg])return'You already used this gift';S.gf[sg]=1;if(tr){S.tr=S.tr||[];if(!S.tr.includes(lv))S.tr.push(lv);S.trN=S.trN||{};S.trN[lv]=0}else if(lv>S.level)S.level=lv;S.coins+=co;save();coins();renderMap();
+  $('mCode').classList.remove('on');setTimeout(()=>{SFX.unlock();renderMap();toast('🎁 Gift received!'+(lv?(tr?' Gift level '+lv+' is open on your map 🎁':' Levels up to '+lv+' unlocked.'):'')+(co?' +'+co+' coins':''))},300)}
 function useCode(raw){const v=raw.toUpperCase();let m;
   if((m=v.match(/\bGIFT-([A-Z0-9]{5})-(T?\d+)-(\d+)-([A-Z0-9]{5})\b/)))return goGift(m[1],m[2],m[3],m[4]);
   if((m=v.match(/\bMP-(\d+)-(\d+)-([A-Z0-9]{4,6})\b/)))return goCh({l:+m[1],m:+m[2],id:m[3]});
@@ -605,13 +662,13 @@ function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.to
 function renderMap(){
   const lo=Math.max(1,S.level-25),hi=S.level+(S.dev?60:8),out=[];
   for(let lv=hi;lv>=lo;lv--){
-    const sp=spec(lv),st=S.stars[lv]||0,cls=lv<S.level?'done':lv===S.level?'cur':'lock';
+    const sp=spec(lv),st=S.stars[lv]||0,cls=lv<S.level?'done':lv===S.level?'cur':(S.tr||[]).includes(lv)?'done gift':'lock';
     const tag=lv>=S.level-1?(sp.locked?'Lock':sp.rainbow?'Rainbow':sp.frozen?'Ice':''):'';
     const off=50+Math.sin(lv*1.1)*30;
     const spk='';
-    out.push(`<div style="position:relative;padding-left:calc(${off}% - 36px)">${spk}<button class="node ${cls}" data-l="${lv}" aria-label="Level ${lv}">${lv}${tag?`<span class="tag">${tag}</span>`:''}${lv<S.level?`<span class="st">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span>`:''}</button></div>`);
+    out.push(`<div style="position:relative;padding-left:calc(${off}% - 36px)">${spk}<button class="node ${cls}" data-l="${lv}" aria-label="Level ${lv}">${lv}${cls==='done gift'?'<span class="tag">🎁 Gift</span>':tag?`<span class="tag">${tag}</span>`:''}${lv<S.level?`<span class="st">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span>`:''}</button></div>`);
   }
-  (S.tr||[]).filter(l=>l>hi).forEach(l=>out.unshift(`<div style="position:relative;padding-left:calc(50% - 36px)"><button class="node done" data-l="${l}" aria-label="Level ${l}">${l}<span class="tag">${S.level>=((S.trN||{})[l]||0)?'🎁 Try':'🔒 🎁'}</span></button></div>`));
+  (S.tr||[]).filter(l=>l>hi).forEach(l=>out.unshift(`<div style="position:relative;padding-left:calc(50% - 36px)"><button class="node done" data-l="${l}" aria-label="Level ${l}">${l}<span class="tag">🎁 Gift</span></button></div>`));
   $('path').innerHTML=out.join('');
   $('playBtn').textContent='Play level '+S.level;coins();
   calSet();$('dDaily').classList.toggle('on',S.dLast!==today());$('dSpin').classList.toggle('on',S.spin!==today());$('dDc').classList.toggle('on',S.dc!==today());
