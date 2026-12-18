@@ -244,6 +244,7 @@ body[data-skin=balls] .seg.rb{background:none}
 #mRk .row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:rgba(0,0,0,.22);margin:5px 0;font-size:15px}
 #mRk .n{width:30px;font-weight:800;text-align:center}#mRk .nm{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mRk .sc{font-weight:800;color:#ffe066}
 #mRk .g1{background:linear-gradient(90deg,#ffd23d55,#0000)}#mRk .g2{background:linear-gradient(90deg,#d9e1ff44,#0000)}#mRk .g3{background:linear-gradient(90deg,#ff9a4a44,#0000)}
+#mRk .nm small{display:block;font-size:11px;opacity:.8;font-weight:600}#mRk .sc{text-align:right;line-height:1.1}
 #mRk .me{background:#2fd3ff33;border:2px solid #2fd3ff}
 .rtab{display:flex;gap:6px;margin:4px 0 8px}.rtab button{flex:1;padding:8px;border-radius:12px;background:rgba(0,0,0,.25);font-size:14px;color:#fff;font-weight:700}.rtab button.on{background:#ffd23d;color:#3a1a00}
 </style>
@@ -593,9 +594,9 @@ async function fbTok(){let a={};try{a=JSON.parse(localStorage.mp_fb||'{}')}catch
   if(!a.id||a.exp<=Date.now()){r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+FBK,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'}).then(x=>x.json());
     if(!r.idToken)throw 0;a={uid:r.localId,id:r.idToken,rt:r.refreshToken,exp:Date.now()+r.expiresIn*1e3}}
   localStorage.mp_fb=JSON.stringify(a);return a}
-async function fbPut(path,n){const a=await fbTok();const r=await fetch(FBD+path+'/p/'+a.uid,{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.id},body:JSON.stringify({fields:{name:{stringValue:S.rk.name},n:{integerValue:String(n)},pid:{stringValue:S.pid}}})});if(!r.ok)throw 0}
+async function fbPut(path,n){const a=await fbTok();const r=await fetch(FBD+path+'/p/'+a.uid,{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.id},body:JSON.stringify({fields:{name:{stringValue:S.rk.name},n:{integerValue:String(n)},pid:{stringValue:S.pid},lv:{integerValue:String(Math.max(0,S.level-1))}}})});if(!r.ok)throw 0}
 async function fbTop(path,lim){const r=await fetch(FBD+path+':runQuery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'p'}],orderBy:[{field:{fieldPath:'n'},direction:'DESCENDING'}],limit:lim}})}).then(x=>x.json());
-  return r.filter(x=>x.document).map(x=>({uid:x.document.name.split('/').pop(),name:x.document.fields.name.stringValue,n:+x.document.fields.n.integerValue}))}
+  return r.filter(x=>x.document).map(x=>({uid:x.document.name.split('/').pop(),name:x.document.fields.name.stringValue,n:+x.document.fields.n.integerValue,lv:+((x.document.fields.lv||{}).integerValue||0)}))}
 async function fbAbove(path,n){const r=await fetch(FBD+path+':runAggregationQuery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'p'}],where:{fieldFilter:{field:{fieldPath:'n'},op:'GREATER_THAN',value:{integerValue:String(n)}}}},aggregations:[{alias:'c',count:{}}]}})}).then(x=>x.json());return +r[0].result.aggregateFields.c.integerValue}
 function rkCount(){const k=S.rk;if(!k.name)return;const d=today(),w=wkey();if(k.d!==d){k.d=d;k.n=0}if(k.w!==w){k.w=w;k.wn=0}k.n++;k.wn++;save();rkSync()}
 function rkSync(){const k=S.rk;if(!k.name||k.d!==today())return Promise.resolve();return Promise.all([fbPut('days/'+k.d,k.n),fbPut('weeks/'+k.w,k.wn)]).then(()=>{k.ok=k.d+k.n;save()}).catch(()=>{})}
@@ -612,13 +613,13 @@ async function rkShow(){const L=$('rkL'),k=S.rk,wk=rkTab==='w',path=wk?'weeks/'+
   L.innerHTML='<p>Loading…</p>';
   try{await rkSync();const a=await fbTok(),top=await fbTop(path,20);const my=k.d===today()?(wk?k.wn:k.n):0;const myW=k.w===wkey()?k.wn:0,mine=wk?myW:my;
     const esc=t=>t.replace(/[<>&"]/g,'');let me=false;
-    let h=top.map((x,i)=>{const m=x.uid===a.uid;if(m)me=true;return`<div class="row ${i<3?'g'+(i+1):''} ${m?'me':''}"><span class="n">${['🥇','🥈','🥉'][i]||i+1}</span><span class="nm">${esc(x.name)}${m?' (you)':''}</span><span class="sc">${x.n} levels</span></div>`}).join('');
+    let h=top.map((x,i)=>{const m=x.uid===a.uid;if(m)me=true;return`<div class="row ${i<3?'g'+(i+1):''} ${m?'me':''}"><span class="n">${['🥇','🥈','🥉'][i]||i+1}</span><span class="nm">${esc(x.name)}${m?' (you)':''}${x.lv?`<small>⭐ Level ${x.lv}</small>`:''}</span><span class="sc">${x.n}<small style="display:block;font-size:10px;opacity:.85">${wk?'this week':'today'}</small></span></div>`}).join('');
     if(!top.length)h='<p>No one yet today – finish a level to be #1! 🚀</p>';
-    if(!me){const ab=await fbAbove(path,mine);h+=`<div class="row me"><span class="n">${mine?ab+1:'–'}</span><span class="nm">You (${esc(k.name)})</span><span class="sc">${mine} levels</span></div>`}
+    if(!me){const ab=await fbAbove(path,mine);h+=`<div class="row me"><span class="n">${mine?ab+1:'–'}</span><span class="nm">You (${esc(k.name)})${S.level>1?`<small>⭐ Level ${S.level-1}</small>`:''}</span><span class="sc">${mine}<small style="display:block;font-size:10px;opacity:.85">${wk?'this week':'today'}</small></span></div>`}
     L.innerHTML=h}catch(e){L.innerHTML='<p>📶 No internet – connect and try again.</p>'}}
 $('oRk').onclick=()=>{if(!S.rk.name){$('nkIn').value='';$('nkErr').textContent='';open('mNk');return}rkTab='d';open('mRk');rkShow();rkPrize()};
 $('nkGo').onclick=async()=>{const v=$('nkIn').value.trim().replace(/\s+/g,' ');if(!nameOk(v))return $('nkErr').textContent='Use 2–16 letters, and keep it friendly 🙂';
-  $('nkGo').disabled=true;try{await fbTok();S.rk={name:v,d:today(),n:0,w:wkey(),wn:0,pz:dstr(new Date(Date.now()-864e5))};save();close('mNk');toast('🏆 Welcome, '+v+'! Finish levels to climb.');rkTab='d';open('mRk');rkShow()}
+  $('nkGo').disabled=true;try{await fbTok();S.rk={name:v,d:today(),n:0,w:wkey(),wn:0,pz:dstr(new Date(Date.now()-864e5))};save();close('mNk');if(!S.rk.jb){S.rk.jb=1;addCoins(100);save();SFX.unlock()}toast('🎉 Welcome '+v+'! +100 coins gift · You reached level '+Math.max(1,S.level-1)+' 🏆');rkTab='d';open('mRk');rkShow()}
   catch(e){$('nkErr').textContent='📶 No internet – connect and try again.'}$('nkGo').disabled=false};
 $('rkT').onclick=()=>{rkTab='d';rkShow()};$('rkW').onclick=()=>{rkTab='w';rkShow()};
 if(S.rk.name)setTimeout(()=>{rkSync();rkPrize()},4000);
