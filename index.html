@@ -245,14 +245,49 @@ body[data-skin=balls] .seg.rb{background:none}
 #mRk .n{width:30px;font-weight:800;text-align:center}#mRk .nm{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mRk .sc{font-weight:800;color:#ffe066}
 #mRk .g1{background:linear-gradient(90deg,#ffd23d55,#0000)}#mRk .g2{background:linear-gradient(90deg,#d9e1ff44,#0000)}#mRk .g3{background:linear-gradient(90deg,#ff9a4a44,#0000)}
 #mRk .nm small{display:block;font-size:11px;opacity:.8;font-weight:600}#mRk .sc{text-align:right;line-height:1.1}
+#rkWin{flex-shrink:0;background:linear-gradient(135deg,#ffd23d33,#ff9a3d22);border:2px solid #ffd23d88;border-radius:16px;padding:8px 8px 10px;margin:0 0 8px;position:relative;overflow:hidden}
+#rkWin::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,#fff0,#fff5,#fff0);animation:wshine 2.8s ease-in-out infinite}
+@keyframes wshine{to{left:130%}}
+#rkWin h4{margin:0 0 6px;font-size:14px;color:#ffe066}
+#rkWin .zl{display:flex;gap:6px;justify-content:center}
+#rkWin .zc{flex:1;min-width:0;background:rgba(0,0,0,.25);border-radius:12px;padding:6px 4px;animation:wpop .6s cubic-bezier(.3,1.6,.5,1) both}
+#rkWin .zc:nth-child(2){animation-delay:.15s}#rkWin .zc:nth-child(3){animation-delay:.3s}
+#rkWin .zc b{display:block;font-size:26px;animation:wbob 1.6s ease-in-out infinite}
+#rkWin .zc span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13px;line-height:1.15;overflow:hidden;word-break:break-word}
+#rkWin .zc i{font-style:normal;font-size:11px;opacity:.85}
+#rkWin .zc.c1{order:2;transform-origin:bottom;background:rgba(255,210,61,.25)}#rkWin .zc.c2{order:1}#rkWin .zc.c3{order:3}
+@keyframes wpop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes wbob{50%{transform:translateY(-4px) rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){#rkWin *,#rkWin::after{animation:none!important}}
+#mRk .pidt{color:#7ff0ff!important;opacity:1!important}#mRk [data-pid]{cursor:pointer}
 #mRk .me{background:#2fd3ff33;border:2px solid #2fd3ff}
 .rtab{display:flex;gap:6px;margin:4px 0 8px}.rtab button{flex:1;padding:8px;border-radius:12px;background:rgba(0,0,0,.25);font-size:14px;color:#fff;font-weight:700}.rtab button.on{background:#ffd23d;color:#3a1a00}
 </style>
 <div class="modal" id="mRk"><div class="card"><button class="x" data-close aria-label="Close">✕</button><h2>🏆 Ranking</h2>
   <div class="rtab"><button id="rkT" class="on">Today</button><button id="rkW">This week</button><button id="rkA">Top level</button></div>
-  <p id="rkSub" style="margin:0 0 6px;font-size:13px"></p><div id="rkL"></div>
+  <p id="rkSub" style="margin:0 0 6px;font-size:13px"></p><div id="rkWin" style="display:none"></div><div id="rkL"></div>
+  <button class="alt" id="rkSh" style="display:none;margin-top:8px">📤 Share my rank</button>
   <button class="alt" id="rkRen" style="display:none;margin-top:8px">✏️ Change my name</button>
   <p id="rkPz" style="margin:8px 0 0;font-size:13px"></p></div></div>
+<style>
+#mDev .card.adm{max-height:88vh;overflow-y:auto;text-align:left;padding-top:18px}
+.adm .ahd{display:flex;align-items:center;gap:10px;margin:0 40px 10px 2px}.adm .ahd>b{font-size:34px;filter:drop-shadow(0 3px 6px #0006)}
+.adm .ahd h2{margin:0;font-size:26px;line-height:1}.adm .ahd small{opacity:.8;font-size:12px}
+.adm .as{background:rgba(0,0,0,.22);border:1px solid #ffffff22;border-radius:16px;padding:10px;margin:0 0 10px}
+.adm .as h3{margin:0 0 8px;font-size:16px;color:#ffe066;letter-spacing:.3px}
+.adm .ad{margin:0 0 8px;font-size:12.5px;line-height:1.35;opacity:.88}
+.adm .ar{display:flex;gap:8px;margin:0 0 8px}.adm .ar:last-child{margin:0}
+.adm .go.sm{width:auto;margin:0;padding:0 14px;font-size:15px;height:44px;white-space:nowrap}
+.adm .ag{display:grid;grid-template-columns:1fr 1fr;gap:8px}.adm .ag .alt{margin:0;font-size:14px;padding:10px 6px;height:auto;min-height:44px}
+.adm .gift{background:linear-gradient(160deg,#ffd23d26,#22c55e1f);border-color:#ffd23d66}
+.adm .ack{display:flex;align-items:flex-start;gap:10px;margin:2px 2px 10px;font-size:14px;cursor:pointer}.adm .ack input{width:24px;height:24px;flex:none;accent-color:#ffd23d;margin:0}.adm .ack i{font-style:normal;opacity:.8;font-size:12.5px}
+.adm .gift .go,.adm .gift .alt{margin:0 0 8px}
+.adm .danger{border-color:#ff4d6d55;background:rgba(122,16,48,.22)}.adm .danger h3{color:#ff9aae}.adm .danger .alt{margin:0 0 8px;font-size:14px}.adm #devReset{background:#7a1030;margin:0}
+</style>
+<div class="modal" id="mPz"><div class="card"><button class="x" data-close aria-label="Close">✕</button>
+  <img id="pzImg" alt="" style="width:100%;border-radius:16px;display:block;margin:4px 0 10px;box-shadow:0 8px 24px #0006">
+  <p id="pzTxt" style="margin:0 0 10px;font-size:15px"></p>
+  <button class="go" id="pzShare">📤 Share on WhatsApp</button><button class="alt" id="pzOk">Collect 🪙</button></div></div>
 <div class="modal" id="mNk"><div class="card"><button class="x" data-close aria-label="Close">✕</button><h2>🏆 Join the Ranking</h2><p>Pick a nickname other players will see.</p>
   <input id="nkIn" maxlength="16" placeholder="Your nickname" style="width:100%;box-sizing:border-box;height:54px;border-radius:14px;border:0;padding:0 14px;font:inherit;font-size:20px;text-align:center;margin:6px 0">
   <p style="font-size:12px;margin:0 0 4px;opacity:.85">Don't use your real full name. Only your nickname and level count are shared.</p>
@@ -283,23 +318,35 @@ body[data-skin=balls] .seg.rb{background:none}
   <button class="alt" id="unlockAd">Unlock (watch ad)</button>
 </div></div>
 <canvas id="fx"></canvas>
-<div class="modal" id="mDev"><div class="card">
+<div class="modal" id="mDev"><div class="card adm">
   <button class="x" data-close aria-label="Close">✕</button>
-  <h2>Owner menu</h2><p>Only for testing. Players never see this.</p>
-  <div style="display:flex;gap:8px;margin-bottom:10px"><input id="devLv" type="number" min="1" value="1" style="flex:1;min-width:0;height:48px;border-radius:14px;border:0;padding:0 14px;font:inherit;font-size:18px"><button class="go" id="devGo" style="width:auto;padding:0 18px;margin:0">Play level</button></div>
-  <button class="go" id="devMode" style="margin-top:2px">Owner mode: OFF</button>
-  <button class="alt" id="devWin">Solve this level now</button>
-  <button class="alt" id="devCoins">+1000 coins</button>
-  <button class="alt" id="devUnlock">Unlock all tubes &amp; themes</button>
-  <button class="alt" id="devDaily">Reset daily reward &amp; spin</button>
-  <div style="background:rgba(0,0,0,.25);border-radius:14px;padding:8px;margin:6px 0"><b>🎁 Gift for a friend</b>
-  <input id="gId" placeholder="Friend's player ID" autocapitalize="characters" style="width:100%;box-sizing:border-box;height:42px;border-radius:12px;border:0;padding:0 12px;font:inherit;font-size:16px;margin:6px 0">
-  <div style="display:flex;gap:6px"><input id="gLv" type="number" min="0" placeholder="Level (0 = none)" style="flex:1;min-width:0;height:42px;border-radius:12px;border:0;padding:0 10px;font:inherit;font-size:15px"><input id="gCo" type="number" min="0" placeholder="Coins" style="flex:1;min-width:0;height:42px;border-radius:12px;border:0;padding:0 10px;font:inherit;font-size:15px"></div>
-  <label style="display:flex;align-items:center;gap:8px;margin:8px 2px 0;font-size:14px;text-align:left"><input type="checkbox" id="gTry" style="width:22px;height:22px">Only this one level (try it, others stay locked)</label>
-  <button class="go" id="gMake" style="margin-top:6px">🎁 Make gift &amp; send on WhatsApp</button>
-  <button class="alt" id="gName" style="margin-top:6px">✏️ Send name-change pass (uses ID above)</button></div>
-  <button class="alt" id="devOff">🔒 Owner access OFF on this phone</button>
-  <button class="alt" id="devReset" style="background:#7a1030">Reset all progress</button>
+  <div class="ahd"><b>👑</b><div><h2>Admin panel</h2><small>Happy Tap Studio · only on your phone</small></div></div>
+
+  <section class="as"><h3>🎮 My game</h3>
+    <div class="ar"><input id="devLv" type="number" min="1" value="1" placeholder="Level" style="flex:1;min-width:0;height:44px;border-radius:12px;border:0;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:#2a0b5e"><button class="go sm" id="devGo">▶ Play level</button></div>
+    <div class="ag">
+      <button class="alt" id="devMode">Owner mode: OFF</button>
+      <button class="alt" id="devWin">✅ Solve this level</button>
+      <button class="alt" id="devCoins">🪙 +1000 coins</button>
+      <button class="alt" id="devUnlock">🎨 Unlock all looks</button>
+      <button class="alt" id="devDaily" style="grid-column:1/-1">🔄 Reset daily reward &amp; spin</button>
+    </div></section>
+
+  <section class="as"><h3>🏆 My ranking</h3><p class="ad">Add levels to your Today &amp; This week score (max 20 at a time). Change your name any time from 🏆 Ranking.</p>
+    <div class="ar"><input id="devRkN" type="number" min="1" max="20" placeholder="Levels 1–20" style="flex:1;min-width:0;height:44px;border-radius:12px;border:0;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:#2a0b5e"><button class="go sm" id="devRk">➕ Add</button></div></section>
+
+  <section class="as gift"><h3>🎁 Gifts for players</h3>
+    <p class="ad">1. Player opens <b>⚔️ Enter friend's code</b> and sends you their <b>player ID</b>.<br>2. Fill in below and send. Each gift works <b>once</b>, only for that player.</p>
+    <input id="gId" placeholder="Player ID (5 letters)" autocapitalize="characters" maxlength="5" style="width:100%;box-sizing:border-box;height:46px;border-radius:12px;border:0;padding:0 12px;font:inherit;font-size:18px;letter-spacing:3px;text-align:center;background:#fff;color:#2a0b5e;margin:0 0 8px">
+    <div class="ar"><input id="gLv" type="number" min="0" placeholder="Level" style="flex:1;min-width:0;height:44px;border-radius:12px;border:0;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:#2a0b5e"><input id="gCo" type="number" min="0" placeholder="Coins" style="flex:1;min-width:0;height:44px;border-radius:12px;border:0;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:#2a0b5e"></div>
+    <label class="ack"><input type="checkbox" id="gTry"><span>Only this one level <i>(a special try – other levels stay locked)</i></span></label>
+    <button class="go" id="gMake">🎁 Send gift on WhatsApp</button>
+    <button class="alt" id="gName">✏️ Send free name-change pass</button>
+    <p class="ad" style="margin:6px 0 0">Level only → unlocks all levels up to it · Tick box → just that level · Coins → added on paste</p></section>
+
+  <section class="as danger"><h3>⚠️ Careful</h3>
+    <button class="alt" id="devOff">🔒 Remove owner access from this phone</button>
+    <button class="alt" id="devReset">🗑 Reset all my progress</button></section>
 </div></div>
 <div class="toast" id="toast"></div>
 
@@ -587,6 +634,35 @@ $('gMake').onclick=()=>{const id=$('gId').value.trim().toUpperCase(),lv=Math.max
 $('gName').onclick=()=>{const id=$('gId').value.trim().toUpperCase();if(!/^[A-Z0-9]{5}$/.test(id))return toast('Type the friend\'s 5-letter player ID');
   const code=`GIFT-${id}-N-0-${gSig(id,'N',0)}`,t=`✏️ Mystery Pour: you can change your ranking name once!\n\nOpen the game → ⚔️ Enter friend's code → paste this message.\n${code}`;copy(t);wa(t);toast('Name-change pass made & copied')};
 
+
+/* ---------- winner card + share ---------- */
+const PZT={d:['TODAY\'S CHAMPION','Daily'],w:['TOP PLAYER THIS WEEK','Weekly'],a:['TOP LEVEL PLAYER','Top level']};
+async function pzCard(w,extra){const c=document.createElement('canvas'),W=c.width=1080,H=c.height=1350,x=c.getContext('2d');
+  try{await document.fonts.load('80px "Lilita One"')}catch(e){}
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#8a3cff');g.addColorStop(.55,'#4b16b8');g.addColorStop(1,'#1a0650');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const r=x.createRadialGradient(W/2,470,20,W/2,470,520);r.addColorStop(0,'#ffd23d88');r.addColorStop(1,'#ffd23d00');x.fillStyle=r;x.fillRect(0,0,W,H);
+  for(let i=0;i<70;i++){const a=Math.random()*W,b=Math.random()*H,s=Math.random()*5+1;x.fillStyle=`rgba(255,255,255,${Math.random()*.7+.2})`;x.beginPath();x.arc(a,b,s,0,7);x.fill()}
+  const cc=['#ff4d6d','#ffd23d','#2fd3ff','#4dff9a','#ff9a3d','#c77dff'];for(let i=0;i<60;i++){x.save();x.translate(Math.random()*W,Math.random()*H*.5);x.rotate(Math.random()*6);x.fillStyle=cc[i%6];x.fillRect(-10,-5,20,10);x.restore()}
+  x.textAlign='center';x.textBaseline='middle';const F=n=>n+'px "Lilita One","Baloo 2",sans-serif';
+  const sh=(t,y,f,col,sw)=>{x.font=f;x.lineJoin='round';x.lineWidth=sw||14;x.strokeStyle='#3a0c7a';x.strokeText(t,W/2,y);x.fillStyle=col;x.fillText(t,W/2,y)};
+  sh('MYSTERY POUR',110,F(78),'#ffd23d');x.font=F(34);x.fillStyle='#ffffffcc';x.fillText('by Happy Tap Studio',W/2,170);
+  x.font='240px sans-serif';x.fillText(['🥇','🥈','🥉'][w.rank-1]||'🏆',W/2,400);
+  sh('#'+w.rank,650,F(170),'#ffd23d',18);sh(PZT[w.t][0],770,F(60),'#ffffff',12);
+  x.font=F(84);const nm=S.rk.name||'Player',tw=Math.min(900,x.measureText(nm).width+90);x.fillStyle='#ffffff22';x.beginPath();x.roundRect(W/2-tw/2,840,tw,130,65);x.fill();x.strokeStyle='#ffd23d';x.lineWidth=5;x.stroke();x.fillStyle='#fff';x.fillText(nm,W/2,908,860);
+  x.font=F(50);x.fillStyle='#ffe680';x.fillText(w.stat,W/2,1040);
+  if(w.coins){x.fillStyle='#22c55e';x.beginPath();x.roundRect(W/2-230,1095,460,100,50);x.fill();x.font=F(58);x.fillStyle='#fff';x.fillText('+'+w.coins+' coins 🪙',W/2,1147)}
+  if(extra){x.font=F(32);x.fillStyle='#ffffffcc';x.fillText(extra,W/2,1225)}
+  x.font=F(40);x.fillStyle='#fff';x.fillText('Can you beat me? Play free on Google Play ▶',W/2,1295);
+  return c}
+let pzBlob=null,pzMsg='';
+async function pzOpen(w,extra,collect){const c=await pzCard(w,extra);$('pzImg').src=c.toDataURL('image/jpeg',.9);c.toBlob(b=>pzBlob=b,'image/png');
+  pzMsg=`🏆 I'm #${w.rank} in Mystery Pour – ${PZT[w.t][0].toLowerCase()}! ${w.stat} 💪\nCan you beat me?\n\nPlay free: https://play.google.com/store/apps/details?id=com.happytap.colorsort`;
+  $('pzTxt').textContent=collect?`🎉 Congratulations ${S.rk.name}! Your coins are added.`:'Show your friends where you stand!';
+  $('pzOk').style.display=collect?'':'none';open('mPz');if(collect){confetti();SFX.unlock()}}
+$('pzOk').onclick=()=>close('mPz');
+$('pzShare').onclick=async()=>{try{const f=new File([pzBlob],'mystery-pour-rank.png',{type:'image/png'});
+  if(pzBlob&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:pzMsg});return}}catch(e){if(e&&e.name==='AbortError')return}
+  copy(pzMsg);wa(pzMsg)};
 /* ---------- daily ranking (Firebase, no SDK) ---------- */
 const FBK='AIzaSyBhusGNEb7sTlnVEn08LBksoHaK8-JNh70',FBD='https://firestore.googleapis.com/v1/projects/mystery-pour/databases/(default)/documents/';
 S.rk=S.rk||{};
@@ -601,33 +677,46 @@ async function fbTok0(){let a={};try{a=JSON.parse(localStorage.mp_fb||'{}')}catc
   localStorage.mp_fb=JSON.stringify(a);return a}
 async function fbPut(path,n){const a=await fbTok();const r=await fetch(FBD+path+'/p/'+a.uid,{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.id},body:JSON.stringify({fields:{name:{stringValue:S.rk.name},n:{integerValue:String(n)},pid:{stringValue:S.pid},lv:{integerValue:String(Math.max(0,S.level-1))}}})});if(!r.ok)throw 0}
 async function fbTop(path,lim,f='n'){const r=await fetch(FBD+path+':runQuery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'p'}],orderBy:[{field:{fieldPath:f},direction:'DESCENDING'}],limit:lim}})}).then(x=>x.json());
-  return r.filter(x=>x.document).map(x=>({uid:x.document.name.split('/').pop(),name:x.document.fields.name.stringValue,n:+x.document.fields.n.integerValue,lv:+((x.document.fields.lv||{}).integerValue||0)}))}
+  return r.filter(x=>x.document).map(x=>({uid:x.document.name.split('/').pop(),name:x.document.fields.name.stringValue,n:+x.document.fields.n.integerValue,lv:+((x.document.fields.lv||{}).integerValue||0),pid:((x.document.fields.pid||{}).stringValue||'')}))}
 async function fbAbove(path,n,f='n'){const r=await fetch(FBD+path+':runAggregationQuery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'p'}],where:{fieldFilter:{field:{fieldPath:f},op:'GREATER_THAN',value:{integerValue:String(n)}}}},aggregations:[{alias:'c',count:{}}]}})}).then(x=>x.json());return +r[0].result.aggregateFields.c.integerValue}
 function rkFix(){const k=S.rk,d=today(),w=wkey();if(k.w!==w){k.wn=(k.w&&k.w[0]!=='W')?(k.wn||0):(k.d===d?k.n||0:0);k.w=w}if(k.d!==d){k.d=d;k.n=0}}
 function rkCount(){const k=S.rk;rkFix();k.n=(k.n||0)+1;k.wn=(k.wn||0)+1;save();if(k.name)rkSync()}
 function rkSync(){const k=S.rk;if(!k.name)return Promise.resolve();rkFix();save();return Promise.all([fbPut('days/'+k.d,k.n),fbPut('weeks/'+k.w,k.wn),fbPut('all/x',0)]).then(()=>{k.ok=k.d+k.n;save()}).catch(()=>{})}
-async function rkPrize(){const k=S.rk;if(!k.name)return;
-  let dl=0;const give=(c,msg)=>{addCoins(c);setTimeout(()=>{toast(msg+' +'+c+' coins');SFX.unlock()},dl);dl+=2200};
+async function rkPrize(){const k=S.rk;if(!k.name)return;const won=[];
   try{const a=await fbTok(),y=dstr(new Date(Date.now()-864e5)),lw=wkey(new Date(Date.now()-7*864e5)),cw=wkey();
-    if(k.pz!==y){const t=await fbTop('days/'+y,3);k.pz=y;save();const i=t.findIndex(x=>x.uid===a.uid);if(i>=0)give([300,200,100][i],'🏆 You were #'+(i+1)+' yesterday!')}
-    if(k.pwk!==lw){const t=await fbTop('weeks/'+lw,3);k.pwk=lw;save();const i=t.findIndex(x=>x.uid===a.uid);if(i>=0)give([600,400,200][i],'🗓 You were #'+(i+1)+' last week!')}
-    if(k.pal!==cw){const t=await fbTop('all/x',3,'lv');k.pal=cw;save();const i=t.findIndex(x=>x.uid===a.uid);if(i>=0)give([500,300,150][i],'⭐ Top level #'+(i+1)+' this week!')}
-  }catch(e){}}
+    for(let b=7;b>=1;b--){const dd=dstr(new Date(Date.now()-b*864e5));if(k.pz&&k.pz>=dd)continue;const t=await fbTop('days/'+dd,3);k.pz=dd;save();const i=t.findIndex(x=>x.uid===a.uid);if(i>=0){const c=[300,200,100][i];addCoins(c);won.push({t:'d',rank:i+1,coins:c,stat:t[i].n+(b===1?' levels yesterday':' levels on '+dd.slice(8)+'/'+dd.slice(5,7))})}}
+    for(let b=2;b>=1;b--){const ww=wkey(new Date(Date.now()-b*7*864e5));if(k.pwk&&k.pwk>=ww)continue;const t=await fbTop('weeks/'+ww,3);k.pwk=ww;save();const i=t.findIndex(x=>x.uid===a.uid);if(i>=0){const c=[600,400,200][i];addCoins(c);won.push({t:'w',rank:i+1,coins:c,stat:t[i].n+' levels in a week'})}}
+    if(k.pal!==cw){const t=await fbTop('all/x',3,'lv');k.pal=cw;save();const i=t.findIndex(x=>x.uid===a.uid);if(i>=0){const c=[500,300,150][i];addCoins(c);won.push({t:'a',rank:i+1,coins:c,stat:'Reached level '+t[i].lv})}}
+  }catch(e){}
+  if(won.length){won.sort((p,q)=>p.rank-q.rank||{w:0,a:1,d:2}[p.t]-{w:0,a:1,d:2}[q.t]);const tot=won.reduce((s,w)=>s+w.coins,0);
+    const extra=won.length>1?won.map(w=>PZT[w.t][1]+' #'+w.rank+' +'+w.coins).join(' · '):'';const m={...won[0],coins:tot};pzOpen(m,extra,true)}}
 const BAD=/fuck|shit|bitch|bastard|dick|pussy|cunt|slut|whore|porn|sex|nigg|rape|chutiya|chutia|madarchod|bhenchod|behenchod|bhosdi|gandu|randi|lund|loda|lavda|lawda|harami|kamina|saala|sale|bewarsi|soole|sule|tunne|kutta|kutti/;
 function nameOk(v){const t=v.toLowerCase().replace(/[^a-z]/g,'');return v.length>=2&&v.length<=16&&!BAD.test(t)}
-let rkTab='d';
+let rkTab='d',rkMe=null;
 function rkLeft(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const s=Math.round((m-n)/6e4);return Math.floor(s/60)+'h '+s%60+'m'}
 function renKind(){return isOwner?'o':S.rk.rn?'p':!S.rk.used?'f':'c'}
+
+const rkWc={};
+async function rkWinners(tab){const W=$('rkWin');let path,title,f='n',unit;
+  if(tab==='d'){path='days/'+dstr(new Date(Date.now()-864e5));title="🏆 Yesterday's winners";unit=' levels'}
+  else if(tab==='w'){path='weeks/'+wkey(new Date(Date.now()-7*864e5));title="🏆 Last week's winners";unit=' levels'}
+  else{path='all/x';title='⭐ Top level champions';f='lv';unit=''}
+  try{const t=rkWc[path]||(rkWc[path]=await fbTop(path,3,f));if(rkTab!==tab)return;if(!t.length){W.style.display='none';return}
+    const esc=v=>v.replace(/[<>&"]/g,'');
+    W.innerHTML=`<h4>${title}</h4><div class="zl">${t.map((x,i)=>`<div class="zc c${i+1}"${isOwner&&x.pid?` data-pid="${x.pid}" data-nm="${esc(x.name)}"`:''}><b>${['🥇','🥈','🥉'][i]}</b><span>${esc(x.name)}</span><i>${f==='lv'?'Level '+x.lv:x.n+unit}</i></div>`).join('')}</div>`;
+    W.style.display='';W.querySelectorAll('.zc').forEach(e=>{e.style.animation='none';e.offsetWidth;e.style.animation=''})}catch(e){W.style.display='none'}}
 async function rkShow(){const rk=renKind();$('rkRen').style.display='';$('rkRen').textContent=rk==='c'?'✏️ Change name (200 🪙)':rk==='f'?'✏️ Change my name (free once)':'✏️ Change my name';const L=$('rkL'),k=S.rk,wk=rkTab==='w',al=rkTab==='a',path=al?'all/x':wk?'weeks/'+wkey():'days/'+today();
   $('rkT').classList.toggle('on',rkTab==='d');$('rkW').classList.toggle('on',wk);$('rkA').classList.toggle('on',al);
   $('rkPz').textContent=al?'🎁 Top 3 here win 500 · 300 · 150 coins every Sunday':wk?'🎁 Top 3 of each week win 600 · 400 · 200 coins every Sunday':'🎁 Top 3 of each day win 300 · 200 · 100 coins';
   $('rkSub').textContent=al?'Highest level reached – all time':wk?'Most levels completed this week · new week every Sunday':'Most levels completed today · resets in '+rkLeft();
-  L.innerHTML='<p>Loading…</p>';
+  L.innerHTML='<p>Loading…</p>';rkWinners(rkTab);
   try{await rkSync();const a=await fbTok(),top=await fbTop(path,20,al?'lv':'n');const my=k.d===today()?(wk?k.wn:k.n):0;const myW=k.w===wkey()?k.wn:0,myL=Math.max(0,S.level-1),mine=al?myL:wk?myW:my;if(al)top.forEach(x=>x.n=x.lv);
     const esc=t=>t.replace(/[<>&"]/g,'');let me=false;
-    let h=top.map((x,i)=>{const m=x.uid===a.uid;if(m)me=true;return`<div class="row ${i<3?'g'+(i+1):''} ${m?'me':''}"><span class="n">${['🥇','🥈','🥉'][i]||i+1}</span><span class="nm">${esc(x.name)}${m?' (you)':''}${x.lv&&!al?`<small>⭐ Level ${x.lv}</small>`:''}</span><span class="sc">${x.n}<small style="display:block;font-size:10px;opacity:.85">${al?'level':wk?'this week':'today'}</small></span></div>`}).join('');
+    let h=top.map((x,i)=>{const m=x.uid===a.uid;if(m)me=true;return`<div class="row ${i<3?'g'+(i+1):''} ${m?'me':''}"${isOwner&&x.pid?` data-pid="${x.pid}" data-nm="${esc(x.name)}"`:''}><span class="n">${['🥇','🥈','🥉'][i]||i+1}</span><span class="nm">${esc(x.name)}${m?' (you)':''}${x.lv&&!al?`<small>⭐ Level ${x.lv}</small>`:''}${isOwner&&x.pid?`<small class="pidt">🆔 ${x.pid} · tap to copy</small>`:''}</span><span class="sc">${x.n}<small style="display:block;font-size:10px;opacity:.85">${al?'level':wk?'this week':'today'}</small></span></div>`}).join('');
     if(!top.length)h='<p>No one here yet – finish a level to be #1! 🚀</p>';
     if(!me){const ab=await fbAbove(path,mine,al?'lv':'n');h+=`<div class="row me"><span class="n">${mine?ab+1:'–'}</span><span class="nm">You (${esc(k.name)})${S.level>1&&!al?`<small>⭐ Level ${S.level-1}</small>`:''}</span><span class="sc">${mine}<small style="display:block;font-size:10px;opacity:.85">${al?'level':wk?'this week':'today'}</small></span></div>`}
+    const myRow=me?top.findIndex(x=>x.uid===a.uid)+1:(mine?await fbAbove(path,mine,al?'lv':'n').then(v=>v+1).catch(()=>0):0);
+    rkMe=myRow&&mine?{t:rkTab,rank:myRow,stat:al?'Reached level '+myL:mine+(wk?' levels this week':' levels today')}:null;$('rkSh').style.display=rkMe?'':'none';
     L.innerHTML=h}catch(e){L.innerHTML='<p>📶 No internet – connect and try again.</p>'}}
 $('oRk').onclick=()=>{delete $('mNk').dataset.ren;delete $('mNk').dataset.cf;$('nkGo').textContent='Join 🏆';if(!S.rk.name){$('nkIn').value='';$('nkErr').textContent='';open('mNk');return}rkTab='d';open('mRk');rkShow();rkPrize()};
 $('nkGo').onclick=async()=>{const v=$('nkIn').value.trim().replace(/\s+/g,' ');if(!nameOk(v))return $('nkErr').textContent='Use 2–16 letters, and keep it friendly 🙂';
@@ -638,6 +727,8 @@ $('nkGo').onclick=async()=>{const v=$('nkIn').value.trim().replace(/\s+/g,' ');i
   try{await fbTok();rkFix();Object.assign(S.rk,{name:v,pz:dstr(new Date(Date.now()-864e5)),pwk:wkey(new Date(Date.now()-7*864e5))});save();close('mNk');if(!S.rk.jb){S.rk.jb=1;addCoins(100);save();SFX.unlock()}toast('🎉 Welcome '+v+'! +100 coins gift · You reached level '+Math.max(1,S.level-1)+' 🏆');rkTab='d';open('mRk');rkShow()}
   catch(e){$('nkErr').textContent='📶 No internet – connect and try again.'}$('nkGo').disabled=false};
 $('rkRen').onclick=()=>{if(renKind()==='c'&&S.coins<200)return toast('You need 200 coins – play levels to earn more!');close('mRk');delete $('mNk').dataset.cf;$('nkGo').textContent='Save name';$('nkIn').value=S.rk.name||'';$('nkErr').textContent='';$('mNk').dataset.ren=1;open('mNk')};
+$('rkSh').onclick=()=>{if(rkMe){close('mRk');pzOpen(rkMe,'',false)}};
+$('mRk').addEventListener('click',e=>{const r=e.target.closest('[data-pid]');if(!r||!isOwner)return;const p=r.dataset.pid;copy(p);$('gId').value=p;SFX.button();toast('🆔 '+p+' ('+r.dataset.nm+') copied · filled in Admin panel')});
 $('rkT').onclick=()=>{rkTab='d';rkShow()};$('rkW').onclick=()=>{rkTab='w';rkShow()};$('rkA').onclick=()=>{rkTab='a';rkShow()};
 if(S.rk.name)setTimeout(()=>{rkSync();rkPrize()},4000);
 function goGift(id,L,co,sg){co=+co;if(L==='N'){if(sg!==gSig(id,'N',0))return'This gift code is not valid';if(id!==S.pid)return'This gift is for another player';if(S.gf[sg])return'You already used this gift';S.gf[sg]=1;S.rk.rn=1;save();$('mCode').classList.remove('on');setTimeout(()=>{SFX.unlock();toast('✏️ Free name change unlocked! Open 🏆 Ranking → Change name')},300);return}const tr=L[0]==='T',lv=+L.replace('T','');if(sg!==gSig(id,tr?L:lv,co))return'This gift code is not valid';if(id!==S.pid)return'This gift is for another player';
@@ -819,13 +910,14 @@ if(!isOwner)S.dev=false;
 let devTaps=0,devT;
 document.querySelector('.title').addEventListener('click',()=>{if(!isOwner)return;devTaps++;clearTimeout(devT);devT=setTimeout(()=>devTaps=0,1500);if(devTaps>=7){devTaps=0;$('devLv').value=S.level;devLabel();open('mDev')}});
 $('lvl').addEventListener('click',()=>{if(!isOwner)return;devTaps++;clearTimeout(devT);devT=setTimeout(()=>devTaps=0,1500);if(devTaps>=7){devTaps=0;$('devLv').value=cur;devLabel();open('mDev')}});
-$('devGo').onclick=()=>{const v=Math.max(1,parseInt($('devLv').value)||1);if(v>S.level){S.level=v;save()}close('mDev');build(v)};
+$('devGo').onclick=()=>{const v=Math.max(1,parseInt($('devLv').value)||1);if(v>S.level){S.level=v;save();if(S.rk.name)rkSync()}close('mDev');build(v)};
 $('devWin').onclick=()=>{if(!$('game').classList.contains('on'))return toast('Open a level first');close('mDev');moves=Math.max(moves,1);win()};
-function devLabel(){$('devMode').textContent='Owner mode: '+(S.dev?'ON – tap any level on the map':'OFF');$('devMode').style.filter=S.dev?'':'grayscale(1)'}
+function devLabel(){$('devMode').textContent='🔓 Owner mode: '+(S.dev?'ON':'OFF');$('devMode').style.filter=S.dev?'':'grayscale(1)'}
 $('devMode').onclick=()=>{S.dev=!S.dev;save();devLabel();renderMap();toast(S.dev?'Owner mode ON: open any level from the map':'Owner mode OFF')};
 $('devCoins').onclick=()=>{addCoins(1000);SFX.coin();toast('+1000 coins')};
 $('devUnlock').onclick=()=>{S.own=[...new Set([...S.own,...SKINS.map(x=>x.id),...BGS.map(x=>x.id)])];save();toast('Everything unlocked')};
 $('devDaily').onclick=()=>{S.dLast='';S.spin='';S.dc='';save();renderMap();toast('Daily reward, spin & challenge reset')};
+$('devRk').onclick=()=>{const n=Math.max(1,Math.min(20,parseInt($('devRkN').value)||0));if(!S.rk.name)return toast('Join the ranking first');rkFix();S.rk.n=(S.rk.n||0)+n;S.rk.wn=(S.rk.wn||0)+n;save();rkSync().then(()=>toast('➕ '+n+' levels added to your ranking'))};
 $('devOff').onclick=()=>{try{localStorage.removeItem('mp_owner')}catch(e){}isOwner=false;S.dev=false;save();close('mDev');renderMap();toast('Owner access removed from this phone')};
 $('devReset').onclick=()=>{if($('devReset').dataset.sure){try{localStorage.removeItem('candysort2')}catch(e){}location.reload()}else{$('devReset').dataset.sure=1;$('devReset').textContent='Tap again to confirm reset'}};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('#board'))return;
