@@ -453,6 +453,12 @@ function rng(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/214748
 
 let mode='lv',cur=1,tubes=[],hidden=[],ice=[],lock=[],hist=[],sel=-1,moves=0,undos=5,adds=1,reward=0,nColors=3;
 function dseed(){const d=new Date();return d.getFullYear()*372+d.getMonth()*31+d.getDate()}
+let runFresh=false,runSkip=false;
+function runKey(){return mode==='daily'?'d'+today():mode==='lv'?'l'+cur:''}
+function runSave(){const k=runKey();if(!k)return;try{if(solved()){localStorage.removeItem('mp_run');return}localStorage.mp_run=JSON.stringify({k,tubes,hidden,ice,lock,moves,undos,adds,nColors,hist:hist.slice(-30)})}catch(e){}}
+function runLoad(){if(runSkip)return false;if(runFresh){runFresh=false;try{localStorage.removeItem('mp_run')}catch(e){}return false}
+  let r;try{r=JSON.parse(localStorage.mp_run||'null')}catch(e){}if(!r||r.k!==runKey()||!r.moves)return false;
+  tubes=r.tubes;hidden=r.hidden;ice=r.ice;lock=r.lock;moves=r.moves;undos=r.undos;adds=r.adds;nColors=r.nColors;hist=r.hist||[];sel=-1;return true}
 function build(lv,daily){
   mode=daily?'daily':'lv';cur=lv;const sp=daily?{n:8,hidden:true,frozen:false,rainbow:true,locked:false}:spec(lv);nColors=sp.n;const r=rng(daily?dseed()*7919+13:lv*9973+7),pool=[];
   for(let c=0;c<sp.n;c++)for(let k=0;k<CAP;k++)pool.push(c);
@@ -464,10 +470,11 @@ function build(lv,daily){
   if(sp.frozen)ice[Math.floor(r()*sp.n)]=6;
   if(sp.locked){let i;do{i=Math.floor(r()*sp.n)}while(ice[i]);lock[i]=true}
   hist=[];sel=-1;moves=0;undos=5;adds=1;
+  const resumed=runLoad();
   const tips={1:'Tap a tube, then tap another to pour. Fill each tube with one color.',3:'New: hidden colors! The "?" shows its color when it reaches the top.',6:'New: frozen tube! It melts after a few moves.',8:'New: rainbow candy! It matches any color.',10:'New: locked tube! Finish any tube to open it.'};
   const tip=daily?'Daily Puzzle — same puzzle for everyone today. Fewest moves wins!':tips[lv];
   $('tut').textContent=tip||'';$('tut').classList.toggle('on',!!tip);
-  show('game');draw();
+  show('game');draw();if(resumed)setTimeout(()=>toast('▶ Continuing where you left off · '+moves+' moves'),300);
 }
 const blocked=i=>ice[i]>0||lock[i];
 function run(t){const a=tubes[t];let c=null,k=0;for(let i=a.length-1;i>=hidden[t];i--){const x=a[i];if(x===RB||c===null||x===c){if(x!==RB&&c===null)c=x;k++}else break}return{c,k}}
@@ -489,7 +496,7 @@ function pour(a,b){
   ice=ice.map(v=>{if(v===1){toast('The frozen tube melted!');SFX.ice()}return Math.max(0,v-1)});
   if(tubes.filter((_,i)=>full(i)).length>before){SFX.tubeDone();if(lock.some(Boolean)){lock=lock.map(()=>false);setTimeout(SFX.unlock,350);toast('Tube complete — locked tube opened!')}}
 }
-function draw(){
+function draw(){setTimeout(runSave,0);
   $('board').innerHTML=tubes.map((t,i)=>{
     const segs=t.map((c,j)=>{const tp=j===t.length-1?' top':'';return j<hidden[i]?`<div class="seg hid${tp}">?</div>`:c===RB?`<div class="seg rb${tp}" style="--c:#ffd23d">★</div>`:`<div class="seg${tp}" style="--c:${COLORS[c]}"></div>`}).join('');
     const cov=ice[i]?`<div class="cover ice"><div><b>❄</b>${ice[i]} moves</div></div>`:lock[i]?`<div class="cover lk"><div><b>🔒</b>Tap</div></div>`:'';
@@ -555,7 +562,7 @@ $('board').addEventListener('click',e=>{
 });
 $('undo').onclick=()=>{if(!hist.length)return;if(!undos){if(!(S.pu&&S.pu.u))return;S.pu.u--;undos++;save()}const h=hist.pop();tubes=h.t;hidden=h.h;ice=h.ice;lock=h.lock;moves=h.m;undos--;sel=-1;SFX.undo();draw()};
 $('add').onclick=()=>{if(!adds){if(!(S.pu&&S.pu.a))return;S.pu.a--;adds++;save()}adds--;tubes.push([]);hidden.push(0);ice.push(0);lock.push(false);SFX.addTube();draw()};
-$('restart').onclick=()=>{if(mode==='ch')return startCh(chI);if(mode!=='daily'){S.ws=0;save()}build(cur,mode==='daily')};
+$('restart').onclick=()=>{if(mode==='ch')return startCh(chI);runFresh=true;if(mode!=='daily'){S.ws=0;save()}build(cur,mode==='daily')};
 $('home').onclick=()=>{if(mode!=='daily'&&!solved()){S.ws=0;save()}renderMap();show('map')};
 const hkey=s=>s.t.map((x,i)=>x.join(',')+'|'+s.h[i]+'|'+s.ice[i]+(s.lock[i]?'L':'')).join(';');let plan=null;
 function solveFrom(st,limit){
@@ -628,7 +635,7 @@ function win(){
 }
 let shareTxt='',chI=null,hintSel=false;const BASE=location.origin+location.pathname;
 S.ch=S.ch||{s:{},p:{},b:{},g:{},d:'',n:0};
-function startCh(c){chI=c;build(c.l);mode='ch';draw();show('game')}
+function startCh(c){chI=c;runSkip=true;build(c.l);runSkip=false;mode='ch';draw();show('game')}
 const newId=()=>{const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<4;i++)r+=A[Math.random()*A.length|0];return r};
 const copy=t=>{try{navigator.clipboard.writeText(t)}catch(e){}};
 const wa=t=>{const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
