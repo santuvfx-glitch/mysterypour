@@ -30,7 +30,7 @@ body[data-bg=diwali]{background:radial-gradient(circle at 20% 15%,#ffd16655 0 2p
 button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .screen{position:relative;}#cInfo .ci{display:flex;gap:8px;margin:4px 0 8px}#cInfo .ci div{flex:1;border-radius:14px;padding:8px 4px;text-align:center;font-size:12px;background:rgba(0,0,0,.3)}#cInfo .ci b{display:block;font-size:28px;line-height:1.1}#cInfo .lv{background:linear-gradient(#ffd23d,#f0a800)!important;color:#4a2b00}#cInfo .mv{background:linear-gradient(#ff9a2e,#ff5a1f)!important;color:#fff}#cInfo .rw{background:linear-gradient(#6dff9c,#1fbf5a)!important;color:#053d1a}#moves.chm{width:max-content;margin:2px auto 0;background:#ff7a1a;color:#fff;border-radius:10px;padding:1px 10px;font-weight:700}#moves.chm.over{background:#e0304e}
-#cheer{position:fixed;left:50%;bottom:160px;transform:translate(-50%,10px);background:#fffffff0;color:#4b12a8;padding:8px 16px;border-radius:20px;font-size:14px;font-weight:700;box-shadow:0 4px 18px #0006;opacity:0;transition:opacity .5s,transform .5s;pointer-events:none;z-index:4;max-width:86vw;text-align:center}#cheer.on{opacity:1;transform:translate(-50%,0)}.screen{z-index:1;display:none;flex-direction:column;height:100%;max-width:560px;margin:auto;padding:12px 14px}
+#cheer{position:fixed;left:50%;bottom:190px;transform:translate(-50%,10px);background:#fffffff0;color:#4b12a8;padding:8px 16px;border-radius:20px;font-size:14px;font-weight:700;box-shadow:0 4px 18px #0006;opacity:0;transition:opacity .5s,transform .5s;pointer-events:none;z-index:4;max-width:86vw;text-align:center}#cheer.on{opacity:1;transform:translate(-50%,0)}.screen{z-index:1;display:none;flex-direction:column;height:100%;max-width:560px;margin:auto;padding:12px 14px}
 .screen.on{display:flex}
 h1,h2,.title,.lvl,.node,.bigstars,.play{font-family:'Lilita One','Baloo 2',system-ui,sans-serif;font-weight:400;letter-spacing:.5px}
 .pw,.go,.feat,.buy,.tab,.pill{font-weight:700}
@@ -85,7 +85,8 @@ h1,h2,.title,.lvl,.node,.bigstars,.play{font-family:'Lilita One','Baloo 2',syste
   </div>
   <div class="path" id="path"></div>
   <div id="cheer"></div><button class="play" id="playBtn">Play level 1</button>
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><button id="oCode" style="height:36px;padding:0 10px;border-radius:18px;background:rgba(255,255,255,.14);font-size:13px;white-space:nowrap">⚔️ Enter friend's code</button><button id="oRk" style="height:36px;padding:0 10px;border-radius:18px;background:rgba(255,215,61,.22);font-size:13px;white-space:nowrap">🏆 Ranking</button><a href="privacy.html" style="font-size:12px;color:#ffffffaa;white-space:nowrap">Privacy</a></div>
+  <div class="bot2"><button id="oCode" class="bb fc"><b>⚔️</b><span>Friend's code</span></button><button id="oRk" class="bb rk"><b>🏆</b><span>Ranking</span></button></div>
+  <a href="privacy.html" class="priv">Privacy policy</a>
 </section>
 
 <style>
@@ -296,6 +297,16 @@ body[data-skin=balls] .seg.rb{background:none}
 @keyframes grot{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.gbox,.grays{animation:none!important}}
 </style>
+<style>
+.bot2{display:flex;gap:10px;margin-top:2px}
+.bb{flex:1;min-height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:800;color:#fff;box-shadow:0 4px 0 #0005,inset 0 1px 0 #fff3;-webkit-tap-highlight-color:transparent;transition:transform .1s}
+.bb:active{transform:translateY(2px);box-shadow:0 2px 0 #0005}
+.bb b{font-size:22px;line-height:1}.bb span{white-space:nowrap}
+.bb.fc{background:linear-gradient(180deg,#8b5cf6,#6d28d9);border:1px solid #c4b5fd55}
+.bb.rk{background:linear-gradient(180deg,#fbbf24,#f59e0b);color:#3a1a00;border:1px solid #fde68a88}
+.priv{display:block;text-align:center;font-size:12px;color:#ffffff88;padding:8px 0 2px}
+@media (max-width:350px){.bb{font-size:14px}.bb b{font-size:19px}}
+</style>
 <div class="modal" id="mGift"><div class="card" style="position:relative;z-index:0"><div class="grays"></div>
   <div class="gbox" id="gBox">🎁</div><h2>You got a gift!</h2><p class="gfrom">from <b>Mystery Pour</b> 💜</p>
   <div class="gitems" id="gItems"></div><button class="go" id="gOpen">Open my gift 🎉</button></div></div>
@@ -351,7 +362,7 @@ body[data-skin=balls] .seg.rb{background:none}
     <div class="ar"><input id="devRkN" type="number" min="1" max="20" placeholder="Levels 1–20" style="flex:1;min-width:0;height:44px;border-radius:12px;border:0;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:#2a0b5e"><button class="go sm" id="devRk">➕ Add</button></div></section>
 
   <section class="as gift"><h3>🎁 Gifts for players</h3>
-    <p class="ad">1. Tap the player in <b>🏆 Ranking</b> – their ID fills in here. (Or ask them for it from <b>⚔️ Enter friend's code</b>.)<br>2. Fill in below and send. Each gift works <b>once</b>, only for that player.</p>
+    <p class="ad">1. Tap the player in <b>🏆 Ranking</b> – their ID fills in here. (Or ask them for it from <b>⚔️ Friend's code</b>.)<br>2. Fill in below and send. Each gift works <b>once</b>, only for that player.</p>
     <input id="gId" placeholder="Player ID (5 letters)" autocapitalize="characters" maxlength="5" style="width:100%;box-sizing:border-box;height:46px;border-radius:12px;border:0;padding:0 12px;font:inherit;font-size:18px;letter-spacing:3px;text-align:center;background:#fff;color:#2a0b5e;margin:0 0 8px">
     <div class="ar"><input id="gLv" type="number" min="0" placeholder="Level" style="flex:1;min-width:0;height:44px;border-radius:12px;border:0;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:#2a0b5e"><input id="gCo" type="number" min="0" placeholder="Coins" style="flex:1;min-width:0;height:44px;border-radius:12px;border:0;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:#2a0b5e"></div>
     <label class="ack"><input type="checkbox" id="gTry"><span>Only this one level <i>(a special try – other levels stay locked)</i></span></label>
@@ -614,7 +625,7 @@ function win(){
   if(mode==='ch'){const C=S.ch,id=chI.id,first=!C.p[id];if(first){C.p[id]=1;addCoins(40)}save();
     $('wStars').innerHTML='<i>★</i>'.repeat(3);$('wStreak').style.display='none';
     $('wTxt').textContent=`You: ${moves} moves · Friend: ${chI.m} moves`+(first?' · +40 coins':'')+(moves<chI.m?' 🏆 You beat them!':'');
-    shareTxt=`✅ I finished your Mystery Pour challenge!\nLevel ${chI.l} in ${moves} moves (you: ${chI.m})${moves<chI.m?' — I beat you 😎':''}\n\n🎁 Your reward code:\nR-${id}-${moves}\n\nLong-press this message → Copy → open the game → tap "⚔️ Enter friend's code" → Paste for +60 coins!`;
+    shareTxt=`✅ I finished your Mystery Pour challenge!\nLevel ${chI.l} in ${moves} moves (you: ${chI.m})${moves<chI.m?' — I beat you 😎':''}\n\n🎁 Your reward code:\nR-${id}-${moves}\n\nLong-press this message → Copy → open the game → tap "⚔️ Friend's code" → Paste for +60 coins!`;
     $('shareWa').textContent=C.b[id]?'💬 Result sent ✓':'📨 Send result back (+60)';$('next').textContent='🗺 Back to map';open('mWin');fanfare();return}
   if(mode==='daily'){
     const first=S.dc!==today(),st=starsFor(moves);reward=first?150:0;S.dc=today();if(first)addCoins(150);save();
@@ -643,7 +654,7 @@ $('rematch').onclick=()=>$('chBtn').onclick();
 $('chBtn').onclick=()=>{const C=S.ch,id=newId();C.s[id]=cur;if(C.d!==today()){C.d=today();C.n=0}
   let got=0;if(C.n<3){C.n++;got=40;addCoins(40)}save();
   const code=`MP-${cur}-${moves}-${id}`;copy(code);
-  wa(`⚔️ I solved Mystery Pour Level ${cur} in ${moves} moves! Can you beat me? 😎\n\n🎮 My challenge code:\n${code}\n\nHow to play: long-press this message → Copy → open the game → tap "⚔️ Enter friend's code" → Paste.\n\nNo game yet? Get it free:\nhttps://play.google.com/store/apps/details?id=com.happytap.colorsort`);
+  wa(`⚔️ I solved Mystery Pour Level ${cur} in ${moves} moves! Can you beat me? 😎\n\n🎮 My challenge code:\n${code}\n\nHow to play: long-press this message → Copy → open the game → tap "⚔️ Friend's code" → Paste.\n\nNo game yet? Get it free:\nhttps://play.google.com/store/apps/details?id=com.happytap.colorsort`);
   toast((got?'Challenge sent! +40 coins':'Challenge sent! (coin bonus is 3 per day)')+' · code copied')};
 
 /* ---------- owner gift codes: one player, one time ---------- */
@@ -655,10 +666,10 @@ $('cpId').onclick=()=>{copy(S.pid);toast('Player ID copied – send it to the ow
 $('gMake').onclick=()=>{const id=$('gId').value.trim().toUpperCase(),lv=Math.max(0,Math.min(999,parseInt($('gLv').value)||0)),tr=$('gTry').checked&&lv>0,L=(tr?'T':'')+lv,co=Math.max(0,Math.min(100000,parseInt($('gCo').value)||0));
   if(!/^[A-Z0-9]{5}$/.test(id))return toast('Type the friend\'s 5-letter player ID');if(!lv&&!co)return toast('Add a level or coins');
   const code=`GIFT-${id}-${L}-${co}-${gSig(id,L,co)}`;
-  const t=`🎁 A gift for you in Mystery Pour!${lv?(tr?'\nPlay level '+lv+' – special try!':'\nUnlock up to level '+lv):''}${co?'\n+'+co+' coins':''}\n\nOpen the game → ⚔️ Enter friend's code → paste this message.\n${code}`;
+  const t=`🎁 A gift for you in Mystery Pour!${lv?(tr?'\nPlay level '+lv+' – special try!':'\nUnlock up to level '+lv):''}${co?'\n+'+co+' coins':''}\n\nOpen the game → ⚔️ Friend's code → paste this message.\n${code}`;
   copy(t);wa(t);toast('Gift code made & copied')};
 $('gName').onclick=()=>{const id=$('gId').value.trim().toUpperCase();if(!/^[A-Z0-9]{5}$/.test(id))return toast('Type the friend\'s 5-letter player ID');
-  const code=`GIFT-${id}-N-0-${gSig(id,'N',0)}`,t=`✏️ Mystery Pour: you can change your ranking name once!\n\nOpen the game → ⚔️ Enter friend's code → paste this message.\n${code}`;copy(t);wa(t);toast('Name-change pass made & copied')};
+  const code=`GIFT-${id}-N-0-${gSig(id,'N',0)}`,t=`✏️ Mystery Pour: you can change your ranking name once!\n\nOpen the game → ⚔️ Friend's code → paste this message.\n${code}`;copy(t);wa(t);toast('Name-change pass made & copied')};
 
 
 
