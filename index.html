@@ -135,7 +135,10 @@ body[data-skin=balls] .seg.rb{background:none}
 .cover.lk{background:#1b0d3add;color:var(--gold)}
 .tut{text-align:center;font-size:15px;background:rgba(0,0,0,.3);border-radius:14px;padding:8px 12px;margin-top:8px;display:none}
 .tut.on{display:block}
-.bar{flex-shrink:0;display:flex;justify-content:center;gap:12px;padding-bottom:8px}
+.bar{flex-shrink:0;display:flex;justify-content:center;gap:10px;padding:10px 12px 8px}
+.bar .pw{flex:1;min-width:0;max-width:92px;height:62px;border-radius:20px;padding:0 4px;flex-direction:column;gap:0;font-size:13.5px;line-height:1.1}
+.bar .pw b{font-size:21px;line-height:1.1}
+.rst{background:linear-gradient(#94a3b8,#475569);--gw:#94a3b866}
 .pw{position:relative;min-width:96px;height:54px;border-radius:27px;font-size:17px;font-weight:700;box-shadow:0 5px 0 rgba(0,0,0,.4),0 0 22px var(--gw,transparent),inset 0 -4px 0 rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 18px;border:2px solid rgba(255,255,255,.55);overflow:visible;text-shadow:0 2px 2px rgba(0,0,0,.3)}
 .pw::after{content:"";position:absolute;left:10%;right:10%;top:4px;height:42%;border-radius:20px;background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.05));pointer-events:none}
 .pw:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
@@ -153,11 +156,11 @@ body[data-skin=balls] .seg.rb{background:none}
   <div class="tut" id="tut"></div>
   <div class="board" id="board" aria-label="Puzzle board"></div>
   <div class="bar">
-    <button class="pw undo" id="undo">↶ Undo<span class="badge" id="ub">5</span></button>
-    <button class="pw hintb" id="hint">Hint<span class="badge">50</span></button>
-    <button class="pw tubeb" id="add">＋ Tube<span class="badge" id="tb">1</span></button>
+    <button class="pw undo" id="undo"><b>↶</b>Undo<span class="badge" id="ub">5</span></button>
+    <button class="pw hintb" id="hint"><b>💡</b>Hint<span class="badge">50</span></button>
+    <button class="pw tubeb" id="add"><b>＋</b>Tube<span class="badge" id="tb">1</span></button>
+    <button class="pw rst" id="restart" aria-label="Restart level"><b>↻</b>Restart</button>
   </div>
-  <div style="display:flex;justify-content:center"><button class="icon" id="restart" aria-label="Restart level">↻</button></div>
   <div class="ad" id="banner"></div>
 </section>
 
@@ -307,6 +310,11 @@ body[data-skin=balls] .seg.rb{background:none}
 .priv{display:block;text-align:center;font-size:12px;color:#ffffff88;padding:8px 0 2px}
 @media (max-width:350px){.bb{font-size:14px}.bb b{font-size:19px}}
 </style>
+<div class="modal" id="mPI"><div class="card adm"><button class="x" data-close aria-label="Close">✕</button>
+  <div class="ahd"><b>🔍</b><div><h2>Player info</h2><small>Admin only</small></div></div>
+  <div class="ar"><input id="piId" maxlength="5" autocapitalize="characters" placeholder="Player ID" style="flex:1;min-width:0;height:44px;border-radius:12px;border:0;padding:0 12px;font:inherit;font-size:18px;letter-spacing:3px;text-align:center;background:#fff;color:#2a0b5e"><button class="go sm" id="piGo">🔍 Look up</button></div>
+  <div id="piOut"></div></div></div>
+<style>#mPI .card.adm{max-height:88vh;overflow-y:auto;text-align:left}.pg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pg div{background:rgba(0,0,0,.25);border-radius:12px;padding:8px 10px}.pg b{display:block;font-size:17px}.pg i{font-style:normal;font-size:12px;opacity:.8}</style>
 <div class="modal" id="mGift"><div class="card" style="position:relative;z-index:0"><div class="grays"></div>
   <div class="gbox" id="gBox">🎁</div><h2>You got a gift!</h2><p class="gfrom">from <b>Mystery Pour</b> 💜</p>
   <div class="gitems" id="gItems"></div><button class="go" id="gOpen">Open my gift 🎉</button></div></div>
@@ -364,6 +372,7 @@ body[data-skin=balls] .seg.rb{background:none}
   <section class="as gift"><h3>🎁 Gifts for players</h3>
     <p class="ad">1. Tap the player in <b>🏆 Ranking</b> – their ID fills in here. (Or ask them for it from <b>⚔️ Friend's code</b>.)<br>2. Fill in below and send. Each gift works <b>once</b>, only for that player.</p>
     <input id="gId" placeholder="Player ID (5 letters)" autocapitalize="characters" maxlength="5" style="width:100%;box-sizing:border-box;height:46px;border-radius:12px;border:0;padding:0 12px;font:inherit;font-size:18px;letter-spacing:3px;text-align:center;background:#fff;color:#2a0b5e;margin:0 0 8px">
+    <button class="alt" id="devPI" style="margin:0 0 8px">🔍 See this player's info</button>
     <div class="ar"><input id="gLv" type="number" min="0" placeholder="Level" style="flex:1;min-width:0;height:44px;border-radius:12px;border:0;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:#2a0b5e"><input id="gCo" type="number" min="0" placeholder="Coins" style="flex:1;min-width:0;height:44px;border-radius:12px;border:0;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:#2a0b5e"></div>
     <label class="ack"><input type="checkbox" id="gTry"><span>Only this one level <i>(a special try – other levels stay locked)</i></span></label>
     <div class="ar"><button class="go sm" id="gDl" style="flex:1;padding:0 6px;font-size:14px">⭐ Add level</button><button class="go sm" id="gDc" style="flex:1;padding:0 6px;font-size:14px">🪙 Add coins</button></div>
@@ -573,7 +582,7 @@ $('board').addEventListener('click',e=>{
 });
 $('undo').onclick=()=>{if(!hist.length)return;if(!undos){if(!(S.pu&&S.pu.u))return;S.pu.u--;undos++;save()}const h=hist.pop();tubes=h.t;hidden=h.h;ice=h.ice;lock=h.lock;moves=h.m;undos--;sel=-1;SFX.undo();draw()};
 $('add').onclick=()=>{if(!adds){if(!(S.pu&&S.pu.a))return;S.pu.a--;adds++;save()}adds--;tubes.push([]);hidden.push(0);ice.push(0);lock.push(false);SFX.addTube();draw()};
-$('restart').onclick=()=>{if(mode==='ch')return startCh(chI);runFresh=true;if(mode!=='daily'){S.ws=0;save()}build(cur,mode==='daily')};
+$('restart').onclick=()=>{const R=$('restart');if(moves>0&&!R.dataset.sure){R.dataset.sure=1;R.innerHTML='<b>↻</b>Sure?';toast('Tap Restart again to start over');setTimeout(()=>{delete R.dataset.sure;R.innerHTML='<b>↻</b>Restart'},2500);return}delete R.dataset.sure;R.innerHTML='<b>↻</b>Restart';if(mode==='ch')return startCh(chI);runFresh=true;if(mode!=='daily'){S.ws=0;save()}build(cur,mode==='daily')};
 $('home').onclick=()=>{if(mode!=='daily'&&!solved()){S.ws=0;save()}renderMap();show('map')};
 const hkey=s=>s.t.map((x,i)=>x.join(',')+'|'+s.h[i]+'|'+s.ice[i]+(s.lock[i]?'L':'')).join(';');let plan=null;
 function solveFrom(st,limit){
@@ -607,7 +616,7 @@ $('hint').onclick=()=>{
     if(hist.length){toast('This path is stuck 😅 Tap Undo a few times, or Restart');{const e=$('undo');e.classList.add('hint');setTimeout(()=>e.classList.remove('hint'),3000)}return}
     return toast('Try Restart for a fresh start')}
   if(!p.length)return;
-  addCoins(-50);sel=p[0].a;hintSel=true;draw();SFX.hint();toast('Pour into the glowing tube 👇');
+  addCoins(-50);stat('hu');sel=p[0].a;hintSel=true;draw();SFX.hint();toast('Pour into the glowing tube 👇');
   tubeEl(p[0].b).classList.add('hint');
 };
 $('unlockCoins').onclick=()=>{if(S.coins<80)return toast('Not enough coins');addCoins(-80);lock=lock.map(()=>false);close('mLock');draw();SFX.unlock()};
@@ -628,7 +637,7 @@ function win(){
     shareTxt=`✅ I finished your Mystery Pour challenge!\nLevel ${chI.l} in ${moves} moves (you: ${chI.m})${moves<chI.m?' — I beat you 😎':''}\n\n🎁 Your reward code:\nR-${id}-${moves}\n\nLong-press this message → Copy → open the game → tap "⚔️ Friend's code" → Paste for +60 coins!`;
     $('shareWa').textContent=C.b[id]?'💬 Result sent ✓':'📨 Send result back (+60)';$('next').textContent='🗺 Back to map';open('mWin');fanfare();return}
   if(mode==='daily'){
-    const first=S.dc!==today(),st=starsFor(moves);reward=first?150:0;S.dc=today();if(first)addCoins(150);save();
+    const first=S.dc!==today(),st=starsFor(moves);reward=first?150:0;if(first){stat('dp');logA('Solved Daily Puzzle in '+moves+' moves')}S.dc=today();if(first)addCoins(150);save();
     shareTxt=`Mystery Pour Daily ${new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'})}\n${'⭐'.repeat(st)} solved in ${moves} moves!\nCan you beat me?\nhttps://play.google.com/store/apps/details?id=com.happytap.colorsort`;
     $('wStars').innerHTML='<i>★</i>'.repeat(st)+'★'.repeat(3-st);$('wTxt').textContent=`Solved in ${moves} moves`+(first?' · +150 coins':'');
     $('wStreak').style.display='none';
@@ -638,7 +647,7 @@ function win(){
   const st=starsFor(moves);
   S.ws=(S.ws||0)+1;$('wStreak').style.display=S.ws>=2?'block':'none';$('wStreak').textContent='⚡ '+S.ws+' wins in a row!';
   shareTxt=`🧪 I solved Level ${cur} in ${moves} moves ${'⭐'.repeat(st)}`+(S.ws>=2?`\n⚡ ${S.ws} wins in a row!`:'')+`\nCan you beat me? 😎\nhttps://play.google.com/store/apps/details?id=com.happytap.colorsort`;reward=15+cur*2+st*5;
-  S.stars[cur]=Math.max(S.stars[cur]||0,st);if(cur===S.level){S.level++;rkCount()}addCoins(reward);
+  S.stars[cur]=Math.max(S.stars[cur]||0,st);stat('lw');logA('Won level '+cur+' in '+moves+' moves');if(cur===S.level){S.level++;rkCount()}addCoins(reward);
   $('wStars').innerHTML='<i>★</i>'.repeat(st)+'★'.repeat(3-st);
   $('wTxt').textContent=`Solved in ${moves} moves · +${reward} coins`;
   $('dbl').disabled=false;$('dbl').textContent='▶ 2× coins';
@@ -649,7 +658,7 @@ S.ch=S.ch||{s:{},p:{},b:{},g:{},d:'',n:0};
 function startCh(c){chI=c;runSkip=true;build(c.l);runSkip=false;mode='ch';draw();show('game')}
 const newId=()=>{const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<4;i++)r+=A[Math.random()*A.length|0];return r};
 const copy=t=>{try{navigator.clipboard.writeText(t)}catch(e){}};
-const wa=t=>{const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+const wa=t=>{if(!$('mDev').classList.contains('on'))stat('sh');const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
 $('rematch').onclick=()=>$('chBtn').onclick();
 $('chBtn').onclick=()=>{const C=S.ch,id=newId();C.s[id]=cur;if(C.d!==today()){C.d=today();C.n=0}
   let got=0;if(C.n<3){C.n++;got=40;addCoins(40)}save();
@@ -673,19 +682,61 @@ $('gName').onclick=()=>{const id=$('gId').value.trim().toUpperCase();if(!/^[A-Z0
 
 
 
+
+/* ---------- player stats (admin lookup) ---------- */
+S.st=S.st||{j:today()};
+function stat(k){S.st[k]=(S.st[k]||0)+1;save();psDirty=1}
+function logA(t){const l=S.st.lg=S.st.lg||[];l.unshift([Date.now(),t]);l.length=Math.min(l.length,3);psDirty=1}
+let psDirty=1,psLast=0;
+async function psPush(){if(!S.pid||(!psDirty&&Date.now()-psLast<6e5))return;psDirty=0;psLast=Date.now();
+  try{const a=await fbTok(),t=S.st,ch=S.ch||{},I=v=>({integerValue:String(Math.round(+v||0))}),T=v=>({stringValue:String(v)});
+    const sv=Object.values(S.stars||{}).reduce((p,q)=>p+q,0);
+    const f={pid:T(S.pid),name:T((S.rk||{}).name||''),lv:I(S.level-1),co:I(S.coins),sk:I(S.streak),bs:I(Math.max(t.bs||0,S.streak)),lw:I(t.lw),stz:I(sv),dp:I(t.dp),mf:I(t.mf),cs:I(Object.keys(ch.s||{}).length),cw:I(Object.keys(ch.p||{}).length),sh:I(t.sh),hu:I(t.hu),gr:I(t.gr),j:T(t.j),at:I(Date.now()),lg:T(JSON.stringify(t.lg||[]))};
+    t.bs=Math.max(t.bs||0,S.streak);
+    await fetch(FBD+'players/'+a.uid,{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.id},body:JSON.stringify({fields:f})})}catch(e){psDirty=1}}
+setTimeout(psPush,5000);setInterval(psPush,60000);document.addEventListener('visibilitychange',()=>{if(document.hidden)psPush()});
+function ago(ms){const m=Math.round((Date.now()-ms)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'}
+async function piLook(){const id=$('piId').value.trim().toUpperCase(),O=$('piOut');if(!/^[A-Z0-9]{5}$/.test(id))return toast('Type a 5-letter player ID');
+  O.innerHTML='<p class="ad">Loading…</p>';
+  try{const a=await fbTok(),r=await fetch(FBD.slice(0,-1)+':runQuery',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.id},body:JSON.stringify({structuredQuery:{from:[{collectionId:'players'}],where:{fieldFilter:{field:{fieldPath:'pid'},op:'EQUAL',value:{stringValue:id}}},limit:1}})});
+    if(!r.ok)throw r.status;const q=(await r.json()).find(x=>x.document);
+    if(!q){O.innerHTML='<p class="ad">No data yet – this player needs the new version and to open the game once.</p>';return}
+    const F=q.document.fields,g=k=>F[k]?(F[k].integerValue??F[k].stringValue):'',n=k=>(+g(k)).toLocaleString('en-IN');
+    const esc=v=>String(v).replace(/[<>&"]/g,''),lg=JSON.parse(g('lg')||'[]'),on=Date.now()-g('at')<15*6e4;
+    const C=(i,v,l)=>`<div><b>${i} ${v}</b><i>${l}</i></div>`;
+    O.innerHTML=`<section class="as"><h3>👤 ${esc(g('name')||'(not in ranking)')} <span style="font-size:12px;color:#7ff0ff">· ${id}</span></h3>
+      <p class="ad">${on?'🟢':'⚪'} Active ${ago(+g('at'))} · First seen ${esc(g('j'))}</p><div class="pg">
+      ${C('⭐',n('lv'),'Levels completed')}${C('🪙',n('co'),'Coins now')}${C('🔥',n('sk')+' days',`Streak (best ${n('bs')})`)}${C('✅',n('lw'),'Levels won*')}
+      ${C('⭐',n('stz'),'Stars earned')}${C('🧩',n('dp'),'Daily puzzles*')}${C('🧠',n('mf'),'Memory Flash*')}${C('⚔️',n('cs')+' / '+n('cw'),'Challenges sent / won')}
+      ${C('📤',n('sh'),'Shares*')}${C('💡',n('hu'),'Hints used*')}${C('🎁',n('gr'),'Gifts received*')}</div>
+      <p class="ad" style="margin:8px 0 0">* counted from this update</p></section>
+      ${lg.length?`<section class="as"><h3>🕒 Recent</h3><p class="ad" style="margin:0">${lg.map(x=>'• '+esc(x[1])+' – '+ago(x[0])).join('<br>')}</p></section>`:''}
+      <section class="as"><h3>✏️ Name</h3><div class="ar"><input id="piNm" maxlength="16" placeholder="New name" value="${esc(g('name'))}" style="flex:1;min-width:0;height:44px;border-radius:12px;border:0;padding:0 12px;font:inherit;font-size:16px;background:#fff;color:#2a0b5e"><button class="go sm" id="piRn">Rename</button></div>
+        <button class="alt" id="piPass" style="margin:0">🎫 Give free name-change pass</button>
+        <p class="ad" style="margin:6px 0 0">Rename: changes it for them next time they open the game. Pass: lets them pick a new name once themselves.</p></section>
+      <div class="ar"><button class="go sm" id="piGift" style="flex:1">🎁 Send gift</button><button class="alt" id="piCp" style="flex:1;margin:0">📋 Copy ID</button></div>`;
+    $('piRn').onclick=()=>{const v=$('piNm').value.trim().replace(/\s+/g,' ');if(!g('name'))return toast('This player has not joined the ranking yet');if(!nameOk(v))return toast('Use 2–16 letters, friendly name');dgSend('n',1,v,id)};
+    $('piPass').onclick=()=>dgSend('p',1,'',id);
+    $('piGift').onclick=()=>{$('gId').value=id;close('mPI');open('mDev');setTimeout(()=>$('gId').scrollIntoView({block:'center',behavior:'smooth'}),200)};
+    $('piCp').onclick=()=>{copy(id);toast('Copied '+id)}}
+  catch(e){O.innerHTML=`<p class="ad">${e===403?'🔑 Update the Firebase rules (players section) first.':'📶 Could not load – check internet.'}</p>`}}
+$('piGo').onclick=piLook;
+$('devPI').onclick=()=>{close('mDev');$('piId').value=$('gId').value;$('piOut').innerHTML='';open('mPI');if($('piId').value)piLook()};
 /* ---------- direct gifts via Firebase ---------- */
-async function dgSend(k,v){const id=$('gId').value.trim().toUpperCase();if(!/^[A-Z0-9]{5}$/.test(id))return toast('Type or tap the player\'s 5-letter ID');
-  try{const a=await fbTok();const r=await fetch(FBD+'gifts/'+id+'/g',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.id},body:JSON.stringify({fields:{k:{stringValue:k},v:{integerValue:String(v)},t:{integerValue:String(Date.now())}}})});
-    if(!r.ok)throw r.status;SFX.buy();toast(k==='c'?`🪙 ${v} coins sent to ${id}`:k==='t'?`⭐ Level ${v} (try) sent to ${id}`:`⭐ Levels up to ${v} sent to ${id}`)}
+async function dgSend(k,v,str,pidIn){const id=(pidIn||$('gId').value).trim().toUpperCase();if(!/^[A-Z0-9]{5}$/.test(id))return toast('Type or tap the player\'s 5-letter ID');
+  try{const a=await fbTok();const r=await fetch(FBD+'gifts/'+id+'/g',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.id},body:JSON.stringify({fields:Object.assign({k:{stringValue:k},v:{integerValue:String(v)},t:{integerValue:String(Date.now())}},str?{s:{stringValue:str}}:{})})});
+    if(!r.ok)throw r.status;SFX.buy();toast(k==='n'?`✏️ ${id} will be renamed to ${str}`:k==='p'?`✏️ Name-change pass sent to ${id}`:k==='c'?`🪙 ${v} coins sent to ${id}`:k==='t'?`⭐ Level ${v} (try) sent to ${id}`:`⭐ Levels up to ${v} sent to ${id}`)}
   catch(e){toast(e===403?'🔑 Add your Admin code to the Firebase rules first':'📶 Could not send – check internet')}}
 $('gDc').onclick=()=>{const v=parseInt($('gCo').value)||0;if(v<1||v>100000)return toast('Type the coins (1–100000)');dgSend('c',v)};
 $('gDl').onclick=()=>{const v=parseInt($('gLv').value)||0;if(v<1||v>999)return toast('Type the level (1–999)');dgSend($('gTry').checked?'t':'l',v)};
 new MutationObserver(()=>{if($('mDev').classList.contains('on')&&!$('admUid').value)fbTok().then(a=>$('admUid').value=a.uid).catch(()=>{$('admUid').placeholder='Needs internet'})}).observe($('mDev'),{attributes:true,attributeFilter:['class']});
 $('admCp').onclick=()=>{copy($('admUid').value);toast('Admin code copied')};
 async function dgCheck(){if(!S.pid)return;try{const r=await fetch(FBD+'gifts/'+S.pid+':runQuery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'g'}],limit:30}})}).then(x=>x.json());
-  let co=0,lv=0,tr=[];for(const x of r){if(!x.document)continue;const gid='D'+x.document.name.split('/').pop();if(S.gf[gid])continue;S.gf[gid]=1;const f=x.document.fields,k=f.k.stringValue,v=+f.v.integerValue;
-    if(k==='c')co+=v;else if(k==='l'){if(v>S.level){S.level=v;lv=Math.max(lv,v)}}else if(k==='t'){S.tr=S.tr||[];if(!S.tr.includes(v))S.tr.push(v);S.trN=S.trN||{};S.trN[v]=0;tr.push(v)}}
-  if(!co&&!lv&&!tr.length){save();return}if(co)addCoins(co);const q=S.pg=S.pg||[];if(lv)q.push('⭐ Levels up to '+lv+' unlocked');tr.forEach(v=>q.push('🎯 Special try: level '+v));if(co)q.push('🪙 +'+co+' coins');save();renderMap();if(S.rk.name)rkSync();giftPop()}catch(e){}}
+  let co=0,lv=0,tr=[];for(const x of r){if(!x.document)continue;const gid='D'+x.document.name.split('/').pop();if(S.gf[gid])continue;S.gf[gid]=1;stat('gr');const f=x.document.fields,k=f.k.stringValue,v=+f.v.integerValue;
+    if(k==='c')co+=v;else if(k==='l'){if(v>S.level){S.level=v;lv=Math.max(lv,v)}}else if(k==='t'){S.tr=S.tr||[];if(!S.tr.includes(v))S.tr.push(v);S.trN=S.trN||{};S.trN[v]=0;tr.push(v)}
+    else if(k==='p'){S.rk.rn=1;(S.pg=S.pg||[]).push('✏️ Free name change – open 🏆 Ranking')}
+    else if(k==='n'&&f.s&&S.rk.name){S.rk.name=f.s.stringValue.slice(0,16);(S.pg=S.pg||[]).push('✏️ Your ranking name is now '+S.rk.name)}}
+  if(!co&&!lv&&!tr.length&&!(S.pg||[]).length){save();return}if(co)addCoins(co);const q=S.pg=S.pg||[];if(lv)q.push('⭐ Levels up to '+lv+' unlocked');tr.forEach(v=>q.push('🎯 Special try: level '+v));if(co)q.push('🪙 +'+co+' coins');save();renderMap();if(S.rk.name)rkSync();giftPop()}catch(e){}}
 function giftPop(){if(!(S.pg||[]).length||!$('map').classList.contains('on')||document.querySelector('.modal.on'))return;
   $('gItems').innerHTML=S.pg.map(t=>`<div>${t}</div>`).join('');$('gItems').classList.remove('show');$('gBox').classList.remove('open');$('gBox').textContent='🎁';$('gOpen').textContent='Open my gift 🎉';$('gOpen').dataset.o='';open('mGift');SFX.reveal()}
 $('gOpen').onclick=()=>{if(!$('gOpen').dataset.o){$('gOpen').dataset.o=1;$('gBox').textContent='🎉';$('gBox').classList.add('open');$('gItems').classList.add('show');confetti();SFX.unlock();$('gOpen').textContent='Awesome! 🙌';return}
@@ -718,7 +769,7 @@ async function pzOpen(w,extra,collect){const c=await pzCard(w,extra);$('pzImg').
   $('pzOk').style.display=collect?'':'none';open('mPz');if(collect){confetti();SFX.unlock()}}
 $('pzOk').onclick=()=>close('mPz');
 $('pzShare').onclick=async()=>{try{const f=new File([pzBlob],'mystery-pour-rank.png',{type:'image/png'});
-  if(pzBlob&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:pzMsg});return}}catch(e){if(e&&e.name==='AbortError')return}
+  if(pzBlob&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:pzMsg});stat('sh');return}}catch(e){if(e&&e.name==='AbortError')return}
   copy(pzMsg);wa(pzMsg)};
 /* ---------- daily ranking (Firebase, no SDK) ---------- */
 const FBK='AIzaSyBhusGNEb7sTlnVEn08LBksoHaK8-JNh70',FBD='https://firestore.googleapis.com/v1/projects/mystery-pour/databases/(default)/documents/';
@@ -789,7 +840,7 @@ $('mRk').addEventListener('click',e=>{const r=e.target.closest('[data-pid]');if(
 $('rkT').onclick=()=>{rkTab='d';rkShow()};$('rkW').onclick=()=>{rkTab='w';rkShow()};$('rkA').onclick=()=>{rkTab='a';rkShow()};
 if(S.rk.name)setTimeout(()=>{rkSync();rkPrize()},4000);
 function goGift(id,L,co,sg){co=+co;if(L==='N'){if(sg!==gSig(id,'N',0))return'This gift code is not valid';if(id!==S.pid)return'This gift is for another player';if(S.gf[sg])return'You already used this gift';S.gf[sg]=1;S.rk.rn=1;save();$('mCode').classList.remove('on');setTimeout(()=>{SFX.unlock();toast('✏️ Free name change unlocked! Open 🏆 Ranking → Change name')},300);return}const tr=L[0]==='T',lv=+L.replace('T','');if(sg!==gSig(id,tr?L:lv,co))return'This gift code is not valid';if(id!==S.pid)return'This gift is for another player';
-  if(S.gf[sg])return'You already used this gift';S.gf[sg]=1;if(tr){S.tr=S.tr||[];if(!S.tr.includes(lv))S.tr.push(lv);S.trN=S.trN||{};S.trN[lv]=0}else if(lv>S.level)S.level=lv;S.coins+=co;save();coins();renderMap();
+  if(S.gf[sg])return'You already used this gift';S.gf[sg]=1;stat('gr');if(tr){S.tr=S.tr||[];if(!S.tr.includes(lv))S.tr.push(lv);S.trN=S.trN||{};S.trN[lv]=0}else if(lv>S.level)S.level=lv;S.coins+=co;save();coins();renderMap();
   $('mCode').classList.remove('on');setTimeout(()=>{SFX.unlock();renderMap();toast('🎁 Gift received!'+(lv?(tr?' Gift level '+lv+' is open on your map 🎁':' Levels up to '+lv+' unlocked.'):'')+(co?' +'+co+' coins':''))},300)}
 function useCode(raw){const v=raw.toUpperCase();let m;
   if((m=v.match(/\bGIFT-([A-Z0-9]{5})-(T?\d+|N)-(\d+)-([A-Z0-9]{5})\b/)))return goGift(m[1],m[2],m[3],m[4]);
@@ -881,7 +932,7 @@ function memRound(){const r=MEM.res.length,n=Math.min(6,3+r),pool=[...COLORS.key
 $('memT').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||!MEM||MEM.lock)return;MEM.lock=true;const i=+b.dataset.m,ok=i===MEM.ask;MEM.res.push(ok);
   const g={};g[MEM.ask]='done';if(!ok){g[i]='hint';SFX.wrong()}else SFX.coin();memPaint(true,g);
   $('memQ').textContent=ok?'✅ Correct! +20':'❌ Not that one!';
-  setTimeout(()=>{if(MEM.res.length<5)return memRound();const n=MEM.res.filter(Boolean).length,got=MEM.extra?n*10+(n===5?25:0):n*20+(n===5?50:0);addCoins(got);S.mem=today();save();const L=memLeft();$('memAd').style.display=L>0?'':'none';$('memAd').textContent=`▶ Play again (watch ad) · ${L} left`;
+  setTimeout(()=>{if(MEM.res.length<5)return memRound();const n=MEM.res.filter(Boolean).length,got=MEM.extra?n*10+(n===5?25:0):n*20+(n===5?50:0);addCoins(got);S.mem=today();stat('mf');logA('Memory Flash '+n+'/5');save();const L=memLeft();$('memAd').style.display=L>0?'':'none';$('memAd').textContent=`▶ Play again (watch ad) · ${L} left`;
     $('memQ').innerHTML=`You got <b>${n} / 5</b> right${n===5?' — perfect! +'+(MEM.extra?25:50)+' bonus':''}<br><b>+${got} coins</b>`;if(got)SFX.win();$('memGo').style.display='';$('memGo').textContent='Done';$('memGo').onclick=()=>{$('mMem').classList.remove('on');renderDaily()}},1100)});
 $('goDc').onclick=()=>{$('mDaily').classList.remove('on');if(S.mem===today())return memExtra();memOpen(false)};
 function calSet(){const d=new Date();$('calM').textContent=d.toLocaleString('en',{month:'short'}).toUpperCase();$('calD').textContent=d.getDate()}
