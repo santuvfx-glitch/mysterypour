@@ -126,7 +126,11 @@ body[data-skin=balls] .seg::before{content:"";bottom:auto;right:auto;position:ab
 body[data-skin=balls] .seg.rb::before{background:radial-gradient(circle at 34% 28%,#fff 0 7%,transparent 16%),conic-gradient(#ff3d7f,#ffd23d,#5dff7a,#2fd3ff,#a64dff,#ff3d7f)}
 body[data-skin=balls] .seg.rb{background:none}
 .stream{position:fixed;width:7px;border-radius:4px;z-index:6;transform-origin:top;animation:fall .14s ease-out;pointer-events:none}
-#pw{position:fixed;inset:0;width:100vw;height:100vh;z-index:6;pointer-events:none;overflow:visible}#pw .f{animation:pf .16s ease-out forwards}@keyframes pf{from{stroke-dashoffset:var(--L)}to{stroke-dashoffset:0}}#pw .dr{animation:dr .45s ease-out forwards}@keyframes dr{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--x),var(--y));opacity:0}}#pw .rg{transform-box:fill-box;transform-origin:center;animation:rg .5s ease-out forwards}@keyframes rg{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}.tube.pouring .seg.hid{color:transparent;text-shadow:none}.seg.new{animation:rise .3s ease-out}@keyframes rise{from{transform:scaleY(0);transform-origin:bottom}}
+#pw{position:fixed;inset:0;width:100vw;height:100vh;z-index:6;pointer-events:none;overflow:visible}#pw .f{animation:pf .16s ease-out forwards}
+#pw .sw{animation:swg .26s ease-out both}@keyframes swg{from{stroke-width:var(--w0)}to{stroke-width:var(--w1)}}@keyframes pf{from{stroke-dashoffset:var(--L)}to{stroke-dashoffset:0}}#pw .dr{animation:dr .45s ease-out forwards}
+.inflow{position:absolute;top:-4px;width:58%;border-radius:14px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 70%,#fff) 45%,var(--c));transform-origin:50% 100%;transform:scaleY(0);animation:infl .24s .1s cubic-bezier(.3,.6,.4,1) forwards;z-index:2;box-shadow:0 0 6px color-mix(in srgb,var(--c) 60%,transparent)}
+@keyframes infl{to{transform:scaleY(1)}}
+#pw .bb{opacity:0;animation:bbu .38s ease-out forwards}@keyframes bbu{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}@keyframes dr{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--x),var(--y));opacity:0}}#pw .rg{transform-box:fill-box;transform-origin:center;animation:rg .5s ease-out forwards}@keyframes rg{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}.tube.pouring .seg.hid{color:transparent;text-shadow:none}.seg.new{animation:rise .3s ease-out}@keyframes rise{from{transform:scaleY(0);transform-origin:bottom}}
 @keyframes fall{from{transform:scaleY(0)}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
 .cover{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:13px;z-index:2;border-radius:inherit}
@@ -533,25 +537,46 @@ function animPour(a,b){
   const finish=()=>{pour(a,b);sel=-1;draw();if(solved())win()};
   if(reduce){finish();return}
   busy=true;const A=tubeEl(a),B=tubeEl(b),ra=A.getBoundingClientRect(),rb=B.getBoundingClientRect();
-  const side=rb.left>=ra.left?1:-1,hb=$('moves').getBoundingClientRect().bottom,flat=rb.top-hb<ra.height*.62,ang=side*(flat?96:72),rad=ang*Math.PI/180,cs=Math.cos(rad),sn=Math.sin(rad);
-  const ox=ra.left+ra.width/2,oy=ra.top+ra.height*.08,px=side*ra.width*.45,py=-ra.height*.08,lx=px*cs-py*sn,ly=px*sn+py*cs;
-  const Dx=rb.left+rb.width/2-side*rb.width*.18,Dy=rb.top-(flat?4:rb.height*.1),dx=Dx-ox-lx,dy=Dy-oy-ly;
-  const T=`translate(${dx}px,${dy}px) rotate(${ang}deg)`;
+  const side=rb.left>=ra.left?1:-1,hb=$('moves').getBoundingClientRect().bottom,flat=rb.top-hb<ra.height*.62,ang=side*(flat?96:102),sc=flat?1:.86,rad=ang*Math.PI/180,cs=Math.cos(rad),sn=Math.sin(rad);
+  const ox=ra.left+ra.width/2,oy=ra.top+ra.height*.08,px=side*ra.width*.45*sc,py=-ra.height*.08*sc,lx=px*cs-py*sn,ly=px*sn+py*cs;
+  const Dx=rb.left+rb.width/2-side*rb.width*(flat?.18:.3),Dy=rb.top-(flat?4:rb.height*.3),dx=Dx-ox-lx,dy=Dy-oy-ly;
+  const T=`translate(${dx}px,${dy}px) rotate(${ang}deg) scale(${sc})`;
   A.classList.add('pouring');A.style.transform=T;
   const top=tubes[a][tubes[a].length-1],col=top===RB?'#ffd23d':COLORS[top];
   const k=Math.min(run(a).k,CAP-tubes[b].length),lq=B.querySelector('.liq').getBoundingClientRect(),fillTop=lq.bottom-tubes[b].length/CAP*lq.height+2;
   {const c=AC(),lat=c?((c.outputLatency||0)+(c.baseLatency||0)||.12):0;setTimeout(SFX.pour,Math.max(0,300-lat*1000))}
   setTimeout(()=>{
-    const w=Math.max(6,rb.width*.2),mx=Dx,my=Dy,ex=rb.left+rb.width/2,ey=fillTop;
-    const d=`M${mx},${my} C${mx+side*w*.5},${my+w*2.2} ${ex},${my+(ey-my)*.4} ${ex},${ey}`,L=Math.hypot(ex-mx,ey-my)*1.4|0;
-    let h=`<defs><filter id="pg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs><path d="${d}" stroke="${col}" stroke-width="${w*1.6}" opacity=".35" filter="url(#pg)" fill="none"/>`;
-    h+=`<g class="f" style="--L:${L}" stroke-dasharray="${L}" stroke-linecap="round" fill="none"><path d="${d}" stroke="${col}" stroke-width="${w}" opacity=".92"/><path d="${d}" stroke="#fff" stroke-opacity=".35" stroke-width="${w*.4}" transform="translate(${-side*w*.15},0)"/><path d="${d}" stroke="#fff" stroke-opacity=".9" stroke-width="1.3" transform="translate(${-side*w*.3},0)"/></g>`;
-    h+=`<ellipse class="rg" cx="${ex}" cy="${ey}" rx="${rb.width*.32}" ry="${rb.width*.09}" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.4"/>`;
-    for(let i=0;i<7;i++){const a=-Math.PI*(.15+.7*i/6),dd=rb.width*(.35+Math.random()*.4);h+=`<circle class="dr" cx="${ex}" cy="${ey}" r="${1.5+Math.random()*2}" fill="${col}" style="--x:${Math.cos(a)*dd}px;--y:${Math.sin(a)*dd}px;animation-delay:${.12+i*.03}s;opacity:0"/>`}
+    const W0=Math.max(9,rb.width*.36),W1=Math.max(5,rb.width*.2),mx=Dx,my=Dy,ex=Math.min(rb.right-rb.width*.3,Math.max(rb.left+rb.width*.3,mx+side*rb.width*.32)),ey=fillTop;
+    const N=30;let pts=[];const lqH=lq.height/CAP,lqT=lq.bottom-tubes[b].length*lqH;
+    const mk=(Y,wob)=>{const ux=Math.sin(rad),uy=-Math.cos(rad),ins=Math.max(0,ra.height*sc*(1-Math.min(1,tubes[a].length/CAP))+ra.width*.04*sc),B=[[mx-ux*ins,my-uy*ins],[mx+ux*W0*1.3,my+uy*W0*1.3-W0*.1],[ex,my+(Y-my)*.3],[ex,Y]];pts=[];
+      for(let i=0;i<=N;i++){const t=i/N,u=1-t,x=u*u*u*B[0][0]+3*u*u*t*B[1][0]+3*u*t*t*B[2][0]+t*t*t*B[3][0],y=u*u*u*B[0][1]+3*u*u*t*B[1][1]+3*u*t*t*B[2][1]+t*t*t*B[3][1];pts.push([x,y])}};mk(ey,0);
+    const cid='pc'+Date.now(),ci=rb.width*.12;
+    let h=`<defs><clipPath id="${cid}"><rect x="0" y="0" width="${innerWidth}" height="${rb.top+rb.width*.1}"/><rect x="${rb.left+ci}" y="${rb.top}" width="${rb.width-2*ci}" height="${rb.height}"/></clipPath><filter id="pg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+      <linearGradient id="sgr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${col}"/><stop offset=".55" stop-color="${col}"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>
+      <clipPath id="${cid}q"><rect x="${lq.left}" y="${lq.top}" width="${lq.width}" height="${lq.height}" rx="${lq.width*.45}"/></clipPath><g clip-path="url(#${cid}q)"><rect id="rbL" x="${lq.left}" width="${lq.width}" y="${lqT}" height="0" fill="${col}"/><linearGradient id="${cid}cy" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".42"/><stop offset=".12" stop-color="#000" stop-opacity=".12"/><stop offset=".22" stop-color="#fff" stop-opacity=".28"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".48"/></linearGradient><rect id="rbL3" x="${lq.left}" width="${lq.width}" y="${lqT}" height="0" fill="url(#${cid}cy)"/><rect id="rbL2" x="${lq.left+lq.width*.62}" width="${lq.width*.12}" y="${lqT}" height="0" fill="#fff" opacity=".22"/><ellipse id="rbE" cx="${lq.left+lq.width/2}" cy="${lqT}" rx="${lq.width/2}" ry="${Math.min(8,lq.width*.15)}" style="fill:color-mix(in srgb,${col},#fff 15%);stroke:rgba(255,255,255,.45);stroke-width:1" opacity="0"/></g><g clip-path="url(#${cid})"><path id="rbG" fill="${col}" opacity=".3" filter="url(#pg)"/><path id="rbS" fill="${col}"/><path id="rbD" fill="#000" opacity=".16"/><path id="rbH" fill="none" stroke="#fff" stroke-opacity=".7" stroke-linecap="round"/></g>`;
+    const rib=(f,g,f0=0)=>{const n=Math.max(2,Math.round(N*f)),n0=Math.min(n-2,Math.round(N*f0)),L=[],R=[],D=[],H=[];
+      for(let i=n0;i<=n;i++){const p=pts[i],q=pts[Math.min(N,i+1)],o=pts[Math.max(0,i-1)];let tx=q[0]-o[0],ty=q[1]-o[1];const m=Math.hypot(tx,ty)||1;tx/=m;ty/=m;
+        const t=i/N,hw=(W1+(W0-W1)*Math.pow(1-t,1.6)+Math.max(0,ra.width*.78*sc-W0)*Math.exp(-t*14))*g/2*(i===n?.55:1)*(n0?Math.min(1,.75+(i-n0)/8):1),nx=-ty,ny=tx;
+        L.push([p[0]+nx*hw,p[1]+ny*hw]);R.push([p[0]-nx*hw,p[1]-ny*hw]);D.push([p[0]-nx*hw*.35,p[1]-ny*hw*.35]);H.push([p[0]+nx*hw*.45,p[1]+ny*hw*.45])}
+      const P=a=>a.map(v=>v[0].toFixed(1)+','+v[1].toFixed(1)).join(' L'),body='M'+P(L)+' L'+P(R.slice().reverse())+'Z';
+      return{body,dark:'M'+P(R)+' L'+P(D.slice().reverse())+'Z',hl:'M'+P(H.slice(1,-1)),w:(W0+W1)/2*g*.18}};
+    
+    for(let i=0;i<10;i++){const a=-Math.PI*(.25+.5*i/9),dd=rb.width*(.4+Math.random()*.55);h+=`<circle class="dr" cx="${ex}" cy="${ey}" r="${1.6+Math.random()*2.4}" fill="${col}" style="--x:${Math.cos(a)*dd}px;--y:${Math.sin(a)*dd}px;animation-delay:${.12+i*.03}s;opacity:0"/>`}
+    for(let i=0;i<6;i++){h+=`<circle class="bb" cx="${ex+(Math.random()-.5)*rb.width*.4}" cy="${ey+rb.width*(.15+Math.random()*.5)}" r="${1+Math.random()*1.8}" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1" style="animation-delay:${.08+i*.05}s"/>`}
     const st=document.createElementNS('http://www.w3.org/2000/svg','svg');st.id='pw';st.innerHTML=h;
-    document.body.appendChild(st);
+    {const LB=B.querySelector('.liq'),pv=LB.lastElementChild,sg=document.createElement('div'),sh=lq.height/CAP*k;
+     if(pv)pv.classList.remove('top');sg.className='seg top';sg.style.cssText=`--c:${col};flex:none;height:0;min-height:0;transition:height .34s cubic-bezier(.45,0,.55,1) .09s`;LB.appendChild(sg);
+     requestAnimationFrame(()=>requestAnimationFrame(()=>sg.style.height=sh+'px'))}
+    document.body.appendChild(st);['#rbL','#rbL3','#rbL2','#rbE'].forEach(x=>{const e=st.querySelector(x);if(e)e.style.display='none'});
+    {const t0=performance.now(),q=id=>st.querySelector(id),G=q('#rbG'),S_=q('#rbS'),D_=q('#rbD'),H_=q('#rbH'),LQ=q('#rbL'),LQ3=q('#rbL3'),LQ2=q('#rbL2'),E_=q('#rbE'),rise=k*lqH;
+     const step=now=>{if(!st.isConnected)return;const ms=now-t0,t=Math.min(1,ms/170),e=1-Math.pow(1-t,3),g=Math.min(1,.7+.3*Math.min(1,ms/120));
+       const fr=Math.min(1,Math.max(0,(ms-90)/340)),fe=fr<.5?2*fr*fr:1-Math.pow(-2*fr+2,2)/2,hgt=rise*fe,Y=lqT-hgt;
+       mk(Y+2,ms*.03);const tail=Math.max(0,(ms-345)/105),r=rib(Math.max(.06,e),g,Math.min(.97,tail));
+       G.setAttribute('d',r.body);S_.setAttribute('d',r.body);D_.setAttribute('d',r.dark);H_.setAttribute('d',r.hl);H_.setAttribute('stroke-width',Math.max(1.2,r.w));{const op=tail<.45?1:Math.max(0,1-(tail-.45)/.35);[G,S_,D_,H_].forEach(x=>{if(x.dataset.o==null)x.dataset.o=x.getAttribute('opacity')||1;x.setAttribute('opacity',x.dataset.o*op)})}
+       const hh=hgt>1?hgt+lq.width*.14:0;LQ.setAttribute('y',Y);LQ.setAttribute('height',hh);LQ3.setAttribute('y',Y);LQ3.setAttribute('height',hh);LQ2.setAttribute('y',Y);LQ2.setAttribute('height',hgt);E_.setAttribute('cy',Y);E_.setAttribute('opacity',hgt>2?1:0);
+       if(ms<470)requestAnimationFrame(step)};requestAnimationFrame(step)}
     setTimeout(()=>{
-      st.remove();finish();const nb=tubeEl(b);if(nb){const sg=nb.querySelectorAll('.seg');for(let j=sg.length-k;j<sg.length;j++)sg[j]&&sg[j].classList.add('new')}
+      st.remove();finish();
       const N=tubeEl(a);N.classList.add('pouring');N.style.transition='none';N.style.transform=T;void N.offsetWidth;
       N.style.transition='';N.style.transform='';setTimeout(()=>{N.classList.remove('pouring');busy=false},330);
     },460);
