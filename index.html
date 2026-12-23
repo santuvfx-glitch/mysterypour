@@ -740,9 +740,18 @@ async function piLook(){const id=$('piId').value.trim().toUpperCase(),O=$('piOut
       <section class="as"><h3>✏️ Name</h3><div class="ar"><input id="piNm" maxlength="16" placeholder="New name" value="${esc(g('name'))}" style="flex:1;min-width:0;height:44px;border-radius:12px;border:0;padding:0 12px;font:inherit;font-size:16px;background:#fff;color:#2a0b5e"><button class="go sm" id="piRn">Rename</button></div>
         <button class="alt" id="piPass" style="margin:0">🎫 Give free name-change pass</button>
         <p class="ad" style="margin:6px 0 0">Rename: changes it for them next time they open the game. Pass: lets them pick a new name once themselves.</p></section>
+      <section class="as"><h3>📈 Ranking boost</h3><div class="ar"><input id="piBn" type="number" min="1" max="200" placeholder="Levels" style="flex:1;min-width:0;height:44px;border-radius:12px;border:0;padding:0 12px;font:inherit;font-size:16px;background:#fff;color:#2a0b5e"><button class="go sm" id="piBo">Add</button></div>
+        <p class="ad" style="margin:6px 0 0">Adds to their Today and This week count in the ranking list only. It never wins prizes – prizes use real played levels.</p></section>
       <div class="ar"><button class="go sm" id="piGift" style="flex:1">🎁 Send gift</button><button class="alt" id="piCp" style="flex:1;margin:0">📋 Copy ID</button></div>`;
     $('piRn').onclick=()=>{const v=$('piNm').value.trim().replace(/\s+/g,' ');if(!g('name'))return toast('This player has not joined the ranking yet');if(v.length<2||v.length>16)return toast('Use 2–16 letters');dgSend('n',1,v,id)};
     $('piPass').onclick=()=>dgSend('p',1,'',id);
+    $('piBo').onclick=async()=>{const v=parseInt($('piBn').value)||0;if(v<1||v>200)return toast('Type levels (1–200)');if(!g('name'))return toast('This player has not joined the ranking yet');
+      const uid=q.document.name.split('/').pop();try{const t=await fbTok(),H={'Content-Type':'application/json',Authorization:'Bearer '+t.id};
+        for(const p of ['days/'+today(),'weeks/'+wkey()]){const u=FBD+p+'/p/'+uid,cur=await fetch(u,{headers:H});let f;
+          if(cur.ok){const d=(await cur.json()).fields||{};f={b:{integerValue:String((+((d.b||{}).integerValue||0))+v)}};const r=await fetch(u+'?updateMask.fieldPaths=b',{method:'PATCH',headers:H,body:JSON.stringify({fields:f})});if(!r.ok)throw r.status}
+          else{f={name:{stringValue:g('name')},n:{integerValue:'0'},pid:{stringValue:id},lv:{integerValue:String(+g('lv')||0)},b:{integerValue:String(v)}};const r=await fetch(u,{method:'PATCH',headers:H,body:JSON.stringify({fields:f})});if(!r.ok)throw r.status}}
+        SFX.buy();toast(`📈 +${v} added to ${g('name')} in Today & This week`);$('piBn').value=''}
+      catch(e){toast(e===403?'🔑 Update the Firebase rules first':'📶 Could not add – check internet')}};
     $('piGift').onclick=()=>{$('gId').value=id;close('mPI');open('mDev');setTimeout(()=>$('gId').scrollIntoView({block:'center',behavior:'smooth'}),200)};
     $('piCp').onclick=()=>{copy(id);toast('Copied '+id)}}
   catch(e){O.innerHTML=`<p class="ad">${e===403?'🔑 Update the Firebase rules (players section) first.':'📶 Could not load – check internet.'}</p>`}}
@@ -759,7 +768,7 @@ new MutationObserver(()=>{if($('mDev').classList.contains('on')&&!$('admUid').va
 $('admCp').onclick=()=>{copy($('admUid').value);toast('Admin code copied')};
 async function dgCheck(){if(!S.pid)return;try{const r=await fetch(FBD+'gifts/'+S.pid+':runQuery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'g'}],limit:30}})}).then(x=>x.json());
   let co=0,lv=0,tr=[];for(const x of r){if(!x.document)continue;const gid='D'+x.document.name.split('/').pop();if(S.gf[gid])continue;S.gf[gid]=1;stat('gr');const f=x.document.fields,k=f.k.stringValue,v=+f.v.integerValue;
-    if(k==='c')co+=v;else if(k==='l'){if(v>S.level){S.level=v;lv=Math.max(lv,v)}}else if(k==='t'){S.tr=S.tr||[];if(!S.tr.includes(v))S.tr.push(v);S.trN=S.trN||{};S.trN[v]=0;tr.push(v)}
+    if(k==='c')co+=v;else if(k==='l'){if(v>S.level){const add=v-S.level;S.level=v;lv=Math.max(lv,v);if(S.rk){rkFix();S.rk.n=(S.rk.n||0)+add;S.rk.wn=(S.rk.wn||0)+add}}}else if(k==='t'){S.tr=S.tr||[];if(!S.tr.includes(v))S.tr.push(v);S.trN=S.trN||{};S.trN[v]=0;tr.push(v)}
     else if(k==='p'){S.rk.rn=1;(S.pg=S.pg||[]).push('✏️ Free name change – open 🏆 Ranking')}
     else if(k==='n'&&f.s&&S.rk.name){S.rk.name=f.s.stringValue.slice(0,16);(S.pg=S.pg||[]).push('✏️ Your ranking name is now '+S.rk.name)}}
   if(!co&&!lv&&!tr.length&&!(S.pg||[]).length){save();return}if(co)addCoins(co);const q=S.pg=S.pg||[];if(lv)q.push('⭐ Levels up to '+lv+' unlocked');tr.forEach(v=>q.push('🎯 Special try: level '+v));if(co)q.push('🪙 +'+co+' coins');save();renderMap();if(S.rk.name)rkSync();giftPop()}catch(e){}}
@@ -809,9 +818,9 @@ async function fbTok0(){let a={};try{a=JSON.parse(localStorage.mp_fb||'{}')}catc
   if(!a.id||a.exp<=Date.now()){r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+FBK,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'}).then(x=>x.json());
     if(!r.idToken)throw 0;a={uid:r.localId,id:r.idToken,rt:r.refreshToken,exp:Date.now()+r.expiresIn*1e3}}
   localStorage.mp_fb=JSON.stringify(a);return a}
-async function fbPut(path,n){const a=await fbTok();const r=await fetch(FBD+path+'/p/'+a.uid,{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.id},body:JSON.stringify({fields:{name:{stringValue:S.rk.name},n:{integerValue:String(n)},pid:{stringValue:S.pid},lv:{integerValue:String(Math.max(0,S.level-1))}}})});if(!r.ok)throw 0}
+async function fbPut(path,n){const a=await fbTok();const r=await fetch(FBD+path+'/p/'+a.uid+'?updateMask.fieldPaths=name&updateMask.fieldPaths=n&updateMask.fieldPaths=pid&updateMask.fieldPaths=lv',{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.id},body:JSON.stringify({fields:{name:{stringValue:S.rk.name},n:{integerValue:String(n)},pid:{stringValue:S.pid},lv:{integerValue:String(Math.max(0,S.level-1))}}})});if(!r.ok)throw 0}
 async function fbTop(path,lim,f='n'){const r=await fetch(FBD+path+':runQuery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'p'}],orderBy:[{field:{fieldPath:f},direction:'DESCENDING'}],limit:lim}})}).then(x=>x.json());
-  return r.filter(x=>x.document).map(x=>({uid:x.document.name.split('/').pop(),name:x.document.fields.name.stringValue,n:+x.document.fields.n.integerValue,lv:+((x.document.fields.lv||{}).integerValue||0),pid:((x.document.fields.pid||{}).stringValue||'')}))}
+  return r.filter(x=>x.document).map(x=>({uid:x.document.name.split('/').pop(),name:x.document.fields.name.stringValue,n:+x.document.fields.n.integerValue,lv:+((x.document.fields.lv||{}).integerValue||0),pid:((x.document.fields.pid||{}).stringValue||''),b:+((x.document.fields.b||{}).integerValue||0)}))}
 async function fbAbove(path,n,f='n'){const r=await fetch(FBD+path+':runAggregationQuery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'p'}],where:{fieldFilter:{field:{fieldPath:f},op:'GREATER_THAN',value:{integerValue:String(n)}}}},aggregations:[{alias:'c',count:{}}]}})}).then(x=>x.json());return +r[0].result.aggregateFields.c.integerValue}
 function rkFix(){const k=S.rk,d=today(),w=wkey();if(k.w!==w){k.wn=(k.w&&k.w[0]!=='W')?(k.wn||0):(k.d===d?k.n||0:0);k.w=w}if(k.d!==d){k.d=d;k.n=0}}
 function rkCount(){const k=S.rk;rkFix();k.n=(k.n||0)+1;k.wn=(k.wn||0)+1;save();if(k.name)rkSync()}
@@ -844,7 +853,7 @@ async function rkShow(){const rk=renKind();$('rkRen').style.display='';$('rkRen'
   $('rkPz').textContent=al?'🎁 Top 3 here win 500 · 300 · 150 coins every Sunday':wk?'🎁 Top 3 of each week win 600 · 400 · 200 coins every Sunday':'🎁 Top 3 of each day win 300 · 200 · 100 coins';
   $('rkSub').textContent=al?'Highest level reached – all time':wk?'Most levels completed this week · new week every Sunday':'Most levels completed today · resets in '+rkLeft();
   L.innerHTML='<p>Loading…</p>';rkWinners(rkTab);
-  try{await rkSync();const a=await fbTok(),top=await fbTop(path,20,al?'lv':'n');const my=k.d===today()?(wk?k.wn:k.n):0;const myW=k.w===wkey()?k.wn:0,myL=Math.max(0,S.level-1),mine=al?myL:wk?myW:my;if(al)top.forEach(x=>x.n=x.lv);
+  try{await rkSync();const a=await fbTok();let top=await fbTop(path,al?20:50,al?'lv':'n');if(!al){top.forEach(x=>x.n+=x.b);top.sort((p,q)=>q.n-p.n);top=top.slice(0,20)}const my=k.d===today()?(wk?k.wn:k.n):0;const myW=k.w===wkey()?k.wn:0,myL=Math.max(0,S.level-1),mine=al?myL:wk?myW:my;if(al)top.forEach(x=>x.n=x.lv);
     const esc=t=>t.replace(/[<>&"]/g,'');let me=false;
     let h=top.map((x,i)=>{const m=x.uid===a.uid;if(m)me=true;return`<div class="row ${i<3?'g'+(i+1):''} ${m?'me':''}"${isOwner&&x.pid?` data-pid="${x.pid}" data-nm="${esc(x.name)}"`:''}><span class="n">${['🥇','🥈','🥉'][i]||i+1}</span><span class="nm">${esc(x.name)}${m?' (you)':''}${x.lv&&!al?`<small>⭐ Level ${x.lv}</small>`:''}${isOwner&&x.pid?`<small class="pidt">🆔 ${x.pid} · tap to copy</small>`:''}</span><span class="sc">${x.n}<small style="display:block;font-size:10px;opacity:.85">${al?'level':wk?'this week':'today'}</small></span></div>`}).join('');
     if(!top.length)h='<p>No one here yet – finish a level to be #1! 🚀</p>';
