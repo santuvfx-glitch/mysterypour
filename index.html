@@ -80,14 +80,18 @@ body.cb .seg .sy{display:flex;position:absolute!important;left:50%;top:50%;trans
 [data-skin=neon] .tube{border:2px solid #ff8af6;border-top:0;box-shadow:0 0 6px #ff3df088,inset 0 0 5px #ff3df044;background:#14002288}
 [data-skin=neon] .tube:nth-child(2n){border-color:#8af2ff;box-shadow:0 0 6px #39e6ff88,inset 0 0 5px #39e6ff44}
 [data-skin=neon] .tube.done .cap{display:block;top:-24px;font-size:var(--cs)}[data-skin=neon] .tube .cap::before{content:'⭐'}
-[data-skin=candy] .tube{border-color:transparent;background:repeating-linear-gradient(135deg,#ff2d5540 0 1.5px,transparent 1.5px 12px),linear-gradient(90deg,rgba(200,235,255,.14),rgba(255,255,255,.02) 50%,rgba(200,235,255,.14))}
+[data-skin=candy] .tube{border-color:transparent;background:linear-gradient(90deg,rgba(200,235,255,.14),rgba(255,255,255,.02) 50%,rgba(200,235,255,.14))}
 [data-skin=candy] .tube .mk{display:block;position:absolute;inset:0 -1px -1px;border-radius:0 0 33px 33px;padding:0 2.5px 2.5px;background:repeating-linear-gradient(135deg,#ff2d55 0 4px,#fff 4px 8px);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:2}
 [data-skin=candy] .tube::before{border-color:#ff5c7c}[data-skin=candy] .liq{inset:7px 3px 3px}
+[data-skin=candy] .liq{overflow:hidden}
+[data-skin=candy] .liq::after{content:'';position:absolute;left:0;right:0;bottom:0;top:0;pointer-events:none;z-index:2;border-radius:inherit;background:repeating-linear-gradient(-18deg,transparent 0 7px,rgba(255,45,85,.6) 7px 8.3px,transparent 8.3px 12px);-webkit-mask:linear-gradient(90deg,#0006,#000 30%,#000 70%,#0006);mask:linear-gradient(90deg,#0006,#000 30%,#000 70%,#0006)}
 [data-skin=candy] .tube.done .cap{display:block;top:-24px;font-size:var(--cs)}[data-skin=candy] .tube .cap::before{content:'🎀'}
 [data-skin=ice] .tube{border:2px solid #e6f8ff;border-top:0;box-shadow:0 0 6px #bfeaff66,inset 0 0 12px #e8f8ff88}
 [data-skin=ice] .tube::before{background:#fff;border-color:#fff}
 [data-skin=ice] .tube.done .cap{display:block;top:-10px;width:112%;height:12px;border-radius:50% 50% 30% 30%;background:radial-gradient(circle at 30% 40%,#fff,#e3f6ff)}
 [data-skin=ice] .tube .mk{display:block;position:absolute;left:-3px;right:-3px;top:4px;height:12px;z-index:4;background:conic-gradient(from 160deg at 15% 0,#fff 0 40deg,transparent 0) 0 0/11px 12px repeat-x}
+[data-skin=ice] .tube:not(.done)::before{background:linear-gradient(#6f8aa3,#4e6a84);border-color:#9fb6c9}
+[data-skin=ice] .tube:not(.done) .mk{background:conic-gradient(from 160deg at 15% 0,#7e98ae 0 40deg,transparent 0) 0 0/11px 12px repeat-x}
 [data-skin=gold] .tube{border:2.5px solid #ffcf4a;border-top:0;box-shadow:0 0 6px #ffc83d66,inset 3px 0 0 -1px #fff6cc}
 [data-skin=gold] .tube::before{border-color:#fff1b0;background:radial-gradient(#3a2600 40%,#c98a00 72%,#ffe58a 92%)}
 [data-skin=gold] .tube.done .cap{display:block;top:-27px;font-size:var(--cs)}[data-skin=gold] .tube .cap::before{content:'👑'}
@@ -131,7 +135,7 @@ body.cb .seg .sy{display:flex;position:absolute!important;left:50%;top:50%;trans
 </style>
 <section class="screen on" id="map">
   <div class="top">
-    <div style="display:flex;gap:8px"><button class="icon" id="snd" aria-label="Sound on or off">♪</button><button class="icon" id="cbB" aria-label="Colour-blind shapes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2" fill="#fff"/></svg></button></div>
+    <div style="display:flex;gap:8px"><button class="icon" id="snd" aria-label="Sound on or off">♪</button></div>
     <div class="pill"><span class="coin"></span><span class="cv">0</span></div>
   </div>
   <h1 class="title">Mystery Pour</h1>
@@ -208,7 +212,7 @@ body[data-skin=balls] .seg.rb{background:none}
 </style>
 <section class="screen" id="game">
   <div class="top">
-    <button class="icon" id="home" aria-label="Back to map">⌂</button>
+    <div style="display:flex;gap:8px"><button class="icon" id="home" aria-label="Back to map">⌂</button><button class="icon" id="cbB" aria-label="Colour-blind shapes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2" fill="#fff"/></svg></button></div>
     <div><div class="lvl" id="lvl">Level 1</div><div class="sub" id="moves">Moves 0</div></div>
     <div class="pill"><span class="coin"></span><span class="cv">0</span></div>
   </div>
@@ -611,7 +615,7 @@ function draw(){setTimeout(runSave,0);
   $('board').innerHTML=tubes.map((t,i)=>{
     const segs=t.map((c,j)=>{const tp=j===t.length-1?' top':'';return j<hidden[i]?`<div class="seg hid${tp}">?</div>`:c===RB?`<div class="seg rb${tp}" style="--c:#ffd23d">★</div>`:`<div class="seg${tp}" style="--c:${COLORS[c]}"><i class="sy">${SYM[c]}</i></div>`}).join('');
     const cov=ice[i]?`<div class="cover ice"><div><b>❄</b>${ice[i]} moves</div></div>`:lock[i]?`<div class="cover lk"><div><b>🔒</b>Tap</div></div>`:'';
-    return`<button class="tube${i===sel?' sel':''}${full(i)?' done'+(capSeen.has(i)?'':' capnew'):''}" data-i="${i}" aria-label="Tube ${i+1}" style="--g:${t.length&&t[0]!==RB&&hidden[i]===0?COLORS[t[0]]:t.length?COLORS[t[t.length-1]]||'#ffd23d':'#7fb8ff'}"><span class="sh"></span><div class="liq">${segs}</div>${cov}<i class="cap"></i><i class="mk"></i></button>`}).join('');
+    return`<button class="tube${i===sel?' sel':''}${full(i)?' done'+(capSeen.has(i)?'':' capnew'):''}" data-i="${i}" aria-label="Tube ${i+1}" style="--g:${t.length&&t[0]!==RB&&hidden[i]===0?COLORS[t[0]]:t.length?COLORS[t[t.length-1]]||'#ffd23d':'#7fb8ff'}"><span class="sh"></span><div class="liq" style="--f:${Math.min(1,t.length/CAP)}">${segs}</div>${cov}<i class="cap"></i><i class="mk"></i></button>`}).join('');
   tubes.forEach((t,i)=>{if(full(i))capSeen.add(i);else capSeen.delete(i)});
   $('lvl').textContent=mode==='ev'?'❄️ Winter '+(cur+1)+'/10':mode==='daily'?'Daily puzzle':mode==='ch'?'⚔️ Level '+cur:'Level '+cur+(isHard(cur)?' 💀':'');$('moves').textContent=mode==='ch'?'Moves '+moves+' / '+chI.m:'Moves '+moves;$('moves').classList.toggle('chm',mode==='ch');$('moves').classList.toggle('over',mode==='ch'&&moves>chI.m);coins();
   fit();
