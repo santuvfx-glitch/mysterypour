@@ -385,6 +385,7 @@ body[data-skin=balls] .seg.rb{background:none}
   <img id="pzImg" alt="" style="width:100%;border-radius:16px;display:block;margin:4px 0 10px;box-shadow:0 8px 24px #0006">
   <p id="pzTxt" style="margin:0 0 10px;font-size:15px"></p>
   <button class="go" id="pzShare">📤 Share on WhatsApp</button><button class="alt" id="pzOk">Collect 🪙</button></div></div>
+<div class="modal" id="mTA"><div class="card" style="max-height:88vh;overflow:auto;text-align:left"><button class="x" data-close aria-label="Close">✕</button><h2 style="text-align:center">👥 Tester activity</h2><div id="taOut"><p class="ad">Loading…</p></div></div></div>
 <div class="modal" id="mNk"><div class="card"><button class="x" data-close aria-label="Close">✕</button><h2>🏆 Join the Ranking</h2><p>Pick a nickname other players will see.</p>
   <input id="nkIn" maxlength="16" placeholder="Your nickname" style="width:100%;box-sizing:border-box;height:54px;border-radius:14px;border:0;padding:0 14px;font:inherit;font-size:20px;text-align:center;margin:6px 0">
   <p style="font-size:12px;margin:0 0 4px;opacity:.85">Don't use your real full name. Only your nickname and level count are shared.</p>
@@ -454,6 +455,8 @@ body[data-skin=balls] .seg.rb{background:none}
       <button class="alt" id="devUnlock">🎨 Unlock all looks</button>
       <button class="alt" id="devDaily" style="grid-column:1/-1">🔄 Reset daily reward &amp; spin</button>
     </div></section>
+
+  <section class="as"><h3>👥 Tester activity</h3><p class="ad">Who played today and in the last 14 days. Google needs 12+ active testers.</p><button class="go sm" id="devTA" style="width:100%">📊 Open tester activity</button></section>
 
   <section class="as"><h3>🏆 My ranking</h3><p class="ad">Add levels to your Today &amp; This week score (max 20 at a time). Change your name any time from 🏆 Ranking.</p>
     <div class="ar"><input id="devRkN" type="number" min="1" max="20" placeholder="Levels 1–20" style="flex:1;min-width:0;height:44px;border-radius:12px;border:0;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:#2a0b5e"><button class="go sm" id="devRk">➕ Add</button></div></section>
@@ -814,13 +817,16 @@ $('gName').onclick=()=>{const id=$('gId').value.trim().toUpperCase();if(!/^[A-Z0
 
 /* ---------- player stats (admin lookup) ---------- */
 S.st=S.st||{j:today()};
+(()=>{const t=S.st,d=today();t.ad=t.ad||[];if(!t.ad.includes(d)){t.ad.push(d);t.ad=t.ad.slice(-30)}
+  if(/^android-app:/.test(document.referrer)||matchMedia('(display-mode: standalone)').matches)t.src='app';else t.src=t.src||'web';
+  t.sv=t.src==='app'?'app':'web';})();
 function stat(k){S.st[k]=(S.st[k]||0)+1;save();psDirty=1}
 function logA(t){const l=S.st.lg=S.st.lg||[];l.unshift([Date.now(),t]);l.length=Math.min(l.length,3);psDirty=1}
 let psDirty=1,psLast=0;
 async function psPush(){if(!S.pid||(!psDirty&&Date.now()-psLast<6e5))return;psDirty=0;psLast=Date.now();
   try{const a=await fbTok(),t=S.st,ch=S.ch||{},I=v=>({integerValue:String(Math.round(+v||0))}),T=v=>({stringValue:String(v)});
     const sv=Object.values(S.stars||{}).reduce((p,q)=>p+q,0);
-    const f={pid:T(S.pid),name:T((S.rk||{}).name||''),lv:I(S.level-1),co:I(S.coins),sk:I(S.streak),bs:I(Math.max(t.bs||0,S.streak)),lw:I(t.lw),stz:I(sv),dp:I(t.dp),mf:I(t.mf),cs:I(Object.keys(ch.s||{}).length),cw:I(Object.keys(ch.p||{}).length),sh:I(t.sh),hu:I(t.hu),gr:I(t.gr),j:T(t.j),at:I(Date.now()),lg:T(JSON.stringify(t.lg||[]))};
+    const f={pid:T(S.pid),name:T((S.rk||{}).name||''),lv:I(S.level-1),co:I(S.coins),sk:I(S.streak),bs:I(Math.max(t.bs||0,S.streak)),lw:I(t.lw),stz:I(sv),dp:I(t.dp),mf:I(t.mf),cs:I(Object.keys(ch.s||{}).length),cw:I(Object.keys(ch.p||{}).length),sh:I(t.sh),hu:I(t.hu),gr:I(t.gr),j:T(t.j),at:I(Date.now()),lg:T(JSON.stringify(t.lg||[])),ad:T((t.ad||[]).join(',')),src:T((/^android-app:/.test(document.referrer)||matchMedia('(display-mode: standalone)').matches)?'app':'web')};
     t.bs=Math.max(t.bs||0,S.streak);
     await fetch(FBD+'players/'+a.uid,{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.id},body:JSON.stringify({fields:f})})}catch(e){psDirty=1}}
 setTimeout(psPush,5000);setInterval(psPush,60000);document.addEventListener('visibilitychange',()=>{if(document.hidden)psPush()});
@@ -859,6 +865,19 @@ async function piLook(){const id=$('piId').value.trim().toUpperCase(),O=$('piOut
     $('piCp').onclick=()=>{copy(id);toast('Copied '+id)}}
   catch(e){O.innerHTML=`<p class="ad">${e===403?'🔑 Update the Firebase rules (players section) first.':'📶 Could not load – check internet.'}</p>`}}
 $('piGo').onclick=piLook;
+async function taLoad(){const O=$('taOut');O.innerHTML='<p class="ad">Loading…</p>';
+  try{const a=await fbTok(),r=await fetch(FBD.slice(0,-1)+':runQuery',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.id},body:JSON.stringify({structuredQuery:{from:[{collectionId:'players'}],limit:500}})});
+    if(!r.ok)throw r.status;const L=(await r.json()).filter(x=>x.document).map(x=>{const F=x.document.fields,g=k=>F[k]?(F[k].integerValue??F[k].stringValue):'';return{n:g('name'),id:g('pid'),at:+g('at')||0,ad:(g('ad')||'').split(',').filter(Boolean),src:g('src'),lv:+g('lv')||0}});
+    const D=[];for(let i=0;i<14;i++){const d=new Date(Date.now()-i*864e5);D.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))}
+    const td=today();L.forEach(p=>{p.d14=p.ad.filter(d=>D.includes(d)).length;p.tod=p.ad.includes(td)||(Date.now()-p.at<864e5&&new Date(p.at).toDateString()===new Date().toDateString())});
+    L.sort((x,y)=>y.tod-x.tod||y.d14-x.d14||y.at-x.at);
+    const act=L.filter(p=>p.d14>=1&&Date.now()-p.at<3*864e5).length,tc=L.filter(p=>p.tod).length,esc=v=>String(v).replace(/[<>&"]/g,'');
+    O.innerHTML=`<div style="display:flex;gap:8px;margin:8px 0"><div class="as" style="flex:1;text-align:center;margin:0"><b style="font-size:22px">${tc}</b><br><small>played today</small></div><div class="as" style="flex:1;text-align:center;margin:0"><b style="font-size:22px;color:${act>=12?'#5ee08a':'#ff8a8a'}">${act}</b><br><small>active (3 days)</small></div><div class="as" style="flex:1;text-align:center;margin:0"><b style="font-size:22px">${L.length}</b><br><small>total</small></div></div>
+    <p class="ad">${act>=12?'✅ Good – 12+ testers active.':'⚠️ Below 12 – message the ❌ testers.'} 📱 = Play Store app, 🌐 = browser (doesn't count for Google).</p>
+    ${L.map(p=>`<div style="display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid #ffffff22;font-size:14px"><span style="font-size:18px">${p.tod?'✅':'❌'}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b>${esc(p.n||'(no name)')}</b> <small style="color:#7ff0ff">${esc(p.id)}</small><br><small>${p.at?ago(p.at):'never'} · Lv ${p.lv}</small></span><span title="days in last 14" style="font-weight:900">${p.d14}/14</span><span>${p.src==='app'?'📱':p.src?'🌐':''}</span></div>`).join('')}
+    <p class="ad" style="margin-top:8px">Days are counted from this update. Players appear after they open the new version once.</p>`}
+  catch(e){O.innerHTML=`<p class="ad">${e===403?'🔑 Update the Firebase rules (players section) first.':'📶 Could not load – check internet.'}</p>`}}
+$('devTA').onclick=()=>{close('mDev');open('mTA');taLoad()};
 $('devPI').onclick=()=>{close('mDev');$('piId').value=$('gId').value;$('piOut').innerHTML='';open('mPI');if($('piId').value)piLook()};
 /* ---------- direct gifts via Firebase ---------- */
 async function dgSend(k,v,str,pidIn){const id=(pidIn||$('gId').value).trim().toUpperCase();if(!/^[A-Z0-9]{5}$/.test(id))return toast('Type or tap the player\'s 5-letter ID');
@@ -1094,7 +1113,7 @@ $('claim').onclick=()=>{if(S.dLast===today())return;const i=dayIndex();
 
 
 /* ---------- winter event ---------- */
-const EV={id:'w26',end:'2027-01-10'},EVP=['snow base','body','head','eyes','nose','buttons','scarf','arms','hat','star'];
+const EV={id:'w26',end:'2027-01-31'},EVP=['snow base','body','head','eyes','nose','buttons','scarf','arms','hat','star'];
 const evOn=()=>today()<=EV.end;
 function evS(){S.ev=S.ev&&S.ev.id===EV.id?S.ev:{id:EV.id,k:0,g:{}};return S.ev}
 function evMan(k){const o=i=>k>i?'':'opacity=".14" filter="url(#blr)"';
