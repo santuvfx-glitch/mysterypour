@@ -404,8 +404,8 @@ body[data-skin=balls] .seg.rb{background:none}
 <div class="modal" id="mMem"><div class="card">
   <button class="x" data-close aria-label="Close">✕</button>
   <h2>🧠 Memory Flash</h2><p id="memQ" style="min-height:44px;font-size:16px;margin:4px 0 8px">Remember the colours!</p>
-  <div id="memT" style="display:flex;justify-content:center;flex-wrap:wrap;gap:16px 10px;padding:16px 0 8px;--tw:44px;--th:150px"></div>
-  <div id="memR" style="display:flex;justify-content:center;gap:6px;margin:8px 0 12px"></div>
+  <div id="memT" style="display:flex;justify-content:center;flex-wrap:wrap;gap:34px 14px;padding:16px 0 8px;--tw:44px;--th:150px"></div>
+  <div id="memR" style="display:flex;justify-content:center;gap:6px;margin:30px 0 12px"></div>
   <button class="go" id="memGo">Start</button>
   <button class="alt" id="memAd" style="display:none">▶ Play again (watch ad)</button>
 </div></div>
@@ -1078,7 +1078,8 @@ function renderDaily(){
   $('claim').disabled=claimed;$('claim').textContent=claimed?'Come back tomorrow':'Claim '+DAILY[idx]+' coins';
 }
 $('buySh').onclick=()=>{if((S.shield||0)>=2)return toast('You can hold 2 shields');if(S.coins<300)return toast('Need '+(300-S.coins)+' more coins');addCoins(-300);S.shield=(S.shield||0)+1;save();SFX.buy();renderDaily()};
-const CN=['Pink','Sky blue','Yellow','Green','Purple','Orange','Blue','Magenta','Teal','White','Brown','Lime'];
+const CN=['Red','Sky blue','Yellow','Green','Purple','Orange','Blue','Pink','Teal','White','Brown','Lime'];
+const MSIM=[[0,7],[1,6],[1,8],[3,11],[3,8],[4,7],[2,11]];
 let MEM=null;
 const memLeft=()=>{const x=S.memX||{};return x.d===today()?2-x.n:2};
 function memOpen(extra){MEM={res:[],cols:[0,1,2],extra};memPaint(false);$('memR').innerHTML='';$('memAd').style.display='none';
@@ -1087,12 +1088,12 @@ function memOpen(extra){MEM={res:[],cols:[0,1,2],extra};memPaint(false);$('memR'
 function memExtra(){if(memLeft()<=0)return toast('No more bonus rounds today — come back tomorrow!');
   rewarded('memory-extra',()=>{const x=S.memX&&S.memX.d===today()?S.memX:{d:today(),n:0};x.n++;S.memX=x;save();memOpen(true)})}
 $('memAd').onclick=()=>{$('mMem').classList.remove('on');memExtra()};
-function memPaint(show,glow){$('memT').innerHTML=MEM.cols.map((c,i)=>`<button class="tube${glow&&glow[i]?' '+glow[i]:''}" data-m="${i}" style="--g:${COLORS[c]}"><span class="sh"></span><div class="liq">${[0,1,2,3].map(()=>show?`<div class="seg" style="--c:${COLORS[c]}"></div>`:`<div class="seg hid">?</div>`).join('')}</div></button>`).join('');
+function memPaint(show,glow){$('memT').innerHTML=MEM.cols.map((c,i)=>`<button class="tube${glow&&glow[i]?' '+glow[i]:''}" data-m="${i}" style="--g:${COLORS[c]}"><span class="sh"></span><div class="liq">${[0,1,2,3].map(()=>show?`<div class="seg" style="--c:${COLORS[c]}"></div>`:`<div class="seg hid">?</div>`).join('')}</div><small style="position:absolute;left:50%;bottom:-24px;translate:-50% 0;white-space:nowrap;font-size:12px;font-weight:800;color:#fff;opacity:${show?1:0}">${CN[c]}</small></button>`).join('');
   $('memR').innerHTML=[0,1,2,3,4].map(r=>`<span style="width:14px;height:14px;border-radius:50%;background:${r<MEM.res.length?(MEM.res[r]?'#5dff7a':'#ff4b5c'):'#ffffff33'}"></span>`).join('')}
-function memRound(){const r=MEM.res.length,n=Math.min(6,3+r),pool=[...COLORS.keys()].sort(()=>Math.random()-.5);MEM.cols=pool.slice(0,n);MEM.ask=Math.random()*n|0;MEM.lock=true;
+function memRound(){const r=MEM.res.length,n=Math.min(6,3+r),pool=[...COLORS.keys()].sort(()=>Math.random()-.5),pk=[];for(const c of pool){if(pk.length>=n)break;if(!pk.some(p=>MSIM.some(([a,b])=>(a===c&&b===p)||(b===c&&a===p))))pk.push(c)}for(const c of pool){if(pk.length>=n)break;if(!pk.includes(c))pk.push(c)}MEM.cols=pk;MEM.ask=Math.random()*n|0;MEM.lock=true;
   $('memQ').innerHTML=`Round ${r+1} of 5 · Remember! <b id="memC">3</b>`;memPaint(true);$('memGo').style.display='none';let t=3;
   const iv=setInterval(()=>{t--;const c=$('memC');if(c)c.textContent=t;if(t<=0){clearInterval(iv);memPaint(false);MEM.lock=false;SFX.reveal();
-    $('memQ').innerHTML=`Where was <b style="color:${COLORS[MEM.cols[MEM.ask]]};text-shadow:0 0 8px #000">${CN[MEM.cols[MEM.ask]]}</b>?`}},Math.max(500,1000-r*120))}
+    $('memQ').innerHTML=`Where was <span style="display:inline-flex;align-items:center;gap:8px;background:#ffffff1f;border-radius:20px;padding:4px 14px 4px 6px;vertical-align:middle"><span style="width:26px;height:26px;border-radius:50%;background:${COLORS[MEM.cols[MEM.ask]]};border:3px solid #fff;box-shadow:0 2px 6px #0006"></span><b>${CN[MEM.cols[MEM.ask]]}</b></span> ?`}},Math.max(500,1000-r*120))}
 $('memT').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||!MEM||MEM.lock)return;MEM.lock=true;const i=+b.dataset.m,ok=i===MEM.ask;MEM.res.push(ok);
   const g={};g[MEM.ask]='done';if(!ok){g[i]='hint';SFX.wrong()}else SFX.coin();memPaint(true,g);
   $('memQ').textContent=ok?'✅ Correct! +20':'❌ Not that one!';
