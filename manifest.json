@@ -2,7 +2,7 @@
   "id": "/mysterypour/",
   "name": "Mystery Pour: Hidden Color Sort",
   "short_name": "Mystery Pour",
-  "description": "A 3D color sort puzzle with hidden colors, daily challenges and unlimited levels.",
+  "description": "A relaxing color sort puzzle with hidden colors, daily challenges and unlimited levels.",
   "start_url": "/mysterypour/",
   "scope": "/mysterypour/",
   "display": "standalone",
