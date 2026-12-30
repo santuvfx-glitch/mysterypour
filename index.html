@@ -2,7 +2,42 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<style>html,body{background:#04102b;margin:0}</style>
+<style>html,body{background:#04102b;margin:0}[data-skin=diamond] .tube{border:2px solid #e6fbff;border-top:0;box-shadow:0 0 10px #8fe9ff99,inset 0 0 14px #c9f6ff66,inset 4px 0 0 -2px #fff}
+[data-skin=diamond] .tube::before{border-color:#fff;background:radial-gradient(#0b2a3a 40%,#5fd8ff 75%,#ffffff 92%)}
+[data-skin=diamond] .seg:not(.hid):not(.rb){background:linear-gradient(120deg,transparent 30%,#ffffff55 38%,transparent 46%),linear-gradient(90deg,color-mix(in srgb,var(--c),#000 45%),var(--c) 25%,color-mix(in srgb,var(--c),#fff 50%) 40%,var(--c) 60%,color-mix(in srgb,var(--c),#000 45%))}
+[data-skin=diamond] .tube.done .cap{display:block;top:-27px;font-size:var(--cs)}
+[data-skin=diamond] .tube .cap::before{content:'💎'}
+[data-skin=lava] .tube{border:2.5px solid #ff8a2a;border-top:0;box-shadow:0 0 10px #ff5a00aa,inset 0 -12px 18px -6px #ff3d00aa}
+[data-skin=lava] .tube::before{border-color:#ffcf6a;background:radial-gradient(#2a0700 40%,#c83a00 72%,#ffb347 92%)}
+[data-skin=lava] .tube.done .cap{display:block;top:-27px;font-size:var(--cs)}
+[data-skin=lava] .tube .cap::before{content:'🔥'}
+@keyframes rbwb{0%{border-color:#ff4d6d;box-shadow:0 0 10px #ff4d6d88}25%{border-color:#ffd23f;box-shadow:0 0 10px #ffd23f88}50%{border-color:#5dff7a;box-shadow:0 0 10px #5dff7a88}75%{border-color:#2fa8ff;box-shadow:0 0 10px #2fa8ff88}100%{border-color:#ff4d6d;box-shadow:0 0 10px #ff4d6d88}}
+[data-skin=rainbow] .tube{border:2.5px solid #ff4d6d;border-top:0;animation:rbwb 4s linear infinite}
+[data-skin=rainbow] .tube::before{border-color:#fff;background:conic-gradient(#ff4d6d,#ffd23f,#5dff7a,#2fa8ff,#c36bff,#ff4d6d)}
+[data-skin=rainbow] .tube.done .cap{display:block;top:-27px;font-size:var(--cs)}
+[data-skin=rainbow] .tube .cap::before{content:'🌈'}
+[data-skin=ggold] .tube{border:2.5px solid #ffd54a;border-top:0;box-shadow:0 0 10px #ffc83d88,inset 0 0 16px #2a145a88}
+[data-skin=ggold] .tube::before{border-color:#fff1b0;background:radial-gradient(#1a0b3d 40%,#7a4bd8 70%,#ffd54a 92%)}
+[data-skin=ggold] .seg:not(.hid):not(.rb){background:radial-gradient(circle at 20% 30%,#ffe066 0 1.2px,transparent 2px),radial-gradient(circle at 70% 60%,#ffe066 0 1.4px,transparent 2.2px),radial-gradient(circle at 45% 80%,#fff3 0 1px,transparent 2px),linear-gradient(90deg,color-mix(in srgb,var(--c),#000 50%),var(--c) 26%,color-mix(in srgb,var(--c),#fff 40%) 40%,var(--c) 62%,color-mix(in srgb,var(--c),#000 55%))}
+[data-skin=ggold] .tube.done .cap{display:block;top:-27px;font-size:var(--cs)}
+[data-skin=ggold] .tube .cap::before{content:'⭐'}
+
+[data-bg=night]{--bg:#050a24;--bg2:#1b2a6b;background:radial-gradient(circle at 12% 18%,#fff 0 1.2px,transparent 2px) 0 0/90px 110px,radial-gradient(circle at 60% 40%,#fffc 0 1px,transparent 2px) 0 0/70px 90px,radial-gradient(circle at 35% 75%,#fff9 0 .8px,transparent 1.6px) 0 0/50px 60px,radial-gradient(circle at 18% 24%,#fff8d0 0 20px,#fff8d000 48px) fixed,radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 70%) fixed}
+[data-bg=candy2]{--bg:#5a1440;--bg2:#ff6fb5;background:repeating-linear-gradient(135deg,#ffffff0c 0 22px,transparent 22px 44px),radial-gradient(circle at 15% 20%,#ffd6ec44 0 6px,transparent 7px) 0 0/80px 80px,radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 70%) fixed}
+[data-bg=aurora2]{--bg:#03121f;--bg2:#0b3b4a;background:radial-gradient(70% 28% at 30% 14%,#3dffb499,transparent 70%),radial-gradient(60% 25% at 75% 24%,#b36bff99,transparent 70%),radial-gradient(circle at 20% 60%,#fff8 0 1px,transparent 2px) 0 0/70px 80px,radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 70%) fixed}
+[data-bg=sea]{--bg:#021a2e;--bg2:#0aa3c2;background:radial-gradient(circle at 20% 30%,#ffffff33 0 5px,#ffffff10 6px,transparent 8px) 0 0/110px 140px,radial-gradient(circle at 70% 70%,#ffffff26 0 3px,transparent 5px) 0 0/80px 100px,radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 70%) fixed}
+
+#mRk .row.frd,.frow.frd{outline:3px solid #9ef;box-shadow:0 0 14px #7fe3ff;background:linear-gradient(90deg,#7fe3ff33,#ffffff10)!important}
+#mRk .row.frc,.frow.frc{outline:3px solid #ffd23f;box-shadow:0 0 16px #ffc83d;background:linear-gradient(90deg,#ffd23f44,#ffffff10)!important}
+.row .fb{margin-right:4px}
+
+[data-skin=aurora] .tube{border:2.5px solid #c9a6ff;border-top:0;box-shadow:0 0 12px #9b7bff,inset 0 0 14px #7affd455}
+[data-skin=aurora] .tube::before{border-color:#e6d9ff;background:radial-gradient(#0b1a2a 40%,#3dffb4 70%,#c9a6ff 92%)}
+[data-skin=aurora] .tube.done .cap{display:block;top:-27px;font-size:var(--cs)}
+[data-skin=aurora] .tube .cap::before{content:'🌌'}
+.frow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.22);margin:8px 0;text-align:left}
+.frow b{flex:1}.frow small{display:block;font-size:11px;opacity:.8;font-weight:600}
+</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#04102b">
 <meta name="description" content="Mystery Pour: a color sort puzzle with hidden colors. By Happy Tap Studio.">
@@ -335,6 +370,7 @@ body[data-skin=balls] .seg.rb{background:none}
   <p id="rkSub" style="margin:0 0 6px;font-size:13px"></p><div id="rkWin" style="display:none"></div><div id="rkL"></div>
   <button class="alt" id="rkSh" style="display:none;margin-top:8px">📤 Share my rank</button>
   <button class="alt" id="rkRen" style="display:none;margin-top:8px">✏️ Change my name</button>
+  <button class="go" id="rkFr" style="margin-top:8px;background:linear-gradient(#ffe066,#f5a300);color:#4a2500">✨ Get a name frame</button>
   <p id="rkPz" style="margin:8px 0 0;font-size:13px"></p></div></div>
 <style>
 #mDev .card.adm{max-height:88vh;overflow-y:auto;text-align:left;padding-top:18px}
@@ -386,9 +422,14 @@ body[data-skin=balls] .seg.rb{background:none}
   <p id="pzTxt" style="margin:0 0 10px;font-size:15px"></p>
   <button class="go" id="pzShare">📤 Share on WhatsApp</button><button class="alt" id="pzOk">Collect 🪙</button></div></div>
 <div class="modal" id="mTA"><div class="card" style="max-height:88vh;overflow:auto;text-align:left"><button class="x" data-close aria-label="Close">✕</button><h2 style="text-align:center">👥 Tester activity</h2><div id="taOut"><p class="ad">Loading…</p></div></div></div>
+<div class="modal" id="mFr"><div class="card"><button class="x" data-close aria-label="Close">✕</button><h2>✨ Name frames</h2><p style="font-size:14px;margin:0 0 6px">Make your name shine in the Ranking for 7 days.<br>Only for looks – it doesn't change your score.</p><p id="frNow" style="font-size:13px;color:#ffe066;margin:0 0 4px"></p>
+  <div class="frow frd"><span style="font-size:24px">💎</span><b>Diamond frame<small>Blue glow · 7 days</small></b><button class="buy" data-fr="d"><span class="coin"></span>3000</button></div>
+  <div class="frow frc"><span style="font-size:24px">👑</span><b>Crown frame<small>Gold glow + crown · 7 days</small></b><button class="buy" data-fr="c"><span class="coin"></span>6000</button></div>
+  <button class="alt" data-close style="margin-top:6px">Not now</button></div></div>
+<div class="modal" id="mT10"><div class="card"><div style="font-size:56px">🎉</div><h2>You're in the Top 10!</h2><p id="t10T" style="font-size:15px"></p><button class="go" id="t10Go">👑 Get a name frame</button><button class="alt" data-close style="margin-top:8px">Not now</button></div></div>
 <div class="modal" id="mNk"><div class="card"><button class="x" data-close aria-label="Close">✕</button><h2>🏆 Join the Ranking</h2><p>Pick a nickname other players will see.</p>
   <input id="nkIn" maxlength="16" placeholder="Your nickname" style="width:100%;box-sizing:border-box;height:54px;border-radius:14px;border:0;padding:0 14px;font:inherit;font-size:20px;text-align:center;margin:6px 0">
-  <p style="font-size:12px;margin:0 0 4px;opacity:.85">Don't use your real full name. Only your nickname and level count are shared.</p>
+  <p style="font-size:12px;margin:0 0 4px;opacity:.85">Use your first name or a name your friends know (not your full name). Only your nickname and level count are shared.</p>
   <p id="nkErr" style="color:#ffb3b3;font-size:13px;min-height:16px;margin:0 0 6px"></p>
   <button class="go" id="nkGo">Join 🏆</button></div></div>
 <div class="modal" id="mCode"><div class="card">
@@ -412,8 +453,8 @@ body[data-skin=balls] .seg.rb{background:none}
 <div class="modal" id="mStk"><div class="card">
   <button class="x" data-close aria-label="Close">✕</button>
   <div style="font-size:46px">🤔</div><h2>Stuck? Get help!</h2><p id="stkT" style="margin:0 0 10px">Buy a helper and keep going</p>
-  <div class="qb"><b class="ic" data-i="u"></b><span>3 extra Undos</span><button class="buy" data-q="u"><span class="coin"></span>120</button></div>
-  <div class="qb"><b class="ic" data-i="t"></b><span>1 extra Tube</span><button class="buy" data-q="a" id="stkTb"><span class="coin"></span>300</button></div>
+  <div class="qb"><b class="ic" data-i="u"></b><span>3 extra Undos</span><button class="buy" data-q="u" id="stkUb"><span class="coin"></span>200</button><button class="buy" data-qa="u" style="display:none;background:linear-gradient(#6ff0a8,#1fb86a);color:#053">▶ Free</button></div>
+  <div class="qb"><b class="ic" data-i="t"></b><span>1 extra Tube</span><button class="buy" data-q="a" id="stkTb"><span class="coin"></span>500</button><button class="buy" data-qa="a" style="display:none;background:linear-gradient(#6ff0a8,#1fb86a);color:#053">▶ Free</button></div>
   <button class="go" id="stkShop" style="background:#fff;color:#6a22d0">🛍 More in Shop</button>
   <button class="alt" data-close>No thanks</button>
 </div></div>
@@ -511,8 +552,8 @@ function interstitial(){if(ADS&&++winCount%3===0)adBreak({type:'next',name:'leve
 const DAILY=[20,30,40,50,75,100,200];
 const WHEEL=[20,50,30,100,25,'U',40,75];
 const WCOL=['#ff3d7f','#2fd3ff','#ffb000','#1fbf5a','#a64dff','#ff8a2a','#1f5bff','#ff5ad9'];
-const SKINS=[{id:'classic',n:'Classic glass',p:0,c:'#ffffffaa'},{id:'balls',n:'Candy balls',p:200,c:'#ffffffaa'},{id:'lab',n:'Lab beaker',p:500,c:'#5aa8ff'},{id:'potion',n:'Potion bottle',p:1000,c:'#c8873f'},{id:'neon',n:'Neon',p:1500,c:'#ff7df5'},{id:'candy',n:'Candy cane',p:2000,c:'#ff2d55'},{id:'ice',n:'Ice',p:3000,c:'#cfefff',l:20},{id:'gold',n:'Royal gold',p:5000,c:'#ffc83d',l:40},{id:'galaxy',n:'Galaxy',p:10000,c:'#b9a5ff',l:60},{id:'snow',n:'Snow tube',p:0,c:'#ffffff',ev:1}];
-const BGS=[{id:'grape',n:'Midnight blue',p:0,a:'#1a4a9e',b:'#04102b'},{id:'purple',n:'Grape night',p:150,a:'#5b1bb5',b:'#2a0b5e'},{id:'ocean',n:'Deep ocean',p:250,a:'#0a6fb3',b:'#03203f'},{id:'mint',n:'Mint garden',p:400,a:'#13a07f',b:'#03332c'},{id:'sunset',n:'Sunset',p:600,a:'#e0507a',b:'#3a0a2a',l:15},{id:'diwali',n:'Diwali lights',p:1500,a:'#b23c00',b:'#2a0700',l:30}];
+const SKINS=[{id:'classic',n:'Classic glass',p:0,c:'#ffffffaa'},{id:'balls',n:'Candy balls',p:200,c:'#ffffffaa'},{id:'lab',n:'Lab beaker',p:500,c:'#5aa8ff'},{id:'potion',n:'Potion bottle',p:1000,c:'#c8873f'},{id:'neon',n:'Neon',p:1500,c:'#ff7df5'},{id:'candy',n:'Candy cane',p:2000,c:'#ff2d55'},{id:'ice',n:'Ice',p:3000,c:'#cfefff',l:20},{id:'gold',n:'Royal gold',p:5000,c:'#ffc83d',l:40},{id:'galaxy',n:'Galaxy',p:10000,c:'#b9a5ff',l:60},{id:'diamond',n:'Diamond',p:8000,c:'#bdf3ff'},{id:'lava',n:'Lava',p:10000,c:'#ff8a2a'},{id:'ggold',n:'Galaxy gold',p:12000,c:'#ffd54a'},{id:'rainbow',n:'Rainbow',p:15000,c:'#ff4d6d'},{id:'aurora',n:'Aurora',p:0,c:'#c9a6ff',ch:1},{id:'snow',n:'Snow tube',p:0,c:'#ffffff',ev:1}];
+const BGS=[{id:'grape',n:'Midnight blue',p:0,a:'#1a4a9e',b:'#04102b'},{id:'purple',n:'Grape night',p:150,a:'#5b1bb5',b:'#2a0b5e'},{id:'ocean',n:'Deep ocean',p:250,a:'#0a6fb3',b:'#03203f'},{id:'mint',n:'Mint garden',p:400,a:'#13a07f',b:'#03332c'},{id:'sunset',n:'Sunset',p:600,a:'#e0507a',b:'#3a0a2a',l:15},{id:'diwali',n:'Diwali lights',p:1500,a:'#b23c00',b:'#2a0700',l:30},{id:'night',n:'Night sky',p:3000,a:'#1b2a6b',b:'#050a24'},{id:'sea',n:'Under the sea',p:4000,a:'#0aa3c2',b:'#021a2e'},{id:'aurora2',n:'Northern lights',p:5000,a:'#0b3b4a',b:'#03121f'},{id:'candy2',n:'Candy land',p:6000,a:'#ff6fb5',b:'#5a1440'}];
 
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
@@ -708,8 +749,9 @@ $('board').addEventListener('click',e=>{
   draw();
 });
 document.querySelectorAll('.pw .ic,#mStk .ic').forEach(b=>{const k=b.dataset.i||{undo:'u',hint:'h',add:'t',restart:'r'}[b.parentNode.id];if(k)b.innerHTML=IC[k]});
-function stuckOpen(){$('stkTb').innerHTML=tubeBuy?'▶ Watch ad':'<span class="coin"></span>300';$('stkT').textContent='You have '+(undos+((S.pu||{}).u||0))+' Undos and '+(adds+((S.pu||{}).a||0))+' Tubes left';open('mStk')}
-$('mStk').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;if(b.dataset.q==='a'&&tubeBuy){close('mStk');return rewarded('extra-tube',()=>{adds++;$('add').click()})}const x=PU.find(p=>p.id===b.dataset.q);if(S.coins<x.p)return toast('Need '+(x.p-S.coins)+' more coins');S.pu=S.pu||{};S.pu[x.id]=(S.pu[x.id]||0)+(x.id==='u'?3:1);addCoins(-x.p);SFX.buy();if(x.id==='a')tubeBuy=1;save();close('mStk');draw();if(x.id==='a')$('add').click();else toast('+3 Undos ready ↶')});
+function stuckOpen(){$('stkTb').innerHTML='<span class="coin"></span>'+puP('a');$('stkUb').innerHTML='<span class="coin"></span>'+puP('u');document.querySelectorAll('#mStk [data-qa]').forEach(b=>b.style.display=adOK()?'':'none');$('stkT').textContent='You have '+(undos+((S.pu||{}).u||0))+' Undos and '+(adds+((S.pu||{}).a||0))+' Tubes left';open('mStk')}
+$('mStk').addEventListener('click',e=>{const qa=e.target.closest('[data-qa]');if(qa){const id=qa.dataset.qa;close('mStk');return rewarded('stuck-'+id,()=>{adUse();if(id==='a'){adds++;$('add').click()}else{S.pu=S.pu||{};S.pu.u=(S.pu.u||0)+3;save();draw();toast('+3 Undos ready ↶')}})}
+  const b=e.target.closest('[data-q]');if(!b)return;const x={...PU.find(p=>p.id===b.dataset.q)};x.p=puP(x.id);if(S.coins<x.p)return toast('Need '+(x.p-S.coins)+' more coins');S.pu=S.pu||{};S.pu[x.id]=(S.pu[x.id]||0)+(x.id==='u'?3:1);addCoins(-x.p);puBought(x.id);SFX.buy();if(x.id==='a')tubeBuy=1;save();close('mStk');draw();if(x.id==='a')$('add').click();else toast('+3 Undos ready ↶')});
 $('stkShop').onclick=()=>{close('mStk');tab='pu';document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.t==='pu'));renderShop();open('mShop')};
 $('undo').onclick=()=>{gStreak=0;if(!hist.length)return;if(!undos){if(!(S.pu&&S.pu.u))return stuckOpen();S.pu.u--;undos++;save()}const h=hist.pop();tubes=h.t;hidden=h.h;ice=h.ice;lock=h.lock;moves=h.m;undos--;sel=-1;SFX.undo();draw()};
 $('add').onclick=()=>{if(!adds){if(!(S.pu&&S.pu.a))return stuckOpen();S.pu.a--;adds++;save()}adds--;tubes.push([]);hidden.push(0);ice.push(0);lock.push(false);SFX.addTube();draw()};
@@ -865,17 +907,19 @@ async function piLook(){const id=$('piId').value.trim().toUpperCase(),O=$('piOut
     $('piCp').onclick=()=>{copy(id);toast('Copied '+id)}}
   catch(e){O.innerHTML=`<p class="ad">${e===403?'🔑 Update the Firebase rules (players section) first.':'📶 Could not load – check internet.'}</p>`}}
 $('piGo').onclick=piLook;
+const ntGet=()=>{try{return JSON.parse(localStorage.getItem('mp_notes')||'{}')}catch(e){return{}}};
+$('taOut').addEventListener('click',e=>{const r=e.target.closest('[data-nt]');if(!r)return;const id=r.dataset.nt,N=ntGet(),v=prompt('Note for '+id+' (only you see this):',N[id]||'');if(v===null)return;if(v.trim())N[id]=v.trim().slice(0,40);else delete N[id];try{localStorage.setItem('mp_notes',JSON.stringify(N))}catch(e){}taLoad()});
 async function taLoad(){const O=$('taOut');O.innerHTML='<p class="ad">Loading…</p>';
   try{const a=await fbTok(),r=await fetch(FBD.slice(0,-1)+':runQuery',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.id},body:JSON.stringify({structuredQuery:{from:[{collectionId:'players'}],limit:500}})});
     if(!r.ok)throw r.status;const L=(await r.json()).filter(x=>x.document).map(x=>{const F=x.document.fields,g=k=>F[k]?(F[k].integerValue??F[k].stringValue):'';return{n:g('name'),id:g('pid'),at:+g('at')||0,ad:(g('ad')||'').split(',').filter(Boolean),src:g('src'),lv:+g('lv')||0}});
     const D=[];for(let i=0;i<14;i++){const d=new Date(Date.now()-i*864e5);D.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))}
-    const td=today();L.forEach(p=>{p.d14=p.ad.filter(d=>D.includes(d)).length;p.tod=p.ad.includes(td)||(Date.now()-p.at<864e5&&new Date(p.at).toDateString()===new Date().toDateString())});
+    const NT=ntGet();const td=today();L.forEach(p=>{p.d14=p.ad.filter(d=>D.includes(d)).length;p.tod=p.ad.includes(td)||(Date.now()-p.at<864e5&&new Date(p.at).toDateString()===new Date().toDateString())});
     L.sort((x,y)=>y.tod-x.tod||y.d14-x.d14||y.at-x.at);
     L.forEach(p=>{if(p.tod&&!p.ad.includes(td))p.d14++});const act=L.filter(p=>p.at&&Date.now()-p.at<3*864e5).length,tc=L.filter(p=>p.tod).length,esc=v=>String(v).replace(/[<>&"]/g,'');
     O.innerHTML=`<div style="display:flex;gap:8px;margin:8px 0"><div class="as" style="flex:1;text-align:center;margin:0"><b style="font-size:22px">${tc}</b><br><small>played today</small></div><div class="as" style="flex:1;text-align:center;margin:0"><b style="font-size:22px;color:${act>=12?'#5ee08a':'#ff8a8a'}">${act}</b><br><small>active (3 days)</small></div><div class="as" style="flex:1;text-align:center;margin:0"><b style="font-size:22px">${L.length}</b><br><small>total</small></div></div>
     <p class="ad">${act>=12?'✅ Good – 12+ testers active.':'⚠️ Below 12 – message the ❌ testers.'} 📱 = Play Store app, 🌐 = browser (doesn't count for Google).</p>
-    ${L.map(p=>`<div style="display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid #ffffff22;font-size:14px"><span style="font-size:18px">${p.tod?'✅':'❌'}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b>${esc(p.n||'(no name)')}</b> <small style="color:#7ff0ff">${esc(p.id)}</small><br><small>${p.at?ago(p.at):'never'} · Lv ${p.lv}</small></span><span title="days in last 14" style="font-weight:900">${p.d14}/14</span><span>${p.src==='app'?'📱':p.src?'🌐':''}</span></div>`).join('')}
-    <p class="ad" style="margin-top:8px">Days are counted from this update. Players appear after they open the new version once.</p>`}
+    ${L.map(p=>`<div data-nt="${esc(p.id)}" style="cursor:pointer;display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid #ffffff22;font-size:14px"><span style="font-size:18px">${p.tod?'✅':'❌'}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b>${esc(p.n||'(no name)')}</b> <small style="color:#7ff0ff">${esc(p.id)}</small>${NT[p.id]?`<br><small style="color:#ffd23f">📝 ${esc(NT[p.id])}</small>`:''}<br><small>${p.at?ago(p.at):'never'} · Lv ${p.lv}</small></span><span title="days in last 14" style="font-weight:900">${p.d14}/14</span><span>${p.src==='app'?'📱':p.src?'🌐':''}</span></div>`).join('')}
+    <p class="ad" style="margin-top:8px">📝 Tap a player to add your own note (only on this phone). Days are counted from this update. Players appear after they open the new version once.</p>`}
   catch(e){O.innerHTML=`<p class="ad">${e===403?'🔑 Update the Firebase rules (players section) first.':'📶 Could not load – check internet.'}</p>`}}
 $('devTA').onclick=()=>{close('mDev');open('mTA');taLoad()};
 $('devPI').onclick=()=>{close('mDev');$('piId').value=$('gId').value;$('piOut').innerHTML='';open('mPI');if($('piId').value)piLook()};
@@ -944,9 +988,10 @@ async function fbTok0(){let a={};try{a=JSON.parse(localStorage.mp_fb||'{}')}catc
   if(!a.id||a.exp<=Date.now()){r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+FBK,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'}).then(x=>x.json());
     if(!r.idToken)throw 0;a={uid:r.localId,id:r.idToken,rt:r.refreshToken,exp:Date.now()+r.expiresIn*1e3}}
   localStorage.mp_fb=JSON.stringify(a);return a}
-async function fbPut(path,n){const a=await fbTok();const r=await fetch(FBD+path+'/p/'+a.uid+'?updateMask.fieldPaths=name&updateMask.fieldPaths=n&updateMask.fieldPaths=pid&updateMask.fieldPaths=lv',{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.id},body:JSON.stringify({fields:{name:{stringValue:S.rk.name},n:{integerValue:String(n)},pid:{stringValue:S.pid},lv:{integerValue:String(Math.max(0,S.level-1))}}})});if(!r.ok)throw 0}
+function frAct(){return S.fr&&S.fr.e>=today()?S.fr:null}
+async function fbPut(path,n){const a=await fbTok(),fa=frAct(),fd={name:{stringValue:S.rk.name},n:{integerValue:String(n)},pid:{stringValue:S.pid},lv:{integerValue:String(Math.max(0,S.level-1))}};let m='?updateMask.fieldPaths=name&updateMask.fieldPaths=n&updateMask.fieldPaths=pid&updateMask.fieldPaths=lv';if(fa||S.frSent){m+='&updateMask.fieldPaths=f';fd.f={stringValue:fa?fa.t+':'+fa.e:''}}const r=await fetch(FBD+path+'/p/'+a.uid+m,{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.id},body:JSON.stringify({fields:fd})});if(!r.ok)throw 0;S.frSent=!!fa}
 async function fbTop(path,lim,f='n'){const r=await fetch(FBD+path+':runQuery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'p'}],orderBy:[{field:{fieldPath:f},direction:'DESCENDING'}],limit:lim}})}).then(x=>x.json());
-  return r.filter(x=>x.document).map(x=>({uid:x.document.name.split('/').pop(),name:x.document.fields.name.stringValue,n:+x.document.fields.n.integerValue,lv:+((x.document.fields.lv||{}).integerValue||0),pid:((x.document.fields.pid||{}).stringValue||''),b:+((x.document.fields.b||{}).integerValue||0)}))}
+  return r.filter(x=>x.document).map(x=>({uid:x.document.name.split('/').pop(),name:x.document.fields.name.stringValue,n:+x.document.fields.n.integerValue,lv:+((x.document.fields.lv||{}).integerValue||0),pid:((x.document.fields.pid||{}).stringValue||''),f:((x.document.fields.f||{}).stringValue||''),b:+((x.document.fields.b||{}).integerValue||0)}))}
 async function fbAbove(path,n,f='n'){const r=await fetch(FBD+path+':runAggregationQuery',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'p'}],where:{fieldFilter:{field:{fieldPath:f},op:'GREATER_THAN',value:{integerValue:String(n)}}}},aggregations:[{alias:'c',count:{}}]}})}).then(x=>x.json());return +r[0].result.aggregateFields.c.integerValue}
 function rkFix(){const k=S.rk,d=today(),w=wkey();if(k.w!==w){k.wn=(k.w&&k.w[0]!=='W')?(k.wn||0):(k.d===d?k.n||0:0);k.w=w}if(k.d!==d){k.d=d;k.n=0}}
 function rkCount(){const k=S.rk;rkFix();k.n=(k.n||0)+1;k.wn=(k.wn||0)+1;save();if(k.name)rkSync()}
@@ -981,12 +1026,15 @@ async function rkShow(){const rk=renKind();$('rkRen').style.display='';$('rkRen'
   L.innerHTML='<p>Loading…</p>';rkWinners(rkTab);
   try{await rkSync();const a=await fbTok();let top=await fbTop(path,al?20:50,al?'lv':'n');if(!al){top.forEach(x=>x.n+=x.b);top.sort((p,q)=>q.n-p.n);top=top.slice(0,20)}const my=k.d===today()?(wk?k.wn:k.n):0;const myW=k.w===wkey()?k.wn:0,myL=Math.max(0,S.level-1),mine=al?myL:wk?myW:my;if(al)top.forEach(x=>x.n=x.lv);
     const esc=t=>t.replace(/[<>&"]/g,'');let me=false;
-    let h=top.map((x,i)=>{const m=x.uid===a.uid;if(m)me=true;return`<div class="row ${i<3?'g'+(i+1):''} ${m?'me':''}"${isOwner&&x.pid?` data-pid="${x.pid}" data-nm="${esc(x.name)}"`:''}><span class="n">${['🥇','🥈','🥉'][i]||i+1}</span><span class="nm">${esc(x.name)}${m?' (you)':''}${x.lv&&!al?`<small>⭐ Level ${x.lv}</small>`:''}${isOwner&&x.pid?`<small class="pidt">🆔 ${x.pid} · tap to copy</small>`:''}</span><span class="sc">${x.n}<small style="display:block;font-size:10px;opacity:.85">${al?'level':wk?'this week':'today'}</small></span></div>`}).join('');
+    const frc=x=>{const[t,e]=(x.f||'').split(':');return e&&e>=today()&&(t==='d'||t==='c')?t:''};let h=top.map((x,i)=>{const m=x.uid===a.uid;if(m)me=true;const fq=frc(x);return`<div class="row ${i<3?'g'+(i+1):''} ${m?'me':''} ${fq?'fr'+fq:''}"${isOwner&&x.pid?` data-pid="${x.pid}" data-nm="${esc(x.name)}"`:''}><span class="n">${['🥇','🥈','🥉'][i]||i+1}</span><span class="nm">${fq==='c'?'👑 ':fq==='d'?'💎 ':''}${esc(x.name)}${m?' (you)':''}${x.lv&&!al?`<small>⭐ Level ${x.lv}</small>`:''}${isOwner&&x.pid?`<small class="pidt">🆔 ${x.pid} · tap to copy</small>`:''}</span><span class="sc">${x.n}<small style="display:block;font-size:10px;opacity:.85">${al?'level':wk?'this week':'today'}</small></span></div>`}).join('');
     if(!top.length)h='<p>No one here yet – finish a level to be #1! 🚀</p>';
     if(!me){const ab=await fbAbove(path,mine,al?'lv':'n');h+=`<div class="row me"><span class="n">${mine?ab+1:'–'}</span><span class="nm">You (${esc(k.name)})${S.level>1&&!al?`<small>⭐ Level ${S.level-1}</small>`:''}</span><span class="sc">${mine}<small style="display:block;font-size:10px;opacity:.85">${al?'level':wk?'this week':'today'}</small></span></div>`}
     const myRow=me?top.findIndex(x=>x.uid===a.uid)+1:(mine?await fbAbove(path,mine,al?'lv':'n').then(v=>v+1).catch(()=>0):0);
     rkMe=myRow&&mine?{t:rkTab,rank:myRow,stat:al?'Reached level '+myL:mine+(wk?' levels this week':' levels today')}:null;$('rkSh').style.display=rkMe?'':'none';
-    L.innerHTML=h}catch(e){L.innerHTML='<p>📶 No internet – connect and try again.</p>'}}
+    L.innerHTML=h;if(rkMe&&rkMe.rank<=10&&rkTab!=='a'&&!frAct()&&S.t10!==today()&&S.coins>=3000){S.t10=today();save();$('t10T').innerHTML=`You're <b>#${rkMe.rank}</b> today. Stand out from everyone with a <b>name frame</b> 👑`;setTimeout(()=>open('mT10'),900)}}catch(e){L.innerHTML='<p>📶 No internet – connect and try again.</p>'}}
+function frOpen(){const f=frAct();$('frNow').textContent=f?`Your ${f.t==='c'?'Crown':'Diamond'} frame is on until ${f.e}`:'';open('mFr')}
+$('rkFr').onclick=()=>{close('mRk');frOpen()};$('t10Go').onclick=()=>{close('mT10');close('mRk');frOpen()};
+$('mFr').addEventListener('click',e=>{const b=e.target.closest('[data-fr]');if(!b)return;const t=b.dataset.fr,p=t==='c'?6000:3000;if(!S.rk.name)return toast('Join the Ranking first 🏆');if(S.coins<p)return toast('Need '+(p-S.coins)+' more coins');const f=frAct(),base=f&&f.t===t?new Date(f.e):new Date();base.setDate(base.getDate()+7);addCoins(-p);S.fr={t,e:dstr(base)};save();SFX.buy();close('mFr');toast((t==='c'?'👑 Crown':'💎 Diamond')+' frame on until '+S.fr.e);rkSync()});
 $('oRk').onclick=()=>{delete $('mNk').dataset.ren;delete $('mNk').dataset.cf;$('nkGo').textContent='Join 🏆';if(!S.rk.name){$('nkIn').value='';$('nkErr').textContent='';open('mNk');return}rkTab='d';open('mRk');rkShow();rkPrize()};
 $('nkGo').onclick=async()=>{const v=$('nkIn').value.trim().replace(/\s+/g,' ');if(!nameOk(v))return $('nkErr').textContent='Use 2–16 letters, and keep it friendly 🙂';
   $('nkGo').disabled=true;if($('mNk').dataset.ren){const rk=renKind();if(v===S.rk.name){$('nkGo').disabled=false;return $('nkErr').textContent='That is already your name'}
@@ -1182,18 +1230,26 @@ $('spinAd').onclick=()=>rewarded('extra-spin',()=>spin(true));
 
 /* ---------- shop ---------- */
 let tab='skin';
-const PU=[{id:'u',n:'3 extra Undos',p:120,ic:IC.u},{id:'a',n:'Extra tube',p:300,ic:IC.t}];let tubeBuy=0;
+const PU=[{id:'u',n:'3 extra Undos',p:200,ic:IC.u},{id:'a',n:'Extra tube',p:500,ic:IC.t}];let tubeBuy=0;
+const PRC={a:[500,1000,2000,3000],u:[200,400,800]};
+function bxs(){if(!S.bx||S.bx.d!==today())S.bx={d:today(),a:0,u:0,ad:0};return S.bx}
+function puP(id){const L=PRC[id],n=bxs()[id]||0;return L[Math.min(n,L.length-1)]}
+function puBought(id){bxs()[id]++;save()}
+function adOK(){return ADS&&bxs().ad<5}
+function adUse(){bxs().ad++;save()}
 const RAR=p=>p<=250?['COMMON','#9fb4d8']:p<=1000?['RARE','#39b8ff']:p<=3000?['EPIC','#b36bff']:['LEGENDARY','#ffc83d'];
-const CAPI={snow:'❄️',lab:'🧪',potion:'⚗️',neon:'⭐',candy:'🎀',ice:'❄️',gold:'👑',galaxy:'🪐'};
+const CAPI={diamond:'💎',lava:'🔥',ggold:'⭐',rainbow:'🌈',aurora:'🌌',snow:'❄️',lab:'🧪',potion:'⚗️',neon:'⭐',candy:'🎀',ice:'❄️',gold:'👑',galaxy:'🪐'};
 function swatch(it,sk){return sk?`<div class="sw" style="background:#2a0b5e;position:relative">${['#ff3d7f','#2fd3ff','#ffd23d'].map(c=>`<span class="mt" style="border-color:${it.c};background:linear-gradient(transparent 40%,${c} 40%)"></span>`).join('')}${CAPI[it.id]?`<span style="position:absolute;top:4px;right:6px;font-size:20px">${CAPI[it.id]}</span>`:''}</div>`:`<div class="sw" style="background:radial-gradient(circle at 50% 0,${it.a},${it.b})"></div>`}
 function dealItem(){const all=[...SKINS,...BGS].filter(x=>x.p&&!S.own.includes(x.id)&&!(x.l>S.level));if(!all.length)return null;let h=0;for(const c of today())h=(h*31+c.charCodeAt(0))%9973;const it=all[h%all.length];return{it,p:Math.round(it.p*.6/10)*10}}
 function renderShop(){
   const dl=dealItem(),hrs=24-new Date().getHours();
   $('deal').innerHTML=dl?`<div class="deal">${swatch(dl.it,!!dl.it.c)}<div><b>⚡ DAILY DEAL −40%</b>${dl.it.n} · <s>${dl.it.p}</s><br>Ends in ${hrs}h</div><button class="buy" data-deal="${dl.it.id}"><span class="coin"></span>${dl.p}</button></div>`:'';
-  if(tab==='pu'){$('items').innerHTML=PU.map(x=>`<div class="item" style="--rc:#39b8ff55"><div class="pu">${x.ic}</div><div>${x.n}</div><small>You have ${(S.pu&&S.pu[x.id])||(x.id==='s'?S.shield||0:0)}</small><button class="buy" data-pu="${x.id}"><span class="coin"></span>${x.p}</button></div>`).join('');return}
+  if(ADS)$('deal').innerHTML+=`<div class="deal"><div style="font-size:40px">🎁</div><div><b>LUCKY CHEST</b>Aurora tube pieces: ${S.au||0}/5<br>Or Undos or coins</div><button class="buy" id="chestB" ${adOK()?'':'disabled'} style="background:linear-gradient(#6ff0a8,#1fb86a);color:#053">${adOK()?'▶ Open':'Tomorrow'}</button></div>`;
+  if(tab==='pu'){$('items').innerHTML=PU.map(x=>`<div class="item" style="--rc:#39b8ff55"><div class="pu">${x.ic}</div><div>${x.n}</div><small>You have ${(S.pu&&S.pu[x.id])||(x.id==='s'?S.shield||0:0)}</small><button class="buy" data-pu="${x.id}"><span class="coin"></span>${puP(x.id)}</button>${adOK()?`<button class="buy ad" data-pa="${x.id}" style="margin-top:6px;background:linear-gradient(#6ff0a8,#1fb86a);color:#053">▶ Free</button>`:''}<small style="opacity:.75">Price goes up each buy today</small></div>`).join('');return}
   const list=tab==='skin'?SKINS:BGS;
   $('items').innerHTML=list.map(it=>{
     const own=S.own.includes(it.id),eq=S[tab]===it.id,[rn,rc]=it.ev?['WINTER EVENT','#7cd8ff']:RAR(it.p),lk=!own&&it.l>S.level;
+    if(it.ch&&!own)return`<div class="item lk" style="--rc:#c9a6ff">${swatch(it,true)}<span class="lkt">🎁</span><span class="rar">LUCKY CHEST</span><div>${it.n}</div><button class="buy use" disabled>${ADS?'Collect 5 pieces: '+(S.au||0)+'/5':'Coming soon'}</button></div>`;
     if(it.ev&&!own)return`<div class="item lk" style="--rc:${rc}">${swatch(it,true)}<span class="lkt">❄️</span><span class="rar">${rn}</span><div>${it.n}</div><button class="buy use" disabled>Win the Winter event</button></div>`;
     if(lk)return`<div class="item lk" style="--rc:${rc}">${swatch(it,tab==='skin')}<span class="lkt">🔒</span><span class="rar">${rn}</span><div>${it.n}</div><button class="buy use" disabled>Reach level ${it.l}</button></div>`;
     const sw=swatch(it,tab==='skin');
@@ -1204,8 +1260,13 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{tab=t.dataset.t;docu
 $('mShop').addEventListener('click',e=>{
   const d=e.target.closest('[data-deal]'),u=e.target.closest('[data-pu]');
   if(d){const dl=dealItem();if(!dl)return;if(S.coins<dl.p)return toast('Need '+(dl.p-S.coins)+' more coins');addCoins(-dl.p);S.own.push(dl.it.id);SFX.buy();toast('Deal! '+dl.it.n+' unlocked');save();renderShop();return}
-  if(u){const x=PU.find(p=>p.id===u.dataset.pu);if(S.coins<x.p)return toast('Need '+(x.p-S.coins)+' more coins');if(x.id==='s'){if((S.shield||0)>=2)return toast('You can hold 2 shields');S.shield=(S.shield||0)+1}else{S.pu=S.pu||{};if(x.id==='a'&&(S.pu.a||0)>=1)return toast('You can hold 1 extra tube – use it first');S.pu[x.id]=(S.pu[x.id]||0)+(x.id==='u'?3:1)}addCoins(-x.p);SFX.buy();save();renderShop();if(typeof draw==='function'&&tubes.length)draw();return}
+  const pa=e.target.closest('[data-pa]');if(pa){const id=pa.dataset.pa;S.pu=S.pu||{};if(id==='a'&&(S.pu.a||0)>=1)return toast('You can hold 1 extra tube – use it first');return rewarded('shop-'+id,()=>{adUse();S.pu[id]=(S.pu[id]||0)+(id==='u'?3:1);save();renderShop();toast(id==='u'?'+3 Undos ready ↶':'+1 Tube ready')})}
+  if(u){const x={...PU.find(p=>p.id===u.dataset.pu)};x.p=puP(x.id);if(S.coins<x.p)return toast('Need '+(x.p-S.coins)+' more coins');if(x.id==='s'){if((S.shield||0)>=2)return toast('You can hold 2 shields');S.shield=(S.shield||0)+1}else{S.pu=S.pu||{};if(x.id==='a'&&(S.pu.a||0)>=1)return toast('You can hold 1 extra tube – use it first');S.pu[x.id]=(S.pu[x.id]||0)+(x.id==='u'?3:1)}addCoins(-x.p);puBought(x.id);SFX.buy();save();renderShop();if(typeof draw==='function'&&tubes.length)draw();return}
 });
+$('deal').addEventListener('click',e=>{if(!e.target.closest('#chestB'))return;if(!adOK())return;rewarded('lucky-chest',()=>{adUse();const r=Math.random();let m;S.pu=S.pu||{};
+  if(r<.4&&!S.own.includes('aurora')){S.au=(S.au||0)+1;m='🌌 Aurora piece! '+S.au+'/5';if(S.au>=5){S.own.push('aurora');m='🌌 Aurora tube unlocked!'}}
+  else if(r<.65){S.pu.u=(S.pu.u||0)+3;m='↶ +3 Undos'}else if(r<.85){addCoins(150);m='🪙 +150 coins'}else{addCoins(400);m='🪙 +400 coins!'}
+  save();SFX.win();toast(m);renderShop()})});
 $('items').addEventListener('click',e=>{
   const b=e.target.closest('.buy[data-id]');if(!b)return;const id=b.dataset.id,it=[...SKINS,...BGS].find(x=>x.id===id);
   if(!S.own.includes(id)){if(S.coins<it.p)return toast('Need '+(it.p-S.coins)+' more coins');addCoins(-it.p);S.own.push(id);SFX.buy()}
