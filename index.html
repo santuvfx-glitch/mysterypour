@@ -71,7 +71,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .screen.on{display:flex}
 h1,h2,.title,.lvl,.node,.bigstars,.play{font-family:'Lilita One','Baloo 2',system-ui,sans-serif;font-weight:400;letter-spacing:.5px}
 .pw,.go,.feat,.buy,.tab,.pill{font-weight:700}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.esn,.spk,#sky *,.cheer{animation:none!important}}
 </style>
 </head>
 <body data-bg="grape"><div id="sky"></div>
@@ -101,7 +101,7 @@ h1,h2,.title,.lvl,.node,.bigstars,.play{font-family:'Lilita One','Baloo 2',syste
 .esn{position:fixed;top:-20px;color:#fff;opacity:.8;pointer-events:none;z-index:2;animation:esf linear infinite}
 @keyframes esf{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(12px,27vh) rotate(90deg)}50%{transform:translate(-6px,55vh) rotate(180deg)}75%{transform:translate(10px,82vh) rotate(270deg)}100%{transform:translate(0,110vh) rotate(360deg)}}
 .seg .sy{display:none;font-style:normal}
-body.cb .seg .sy{display:flex;position:absolute!important;left:50%;top:50%;translate:-50% -50%;margin:0;align-items:center;justify-content:center;width:min(30px,calc(var(--tw,52px)*.6));aspect-ratio:1;border-radius:50%;background:#0008;border:2px solid #fff;color:#fff;font-size:min(18px,calc(var(--tw,52px)*.36));font-weight:900;line-height:1;z-index:3}
+body.cb .seg .sy{display:flex;position:absolute!important;left:50%;top:50%;translate:-50% -50%;margin:0;align-items:center;justify-content:center;width:auto;background:none;border:0;color:#fff;font-size:min(30px,calc(var(--tw,52px)*.62));font-weight:900;line-height:1;z-index:3;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;text-shadow:0 0 3px #000,0 2px 3px #000}
 .node.hard{background:radial-gradient(circle at 40% 35%,#ff6a78,#a3122a)!important;border-color:#ff3d3d!important;color:#fff!important}
 .node.hard .tag{background:#ff3d3d;color:#fff}
 .hbx{margin:8px auto 0;display:inline-block;background:#c8102e;color:#fff;border-radius:12px;padding:5px 12px;font-weight:800;font-size:14px}.hbx b{color:#ffd23d}
@@ -604,7 +604,7 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.m
 function applyLook(){document.body.dataset.skin=S.skin;document.body.dataset.bg=S.bg}
 
 /* ---------- level rules ---------- */
-const SYM=['♥','●','▲','✚','★','■','◆','☾','✿','○','⬟','✱'];
+const SYM=['♥','●','▲','✚','★','■','◆','☾','✿','✕','⬟','♠'];
 const isHard=lv=>lv>=10&&lv%10===0;
 function spec(lv){return{n:Math.min(3+Math.floor((lv-1)/2)+(isHard(lv)?1:0),COLORS.length),hidden:lv>=3,frozen:lv>=6&&lv%3===0,rainbow:lv>=8&&lv%4===0,locked:lv>=10&&lv%5===0}}
 function rng(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
@@ -678,7 +678,6 @@ function kup(n){document.querySelectorAll('.kup').forEach(e=>e.remove());if($('t
 function animPour(a,b){
   const wasF=tubes[b].length>0;
   const finish=()=>{pour(a,b);if(window.tutFirst&&moves>=2&&$('tut').classList.contains('on')&&!(!ev0()&&cur<=2)){window.tutFirst=false;$('tut').classList.remove('on')}const good=wasF||full(b);gStreak=good?gStreak+1:0;if(good&&gStreak>=4&&(gStreak-4)%6===0){const n=gStreak;setTimeout(()=>{if(!busy)kup(n);else setTimeout(()=>kup(n),400)},450)}sel=-1;draw();if(solved())win()};
-  if(reduce){finish();return}
   busy=true;const A=tubeEl(a),B=tubeEl(b),r0=A.getBoundingClientRect(),m0=new DOMMatrixReadOnly(getComputedStyle(A).transform==='none'?undefined:getComputedStyle(A).transform),ra={left:r0.left-m0.m41,top:r0.top-m0.m42,width:r0.width,height:r0.height,right:r0.right-m0.m41,bottom:r0.bottom-m0.m42},rb=B.getBoundingClientRect();
   const side=rb.left>=ra.left?1:-1,hb=$('moves').getBoundingClientRect().bottom,flat=rb.top-hb<ra.height*.62,ang=side*(flat?96:102),sc=flat?1:.86,rad=ang*Math.PI/180,cs=Math.cos(rad),sn=Math.sin(rad);
   const ox=ra.left+ra.width/2,oy=ra.top+ra.height*.08,px=side*ra.width*.45*sc,py=-ra.height*.08*sc,lx=px*cs-py*sn,ly=px*sn+py*cs;
@@ -1118,7 +1117,7 @@ function dayIndex(){return live()%7}
 function renderDaily(){
   const claimed=S.dLast===today(),n=live(),idx=claimed?(n-1)%7:n%7,saved=!claimed&&S.dLast===dago(2)&&S.shield>0&&n>0;
   $('skN').textContent=n+(n===1?' DAY':' DAYS');$('skF').classList.toggle('off',!n);
-  $('skP').textContent=saved?'🛡️ Your shield will save your streak!':n?'Play every day to keep the fire burning!':'Start a streak today!';
+  const wk=Math.floor((claimed?n-1:n)/7)+1;$('skP').textContent=saved?'🛡️ Your shield will save your streak!':wk>1?`🔥 Week ${wk} – your streak continues! Rewards start a new round`:n?'Play every day to keep the fire burning!':'Start a streak today!';
   $('days').innerHTML=DAILY.map((v,i)=>`<div class="day${i<idx||(claimed&&i===idx)?' got':''}${!claimed&&i===idx?' now':''}">Day ${i+1}<b>${i<idx||(claimed&&i===idx)?'✓':i===6?'💎':'🪙'}</b>${v}</div>`).join('');
   const nx=MS.find(m=>m.d>n)||MS[2],pv=[0,...MS.map(m=>m.d)].filter(d=>d<=n).pop()||0;
   $('msF').style.width=Math.min(100,n/30*100)+'%';
